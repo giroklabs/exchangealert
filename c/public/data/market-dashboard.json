@@ -1179,17 +1179,51 @@
       "source": "한국은행",
       "description": "한국 기준금리, 한미 금리차 결정",
       "cycle": "D",
-      "value": "3.50",
-      "trend": "neutral",
-      "realizedImpact": "neutral",
+      "value": "3.25",
+      "diff": 0.25,
+      "diffPercent": 8.33,
+      "trend": "up",
+      "realizedImpact": "down",
       "history": [
         {
-          "date": "2025-12-01",
-          "value": 3.5
+          "date": "2026-11-17",
+          "value": 3
         },
         {
-          "date": "2026-01-01",
-          "value": 3.5
+          "date": "2026-11-18",
+          "value": 3
+        },
+        {
+          "date": "2026-11-19",
+          "value": 3
+        },
+        {
+          "date": "2026-11-20",
+          "value": 3
+        },
+        {
+          "date": "2026-11-21",
+          "value": 3
+        },
+        {
+          "date": "2026-11-22",
+          "value": 3
+        },
+        {
+          "date": "2026-11-23",
+          "value": 3
+        },
+        {
+          "date": "2026-11-24",
+          "value": 3
+        },
+        {
+          "date": "2026-11-25",
+          "value": 3
+        },
+        {
+          "date": "2026-11-26",
+          "value": 3.25
         }
       ]
     },
@@ -2266,8 +2300,8 @@
         "basis": "초단기 기술적지표(MACD/Stoch)+실시간거시강조"
       },
       "d5": {
-        "upProb": 42,
-        "downProb": 58,
+        "upProb": 41,
+        "downProb": 59,
         "basis": "모멘텀+수급·달러사이클중심"
       },
       "d20": {
@@ -2281,7 +2315,7 @@
     "lastAiUpdate": 1795790002532,
     "score": {
       "upScore": 34.90134529560968,
-      "downScore": 59.15135108326787,
+      "downScore": 60.115754380306285,
       "kospiUpScore": 18.260838101213565,
       "kospiDownScore": 22.578904122788128
     }
@@ -2355,5 +2389,5 @@
     "kospiRecentHitRate": 100,
     "kospiTotal": 90
   },
-  "lastUpdate": "2026. 11. 28. PM 5:37:42"
+  "lastUpdate": "2026. 11. 28. PM 5:43:20"
 }
