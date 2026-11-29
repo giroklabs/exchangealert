@@ -1180,15 +1180,11 @@
       "description": "한국 기준금리, 한미 금리차 결정",
       "cycle": "D",
       "value": "3.25",
-      "diff": 0.25,
-      "diffPercent": 8.33,
-      "trend": "up",
-      "realizedImpact": "down",
+      "diff": 0,
+      "diffPercent": 0,
+      "trend": "neutral",
+      "realizedImpact": "neutral",
       "history": [
-        {
-          "date": "2026-11-17",
-          "value": 3
-        },
         {
           "date": "2026-11-18",
           "value": 3
@@ -1223,6 +1219,10 @@
         },
         {
           "date": "2026-11-26",
+          "value": 3.25
+        },
+        {
+          "date": "2026-11-27",
           "value": 3.25
         }
       ]
@@ -2315,7 +2315,7 @@
     "lastAiUpdate": 1795790002532,
     "score": {
       "upScore": 34.8995981840989,
-      "downScore": 60.124071587444476,
+      "downScore": 59.48127121576482,
       "kospiUpScore": 18.260838101213565,
       "kospiDownScore": 22.578904122788128
     }
@@ -2389,5 +2389,5 @@
     "kospiRecentHitRate": 100,
     "kospiTotal": 90
   },
-  "lastUpdate": "2026. 11. 29. AM 6:27:55"
+  "lastUpdate": "2026. 11. 29. AM 6:33:13"
 }
