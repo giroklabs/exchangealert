@@ -4,6 +4,7 @@ import { onAuthStateChanged } from 'firebase/auth';
 import { auth, loginWithGoogle, logout } from '../firebase';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { db } from '../firebase';
+import { SYNC_OWNER_KEY, clearSyncedLocalData, mergeCloudIntoLocal } from '../utils/syncKeys';
 
 interface AuthContextType {
     user: User | null;
@@ -11,6 +12,7 @@ interface AuthContextType {
     login: () => Promise<void>;
     logout: () => Promise<void>;
     userDataLoaded: boolean;
+    dataVersion: number;
     isAdmin: boolean;
 }
 
@@ -21,6 +23,8 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     const [loading, setLoading] = useState(true);
     const [userDataLoaded, setUserDataLoaded] = useState(false);
     const [isAdmin, setIsAdmin] = useState(false);
+    // 로그인·로그아웃으로 localStorage 기록이 바뀔 때마다 1씩 올라감 (useSyncState가 다시 읽는 신호)
+    const [dataVersion, setDataVersion] = useState(0);
 
     // [CRITICAL] 시스템 관리자 권한 설정 (강제 지정)
     const DEVELOPER_EMAILS = [
@@ -35,69 +39,32 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         }
 
         const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
+            setUserDataLoaded(false);
             setUser(currentUser);
             setIsAdmin(!!currentUser?.email && DEVELOPER_EMAILS.includes(currentUser.email));
-            
+
+            const owner = localStorage.getItem(SYNC_OWNER_KEY);
+
             if (currentUser && db) {
-                // 로그인 시 Firestore에서 데이터 가져와서 localStorage에 병합/덮어쓰기
+                // 다른 계정의 기록이 이 기기에 남아 있으면 먼저 지움 (읽기에 실패해도 그 계정으로 올라가지 않게)
+                if (owner && owner !== currentUser.uid) clearSyncedLocalData();
                 try {
                     const docRef = doc(db, 'users', currentUser.uid);
                     const docSnap = await getDoc(docRef);
-                    if (docSnap.exists()) {
-                        const firestoreData = docSnap.data();
+                    const firestoreData = docSnap.exists() ? docSnap.data() : {};
+                    const upload = mergeCloudIntoLocal(localStorage, currentUser.uid, firestoreData);
 
-                        Object.keys(firestoreData).forEach(key => {
-                            if (key !== 'lastUpdated' && !key.endsWith('_lastUpdated')) {
-                                const localLastUpdatedStr = localStorage.getItem(`${key}_lastUpdated`);
-                                const localLastUpdated = localLastUpdatedStr ? new Date(localLastUpdatedStr).getTime() : 0;
-
-                                // 개별 항목의 타임스탬프 확인 (없으면 전역 lastUpdated 사용)
-                                const firestoreKeyLastUpdatedStr = firestoreData[`${key}_lastUpdated`] || firestoreData.lastUpdated;
-                                const firestoreKeyLastUpdated = firestoreKeyLastUpdatedStr ? new Date(firestoreKeyLastUpdatedStr).getTime() : 0;
-
-                                // Firestore 데이터가 존재하고, 로컬 데이터보다 최신인 경우에만 덮어쓰기
-                                if (firestoreData[key] !== undefined && firestoreKeyLastUpdated > localLastUpdated) {
-                                    console.log(`Syncing ${key} from Firestore (Cloud: ${firestoreKeyLastUpdatedStr}, Local: ${localLastUpdatedStr})`);
-                                    localStorage.setItem(key, JSON.stringify(firestoreData[key]));
-                                    localStorage.setItem(`${key}_lastUpdated`, firestoreKeyLastUpdatedStr);
-                                }
-                            }
-                        });
-                    } else {
-                        // 최초 로그인 시 로컬 스토리지에 있는 데이터를 Firestore에 동기화
-                        const localData: Record<string, any> = {};
-                        const keysToSync = [
-                            'seven-split-settings',
-                            'seven-split-slots',
-                            'asset-investments-v2',
-                            'fx-investments',
-                            'seven-split-editing-slot',
-                            'seven-split-edit-values'
-                        ];
-
-                        keysToSync.forEach(key => {
-                            const item = localStorage.getItem(key);
-                            if (item) {
-                                try {
-                                    localData[key] = JSON.parse(item);
-                                } catch (e) {
-                                    console.error("Parse error for key", key);
-                                }
-                            }
-                        });
-
-                        if (Object.keys(localData).length > 0) {
-                            localData.lastUpdated = new Date().toISOString();
-                            await setDoc(docRef, localData);
-                        }
+                    if (Object.keys(upload).length > 0) {
+                        await setDoc(docRef, upload, { merge: true });
                     }
                 } catch (error) {
                     console.error("데이터 동기화 실패:", error);
                 }
+            } else if (owner) {
+                // 로그아웃: 계정 기록은 클라우드에 있으니 이 기기에서는 지움 (공유 기기에서 다음 사람에게 안 보이게)
+                clearSyncedLocalData();
             }
-            else {
-                // 로그아웃 시 필요하다면 localStorage를 초기화하거나 유지 (여기서는 유지)
-            }
+            setDataVersion(v => v + 1);
             setUserDataLoaded(true);
             setLoading(false);
         });
@@ -123,7 +90,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     };
 
     return (
-        <AuthContext.Provider value={{ user, loading, login, logout: logoutUser, userDataLoaded, isAdmin }}>
+        <AuthContext.Provider value={{ user, loading, login, logout: logoutUser, userDataLoaded, dataVersion, isAdmin }}>
             {children}
         </AuthContext.Provider>
     );
