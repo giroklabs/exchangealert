@@ -5,6 +5,12 @@ plugins {
   alias(libs.plugins.compose.compiler)
 }
 
+// Firebase(시장 환율·목표 환율 푸시): Firebase 콘솔에서 받은 app/google-services.json이 있을 때만 켠다.
+// 없으면 고시 환율·기기 안 알림만으로 동작한다. (공개 저장소라 이 파일은 커밋하지 않음)
+if (file("google-services.json").exists()) {
+  apply(plugin = "com.google.gms.google-services")
+}
+
 // 웹 자산을 iOS와 함께 쓰는 앱이면: val webAssets = rootProject.file("<iOS 폴더>/Resources/…") 를 두고 아래 sourceSets에 assets.srcDir(webAssets)
 
 // AdMob: 개발 빌드는 Google 공식 테스트 ID. 출시 빌드는 gradle.properties(또는 ~/.gradle/gradle.properties)에
@@ -30,6 +36,7 @@ android {
     targetSdk = 36
     versionCode = 1
     versionName = "1.0.0"
+    testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
 
   signingConfigs {
@@ -96,6 +103,14 @@ dependencies {
   implementation(libs.androidx.compose.material.icons)
   // 광고 SDK가 끌어오는 옛 Fragment(1.1)를 올린다: 1.3 미만이면 파일 선택(ActivityResult)이 잘못 동작할 수 있음
   implementation(libs.androidx.fragment)
+  implementation(platform(libs.firebase.bom))
+  implementation(libs.firebase.firestore)
+  implementation(libs.firebase.auth)
+  implementation(libs.firebase.messaging)
+  implementation(libs.kotlinx.coroutines.play)
+  implementation(libs.androidx.work)
+  testImplementation(libs.junit)
+  testImplementation("org.json:json:20250517") // 단위 시험에서 안드로이드 org.json 대신 실제 구현
   debugImplementation(libs.androidx.compose.ui.tooling)
 }
 

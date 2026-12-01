@@ -30,14 +30,14 @@ object EntitlementRules {
 }
 
 /**
- * 환율알라미 광고 제거 (Google Play 한 번 구입 상품 1개). 서버 없이 Play 결제 라이브러리만으로 관리한다.
+ * 환율알라미 프로 (Google Play 한 번 구입 상품 1개, iOS와 같은 상품 ID). 서버 없이 Play 결제 라이브러리만으로 관리한다.
  * - 앱 시작·화면 복귀 때 queryPurchases로 다시 계산 (환불·다른 기기 구매 반영)
  * - 마지막 결과를 기기에 저장해 두고 오프라인·시작 직후에는 그 값을 쓴다
  * - 3일 안에 확인(acknowledge)하지 않으면 Google이 자동 환불하므로 결제 직후 확인한다
  */
 object ProStore {
     /** Play Console에 등록할 상품 ID (한 번 구입, 바꿀 수 없음) */
-    const val PRODUCT_ID = "com.greego86.exchangealert.pro"
+    const val PRODUCT_ID = "com.greego86.exchangealert.pro.lifetime"
     private const val PREFS = "pro"
     private const val KEY_CACHED = "isProCached"
 

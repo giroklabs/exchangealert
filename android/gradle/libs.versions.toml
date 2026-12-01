@@ -17,6 +17,9 @@ lifecycleViewmodelNav3 = "2.10.0"
 webkit = "1.18.0"
 billing = "8.3.0"
 playServicesAds = "25.5.0"
+firebaseBom = "35.1.0"
+work = "2.11.2"
+googleServices = "4.4.4"
 
 [libraries]
 play-review = { module = "com.google.android.play:review-ktx", version = "2.0.2" }
@@ -48,7 +51,15 @@ androidx-compose-material-icons = { group = "androidx.compose.material", name = 
 android-billing = { module = "com.android.billingclient:billing-ktx", version.ref = "billing" }
 play-services-ads = { module = "com.google.android.gms:play-services-ads", version.ref = "playServicesAds" }
 
+firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebaseBom" }
+firebase-firestore = { module = "com.google.firebase:firebase-firestore" }
+firebase-auth = { module = "com.google.firebase:firebase-auth" }
+firebase-messaging = { module = "com.google.firebase:firebase-messaging" }
+androidx-work = { module = "androidx.work:work-runtime-ktx", version.ref = "work" }
+kotlinx-coroutines-play = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-play-services", version.ref = "coroutines" }
+
 [plugins]
+google-services = { id = "com.google.gms.google-services", version.ref = "googleServices" }
 android-application = { id = "com.android.application", version.ref = "androidGradlePlugin" }
 compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
