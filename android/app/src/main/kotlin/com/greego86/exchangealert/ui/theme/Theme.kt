@@ -4,7 +4,9 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.Color
 
 /**
@@ -16,7 +18,7 @@ private val BrandDark = Color(0xFFFFD60A)
 
 private val LightColors = lightColorScheme(
     primary = Brand,
-    onPrimary = Color.White,
+    onPrimary = Color.Black,
     primaryContainer = Color(0xFFE5E5FA),
     onPrimaryContainer = Color(0xFF1E1D5C),
     secondary = Color(0xFF8E8E93),
@@ -36,7 +38,7 @@ private val LightColors = lightColorScheme(
 
 private val DarkColors = darkColorScheme(
     primary = BrandDark,
-    onPrimary = Color.White,
+    onPrimary = Color.Black,
     primaryContainer = Color(0xFF2E2D6B),
     onPrimaryContainer = Color(0xFFE5E5FA),
     secondary = Color(0xFF8E8E93),
@@ -56,5 +58,9 @@ private val DarkColors = darkColorScheme(
 
 @Composable
 fun AppTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
-    MaterialTheme(colorScheme = if (darkTheme) DarkColors else LightColors, typography = Typography, content = content)
+    val colors = if (darkTheme) DarkColors else LightColors
+    // Surface 없이 그리는 글씨도 다크 모드에서 흰색이 되도록 기본 글씨 색을 정한다
+    MaterialTheme(colorScheme = colors, typography = Typography) {
+        CompositionLocalProvider(LocalContentColor provides colors.onBackground, content = content)
+    }
 }
