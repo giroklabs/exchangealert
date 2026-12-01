@@ -1,4 +1,6 @@
 /** @type {import('tailwindcss').Config} */
+import colors from 'tailwindcss/colors'
+
 export default {
   content: [
     "./index.html",
@@ -7,6 +9,8 @@ export default {
   theme: {
     extend: {
       colors: {
+        // 환율알라미 앱처럼 푸른 기 없는 회색 (iOS 다크 모드와 같은 결)
+        gray: colors.neutral,
         primary: {
           50: '#f0fdf4',
           100: '#dcfce7',

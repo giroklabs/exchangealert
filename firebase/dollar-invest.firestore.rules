@@ -1,5 +1,6 @@
 // 달러인베스트(dollarinvest.pro) Firestore 규칙 — 프로젝트 dollar-invest-c893e
 // 2026-12-02: 남의 글 수정·글쓴이 사칭·방문자 수 덮어쓰기/삭제를 막음. 콘솔 규칙 탭에 붙여 넣고 게시.
+// 2026-12-02 b: 앱 스토어 버튼 클릭 수(app_clicks_날짜) 1씩 올리기 허용.
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -44,7 +45,12 @@ service cloud.firestore {
         ||
         (docId.matches('visitors_[0-9]{4}-[0-9]{2}-[0-9]{2}')
           && request.resource.data.keys().hasOnly(['date', 'count', 'lastUpdated'])
-          && request.resource.data.count == 1);
+          && request.resource.data.count == 1)
+        ||
+        // 앱 스토어 버튼 클릭 수 (ios·android 중 하나가 1)
+        (docId.matches('app_clicks_[0-9]{4}-[0-9]{2}-[0-9]{2}')
+          && request.resource.data.keys().hasOnly(['date', 'ios', 'android'])
+          && request.resource.data.get('ios', 0) + request.resource.data.get('android', 0) == 1);
 
       allow update: if
         (docId == 'total_stats'
@@ -53,7 +59,13 @@ service cloud.firestore {
         ||
         (docId.matches('visitors_[0-9]{4}-[0-9]{2}-[0-9]{2}')
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['count', 'lastUpdated'])
-          && request.resource.data.count == resource.data.count + 1);
+          && request.resource.data.count == resource.data.count + 1)
+        ||
+        (docId.matches('app_clicks_[0-9]{4}-[0-9]{2}-[0-9]{2}')
+          && ((request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ios'])
+                && request.resource.data.ios == resource.data.get('ios', 0) + 1)
+           || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['android'])
+                && request.resource.data.android == resource.data.get('android', 0) + 1)));
 
       allow delete: if false;
     }

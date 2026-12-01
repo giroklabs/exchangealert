@@ -7,6 +7,7 @@ import { AreaChart, Area, ResponsiveContainer, XAxis, YAxis, Tooltip } from 'rec
 import { TrendingUp, Target, ShieldCheck, AlertCircle, Compass, Globe, Copy, Check } from 'lucide-react';
 // import { Send } from 'lucide-react'; // 텔레그램 버튼 비활성화로 인한 주석 처리
 import { UnifiedFXChart } from './UnifiedFXChart';
+import { extractAiConclusion } from '../utils/appLinks';
 
 export function MarketDashboard({ initialData = null, isLoadingExternal = false }: { initialData?: DashboardData | null, isLoadingExternal?: boolean }) {
     const { theme } = useTheme();
@@ -15,6 +16,9 @@ export function MarketDashboard({ initialData = null, isLoadingExternal = false 
     const [isChartExpanded, setIsChartExpanded] = useState(true);
     const [isPredictionExpanded, setIsPredictionExpanded] = useState(true);
     const [isCopied, setIsCopied] = useState(false);
+    const [isAiOpen, setIsAiOpen] = useState(false);
+    const aiFx = extractAiConclusion(data?.forecast?.aiAnalysis, '환율');
+    const aiKospi = extractAiConclusion(data?.forecast?.aiAnalysis, '코스피');
     const handleCopy = () => {
         if (!data?.forecast?.aiAnalysis) return;
         const text = `🤖 달러 인베스트 AI 시장 분석\n\n${data.forecast.aiAnalysis}\n\n🌐 대시보드 확인: ${window.location.href}`;
@@ -187,7 +191,7 @@ export function MarketDashboard({ initialData = null, isLoadingExternal = false 
                 </button>
 
                 <div className={`transition-all duration-500 ease-in-out ${isPredictionExpanded ? 'max-h-[20000px] opacity-100' : 'max-h-0 opacity-0 overflow-hidden'}`}>
-                    <div className="p-6">
+                    <div className="p-3 md:p-6">
                         <div className="flex flex-col md:flex-row items-center gap-8">
                             <div className="flex-1 w-full space-y-4">
                                 <div className="grid grid-cols-1 xl:grid-cols-2 gap-10">
@@ -235,18 +239,18 @@ export function MarketDashboard({ initialData = null, isLoadingExternal = false 
                         </div>
 
                         {/* Gemini AI 심층 시장 분석 영역 */}
-                        <div className={`mt-8 p-8 rounded-2xl border-l-4 shadow-sm transition-all duration-300 ${theme === 'dark'
+                        <div className={`mt-8 p-4 md:p-8 text-left rounded-2xl border-l-4 shadow-sm transition-all duration-300 ${theme === 'dark'
                             ? 'bg-yellow-900/10 border-l-yellow-600 border-gray-700'
                             : 'bg-yellow-50/30 border-l-yellow-500 border-yellow-100/50'
                             }`}>
-                            <div className="flex items-center justify-between gap-3 mb-6">
+                            <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
                                 <div className="flex items-center gap-3">
                                     <div className={`p-2 rounded-xl ${theme === 'dark' ? 'bg-yellow-900/30 text-yellow-400' : 'bg-yellow-100 text-yellow-600'}`}>
                                         <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
                                         </svg>
                                     </div>
-                                    <h3 className={`text-xl font-black flex items-center gap-3 ${theme === 'dark' ? 'text-yellow-400' : 'text-yellow-900'}`}>
+                                    <h3 className={`text-xl font-black flex flex-wrap items-center gap-x-3 gap-y-1 ${theme === 'dark' ? 'text-yellow-400' : 'text-yellow-900'}`}>
                                         Gemini AI 심층 시장 분석
                                         {data?.forecast?.lastAiUpdate && (
                                             <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${theme === 'dark' ? 'bg-yellow-400/10 text-yellow-500/80' : 'bg-yellow-100/50 text-yellow-700/70'}`}>
@@ -294,7 +298,22 @@ export function MarketDashboard({ initialData = null, isLoadingExternal = false 
                                 </div>
                             </div>
 
-                            <div className="text-left space-y-4">
+                            {(aiFx || aiKospi) && (
+                                <div className={`mb-4 p-4 rounded-xl space-y-2 ${theme === 'dark' ? 'bg-gray-800/80' : 'bg-white border border-gray-100'}`}>
+                                    <div className={`text-xs font-bold ${theme === 'dark' ? 'text-gray-400' : 'text-gray-500'}`}>요약 · 실전 대응</div>
+                                    {aiFx && <p className={`text-[15px] leading-relaxed ${theme === 'dark' ? 'text-gray-100' : 'text-gray-900'}`}><strong>환율</strong> {aiFx}</p>}
+                                    {aiKospi && <p className={`text-[15px] leading-relaxed ${theme === 'dark' ? 'text-gray-100' : 'text-gray-900'}`}><strong>코스피</strong> {aiKospi}</p>}
+                                </div>
+                            )}
+
+                            <button
+                                onClick={() => setIsAiOpen(!isAiOpen)}
+                                className={`mb-2 text-sm font-bold px-4 py-2 rounded-xl transition-colors ${theme === 'dark' ? 'text-yellow-400 hover:bg-yellow-400/10' : 'text-yellow-800 hover:bg-yellow-100'}`}
+                            >
+                                {isAiOpen ? '전체 분석 접기 ▲' : '전체 분석 펼치기 ▼'}
+                            </button>
+
+                            <div className={`text-left space-y-4 ${isAiOpen ? '' : 'hidden'}`}>
                                 {data?.forecast?.aiAnalysis ? (
                                     data.forecast.aiAnalysis.split('\n').map((line, i) => {
                                         const trimmedLine = line.trim();
@@ -402,7 +421,7 @@ export function MarketDashboard({ initialData = null, isLoadingExternal = false 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* 블록별 섹션 */}
                 {['rates-dollar', 'risk', 'assets', 'funding-policy', 'global-indices'].map((blockId) => (
-                    <section key={blockId} className={`p-6 rounded-2xl shadow-xl border ${theme === 'dark' ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-100'}`}>
+                    <section key={blockId} className={`p-3 md:p-6 text-left rounded-2xl shadow-xl border ${theme === 'dark' ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-100'}`}>
                         <div className="flex items-center gap-3 mb-4">
                             {blockId === 'rates-dollar' ? <Globe className="w-5 h-5 text-slate-400" /> : 
                              blockId === 'risk' ? <AlertCircle className="w-5 h-5 text-slate-400" /> : 
@@ -429,13 +448,21 @@ export function MarketDashboard({ initialData = null, isLoadingExternal = false 
     );
 }
 
+/** 쉼표 없는 큰 숫자(예: 555786)에 쉼표를 넣음 */
+function formatIndicatorValue(v: string | number) {
+    const s = String(v);
+    if (!/^-?\d+(\.\d+)?$/.test(s)) return s;
+    const n = Number(s);
+    return Math.abs(n) >= 1000 ? n.toLocaleString('ko-KR', { maximumFractionDigits: 2 }) : s;
+}
+
 function IndicatorCard({ indicator, theme }: { indicator: MarketIndicator, theme: string }) {
     const isImpactUp = indicator.realizedImpact === 'up';
     const isImpactDown = indicator.realizedImpact === 'down';
     const chartColor = isImpactUp ? '#ef4444' : isImpactDown ? '#3b82f6' : '#9ca3af';
 
     return (
-        <div className={`p-5 rounded-2xl transition-all duration-300 border hover:scale-[1.01] shadow-md hover:shadow-xl ${theme === 'dark' ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-100'}`}>
+        <div className={`p-4 md:p-5 rounded-2xl transition-all duration-300 border hover:scale-[1.01] shadow-md hover:shadow-xl ${theme === 'dark' ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-100'}`}>
             <div className="flex justify-between items-start mb-3">
                 <div className="flex-1">
                     <span className={`text-xs font-bold px-2 py-0.5 rounded-full mb-2 inline-block ${theme === 'dark' ? 'bg-gray-700 text-gray-300' : 'bg-gray-100 text-gray-500'}`}>
@@ -446,9 +473,9 @@ function IndicatorCard({ indicator, theme }: { indicator: MarketIndicator, theme
                         {indicator.description}
                     </p>
                 </div>
-                <div className="text-right min-w-[120px]">
+                <div className="text-right shrink-0 pl-3">
                     <div className={`text-[22px] font-black leading-tight ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
-                        {indicator.value}<span className="text-xs ml-0.5 font-bold opacity-60">{indicator.unit}</span>
+                        {formatIndicatorValue(indicator.value)}<span className="text-xs ml-0.5 font-bold opacity-60">{indicator.unit}</span>
                     </div>
                     {indicator.diffPercent !== undefined && indicator.diffPercent !== 0 && (
                         <div className={`text-xs font-bold mt-1 flex items-center justify-end gap-1 ${indicator.trend === 'up' ? 'text-red-500' : indicator.trend === 'down' ? 'text-blue-500' : 'text-gray-400'}`}>
@@ -496,7 +523,7 @@ function MajorRateCard({ rate, theme }: { rate: MajorRate, theme: string }) {
         <div className={`p-4 rounded-2xl transition-all duration-300 border hover:shadow-xl ${theme === 'dark' ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-100'}`}>
             <div className="flex justify-between items-start mb-2">
                 <span className="text-2xl">{rate.flag}</span>
-                <div className={`text-xs font-bold px-2 py-0.5 rounded-full ${isUp ? 'bg-red-100 text-red-600' : isDown ? 'bg-blue-100 text-blue-600' : 'bg-gray-100'}`}>
+                <div className={`text-xs font-bold px-2 py-0.5 rounded-full ${isUp ? 'bg-red-100 text-red-600' : isDown ? 'bg-blue-100 text-blue-600' : theme === 'dark' ? 'bg-gray-700 text-gray-300' : 'bg-gray-100 text-gray-500'}`}>
                     {rate.changePercent}%
                 </div>
             </div>

@@ -219,13 +219,13 @@ export function UnifiedFXChart({ isEmbedded = false }: { isEmbedded?: boolean })
                     </span>
                 </div>
 
-                <div className="flex bg-gray-100 dark:bg-gray-900/50 p-1 rounded-xl items-center gap-1">
+                <div className="flex flex-wrap bg-gray-100 dark:bg-gray-900/50 p-1 rounded-xl items-center gap-1 max-w-full">
                     {(['1D', '1W', '1M', '1Y', 'ALL'] as const).map((p) => (
                         <button
                             key={p}
                             onClick={() => setPeriod(p)}
-                            className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all ${period === p
-                                ? 'bg-white dark:bg-gray-700 text-blue-600 dark:text-blue-400 shadow-sm'
+                            className={`px-3 sm:px-4 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all ${period === p
+                                ? 'bg-white dark:bg-gray-700 text-gray-900 dark:text-yellow-400 shadow-sm'
                                 : 'text-gray-500 hover:text-gray-700 dark:hover:text-gray-300'
                                 }`}
                         >
@@ -255,7 +255,7 @@ export function UnifiedFXChart({ isEmbedded = false }: { isEmbedded?: boolean })
                     <div className="w-px h-4 bg-gray-300 dark:bg-gray-700 mx-1"></div>
                     <button
                         onClick={() => setShowHistoryModal(true)}
-                        className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all text-gray-500 hover:text-blue-600 hover:bg-white dark:hover:bg-gray-700`}
+                        className={`px-3 sm:px-4 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all text-gray-500 hover:text-gray-900 hover:bg-white dark:hover:bg-gray-700`}
                     >
                         환율정보 📋
                     </button>

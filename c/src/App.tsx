@@ -17,6 +17,8 @@ import { CommunityBoard } from './components/CommunityBoard';
 import { FXHistoryTimeline } from './components/FXHistoryTimeline';
 import { DeveloperDashboard } from './components/DeveloperDashboard';
 import { LandingPage } from './components/LandingPage';
+import { AppHero } from './components/AppHero';
+import { AppPromo } from './components/AppPromo';
 import { fetchAllCurrentExchangeRates } from './services/exchangeRateService';
 import { fetchMarketDashboardData } from './services/marketDashboardService';
 import { fetchFXIntradayData } from './services/fxHistoryService';
@@ -33,7 +35,8 @@ function App() {
   const [dashboardData, setDashboardData] = useState<DashboardData | null>(null);
   const [isDataLoading, setIsDataLoading] = useState(true);
   const [showDevDashboard, setShowDevDashboard] = useState(false);
-  const [showLanding, setShowLanding] = useState(true); // 로컬 테스트용: 기본값 true
+  // 첫 화면은 바로 환율 대시보드. 소개 화면은 아래 '사이트소개'로만 연다.
+  const [showLanding, setShowLanding] = useState(false);
 
   const fetchGlobalData = async () => {
     try {
@@ -108,7 +111,7 @@ function App() {
   }
 
   return (
-    <div className={`min-h-screen transition-colors duration-500 ${theme === 'dark' ? 'bg-[#0a0a0c] text-gray-100' : 'bg-gray-50 text-gray-900'}`}>
+    <div className={`min-h-screen transition-colors duration-500 ${theme === 'dark' ? 'bg-black text-gray-100' : 'bg-gray-100 text-gray-900'}`}>
       {/* 헤더 */}
       <div className="max-w-6xl mx-auto px-4 pt-4 md:pt-8 w-full">
         <header className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-6 md:mb-8 w-full">
@@ -127,7 +130,7 @@ function App() {
             </div>
             {currentRateInfo && (
               <div className={`text-xs md:text-sm font-bold flex items-center flex-wrap gap-x-2 pt-1 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-500'}`}>
-                <span className={`text-sm md:text-base whitespace-nowrap ${theme === 'dark' ? 'text-yellow-400' : 'text-blue-600'}`}>
+                <span className={`text-sm md:text-base whitespace-nowrap ${theme === 'dark' ? 'text-yellow-400' : 'text-yellow-700'}`}>
                   원/달러 {currentRateInfo.rate.toLocaleString('ko-KR', { maximumFractionDigits: 2 })}원
                 </span>
                 <span className="text-[10px] md:text-xs font-medium whitespace-nowrap opacity-80">({currentRateInfo.time})</span>
@@ -192,7 +195,13 @@ function App() {
               ) : activeTab === 'history' ? (
                 <FXHistoryTimeline />
               ) : (
-                <MarketDashboard initialData={dashboardData} isLoadingExternal={isDataLoading} />
+                <>
+                  <AppHero theme={theme} rateInfo={currentRateInfo} data={dashboardData} />
+                  <MarketDashboard initialData={dashboardData} isLoadingExternal={isDataLoading} />
+                </>
+              )}
+              {['analysis', 'sevensplit', 'fx-profit', 'history', 'news'].includes(activeTab) && (
+                <AppPromo theme={theme} />
               )}
             </motion.div>
           </AnimatePresence>

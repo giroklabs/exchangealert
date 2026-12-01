@@ -214,7 +214,7 @@ const FRED_SERIES = [
 const ECOS_SERIES = [
     { id: 'bok-rate', statCode: '722Y001', item1: '0101000', name: '한국 기준금리', unit: '%', block: FACTOR_BLOCKS.RATES_DOLLAR.id, impact: 'down', source: '한국은행', description: '한국 기준금리, 한미 금리차 결정', cycle: 'D' },
     { id: 'investor-deposits', name: '투자자예탁금', unit: '억원', block: FACTOR_BLOCKS.ASSETS.id, impact: 'down', source: '금융투자협회/Yahoo', description: '증시 대기 자금, 투자 심리 지표', transform: 'wonToEok' },
-    { id: 'kr-cpi', statCode: '901Y009', item1: '0', name: '한국 소비자물가', unit: '%', block: FACTOR_BLOCKS.FUNDING_POLICY.id, impact: 'down', source: '한국은행', description: '한국 물가 지표, 금리 정책 영향', cycle: 'M' },
+    { id: 'kr-cpi', statCode: '901Y009', item1: '0', name: '한국 소비자물가지수', unit: 'pt', block: FACTOR_BLOCKS.FUNDING_POLICY.id, impact: 'down', source: '한국은행', description: '한국 물가 지표, 금리 정책 영향', cycle: 'M' },
     { id: 'kr-10y', statCode: '817Y002', item1: '010210000', name: '국고채 10년', unit: '%', block: FACTOR_BLOCKS.RATES_DOLLAR.id, impact: 'down', source: '한국은행', description: '한국 국고채 금리, 한미 금리차용', cycle: 'D' },
     { id: 'kr-2y', statCode: '817Y002', item1: '010190000', name: '국고채 2년', unit: '%', block: FACTOR_BLOCKS.RATES_DOLLAR.id, impact: 'down', source: '한국은행', description: '한미 2년물 금리차 계산용', cycle: 'D', hidden: true },
     { id: 'trade-balance', statCode: '301Y013', item1: '000000', name: '경상수지', unit: 'M$', block: FACTOR_BLOCKS.FUNDING_POLICY.id, impact: 'down', source: '한국은행', description: '수지 흑자 시 원화 가치 안정', cycle: 'M' },
@@ -2950,23 +2950,22 @@ async function main() {
         const currentDataPath = path.join(__dirname, '..', '..', 'data', 'exchange-rates.json');
         const currentRates = JSON.parse(fs.readFileSync(currentDataPath, 'utf8'));
 
-        // 전일 데이터 로드 (변동량 계산용)
-        const yesterdayRaw = new Date(new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Seoul' }));
-        yesterdayRaw.setDate(yesterdayRaw.getDate() - 1);
-        const yDateStr = yesterdayRaw.toLocaleDateString('en-CA', { timeZone: 'Asia/Seoul' });
-        const yesterdayDataPath = path.join(__dirname, '..', '..', 'data', 'daily', `exchange-rates-${yDateStr}.json`);
-
+        // 직전 고시 데이터 로드 (변동량 계산용).
+        // 달력상 어제가 아니라, 지금 쓰는 고시(rate_date)보다 앞선 가장 최근 고시 파일을 쓴다.
+        // (자정~다음 고시 전, 주말·휴일에 0.00%로 보이던 문제)
+        const metaItem = currentRates.find(r => r.cur_unit === 'META');
+        const currentRateDate = metaItem?.rate_date
+            || new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Seoul' });
+        const dailyDir = path.join(__dirname, '..', '..', 'data', 'daily');
+        const prevFile = fs.readdirSync(dailyDir)
+            .filter(f => /^exchange-rates-\d{4}-\d{2}-\d{2}\.json$/.test(f))
+            .filter(f => f.slice(15, 25) < currentRateDate)
+            .sort()
+            .pop();
         let yesterdayRates = [];
-        if (fs.existsSync(yesterdayDataPath)) {
-            yesterdayRates = JSON.parse(fs.readFileSync(yesterdayDataPath, 'utf8'));
-        } else {
-            // 어제가 없으면 그저께 시도 (주말 등 대비)
-            yesterdayRaw.setDate(yesterdayRaw.getDate() - 1);
-            const yDateStr2 = yesterdayRaw.toLocaleDateString('en-CA', { timeZone: 'Asia/Seoul' });
-            const yesterdayDataPath2 = path.join(__dirname, '..', '..', 'data', 'daily', `exchange-rates-${yDateStr2}.json`);
-            if (fs.existsSync(yesterdayDataPath2)) {
-                yesterdayRates = JSON.parse(fs.readFileSync(yesterdayDataPath2, 'utf8'));
-            }
+        if (prevFile) {
+            yesterdayRates = JSON.parse(fs.readFileSync(path.join(dailyDir, prevFile), 'utf8'));
+            console.log(`📅 변동 기준: ${prevFile.slice(15, 25)} 고시 (현재 ${currentRateDate})`);
         }
 
         for (const [curUnit, config] of Object.entries(MAJOR_CURRENCIES_MAP)) {

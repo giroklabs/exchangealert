@@ -71,13 +71,13 @@ export const BottomNavigation: React.FC<BottomNavigationProps> = ({ activeTab, o
               onClick={() => onTabChange(tab.id)}
               className={`flex flex-col items-center justify-center min-w-[72px] flex-shrink-0 snap-center px-1 transition-colors duration-200 ${
                 isActive 
-                  ? (theme === 'dark' ? 'text-blue-400' : 'text-blue-600') 
+                  ? (theme === 'dark' ? 'text-yellow-400' : 'text-yellow-600') 
                   : (theme === 'dark' ? 'text-gray-500 hover:text-gray-300' : 'text-gray-400 hover:text-gray-600')
               }`}
             >
               <div className={`p-1.5 rounded-2xl mb-1 transition-all duration-300 ${
-                isActive && theme === 'dark' ? 'bg-blue-500/10' : 
-                isActive && theme !== 'dark' ? 'bg-blue-50' : 'bg-transparent'
+                isActive && theme === 'dark' ? 'bg-yellow-400/10' : 
+                isActive && theme !== 'dark' ? 'bg-yellow-50' : 'bg-transparent'
               }`}>
                 {getIcon(tab.id, `w-5 h-5 ${isActive ? 'stroke-[2.5px]' : 'stroke-2'}`)}
               </div>
