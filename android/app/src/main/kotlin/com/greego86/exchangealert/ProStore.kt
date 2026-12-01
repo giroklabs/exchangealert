@@ -175,7 +175,9 @@ object ProStore {
     private fun setPro(value: Boolean) {
         if (debugOverride != null) return
         _isPro.value = value
-        prefs().edit().putBoolean(KEY_CACHED, value).apply()
+        val changed = prefs().getBoolean(KEY_CACHED, false) != value
+        prefs().edit().putBoolean(KEY_CACHED, value).commit()
+        if (changed) RateWidget.refresh(appContext)
     }
 
     fun purchase(activity: Activity) {

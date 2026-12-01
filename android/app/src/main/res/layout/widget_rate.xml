@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- iOS 위젯 작은 크기와 같은 배치: 통화 · 큰 환율 · 전일 대비 · 기준 시각 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="14dp"
+    android:background="@drawable/widget_bg">
+    <LinearLayout android:id="@+id/widget_content" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="bottom">
+            <TextView android:id="@+id/w_currency" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="USD"
+                android:textSize="16sp" android:textStyle="bold" android:textColor="@color/widget_text" />
+            <TextView android:id="@+id/w_unit" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginStart="4dp" android:textSize="11sp" android:textColor="@color/widget_secondary" />
+        </LinearLayout>
+        <FrameLayout android:layout_width="1dp" android:layout_height="0dp" android:layout_weight="1" />
+        <TextView android:id="@+id/w_rate" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1,333.70"
+            android:textSize="26sp" android:textStyle="bold" android:maxLines="1" android:textColor="@color/widget_text" />
+        <TextView android:id="@+id/w_change" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="▼7.40 (-0.55%)" android:textColor="#FF007AFF"
+            android:textSize="12sp" android:textStyle="bold" android:maxLines="1" />
+        <TextView android:id="@+id/w_updated" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="14:05 기준"
+            android:textSize="11sp" android:textColor="@color/widget_secondary" />
+        <TextView android:id="@+id/w_attr" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="By UniRateAPI" android:textSize="8sp" android:textColor="@color/widget_secondary" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/widget_locked" android:layout_width="match_parent" android:layout_height="match_parent"
+        android:orientation="vertical" android:gravity="center" android:visibility="gone">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🔒" android:textSize="16sp" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp"
+            android:text="프로 전용 위젯" android:textSize="12sp" android:textStyle="bold" android:textColor="@color/widget_text" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:gravity="center"
+            android:text="앱의 설정에서 프로를 활성화하세요" android:textSize="11sp" android:textColor="@color/widget_secondary" />
+    </LinearLayout>
+</LinearLayout>

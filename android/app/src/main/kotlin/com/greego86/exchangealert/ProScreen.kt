@@ -10,6 +10,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.Home
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -22,7 +23,7 @@ import androidx.compose.ui.unit.sp
 
 /**
  * iOS ProView: 환율알라미 프로 (한 번 결제, 평생). 안드로이드에 실제로 들어간 기능만 적는다
- * (없는 기능을 팔면 Play 정책 위반 — 위젯은 안드로이드 위젯을 넣은 뒤 목록에 추가).
+ * (없는 기능을 팔면 Play 정책 위반). 안드로이드는 잠금화면 위젯이 없어 홈 화면 위젯만 적는다.
  */
 @Composable
 fun ProScreen(onClose: () -> Unit) {
@@ -34,6 +35,7 @@ fun ProScreen(onClose: () -> Unit) {
 
     val features: List<Triple<ImageVector, String, String>> = listOf(
         Triple(Icons.Filled.Clear, "광고 제거", "화면 아래 배너 광고가 사라집니다"),
+        Triple(Icons.Filled.Home, "홈 화면 위젯", "앱을 열지 않고 환율을 바로 확인합니다"),
         Triple(Icons.Filled.Edit, "차트에 평단·목표가 선", "내 평균 매수가와 알림 목표가를 차트에 표시합니다"),
     )
 

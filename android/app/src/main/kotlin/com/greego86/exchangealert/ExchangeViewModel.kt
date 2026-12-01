@@ -52,6 +52,7 @@ class ExchangeViewModel(app: Application) : AndroidViewModel(app) {
     private var market: MarketSnapshot? = null
     private var lastMarketFetch = 0L
     private var loop: Job? = null
+    private var widgetKey: String? = null
 
     /** 화면이 보일 때 시작, 안 보이면 멈춘다 (배터리) */
     fun startAutoRefresh() {
@@ -96,10 +97,14 @@ class ExchangeViewModel(app: Application) : AndroidViewModel(app) {
             )
         }
         AlertChecker.check(app, shown)
+        // 위젯은 숫자가 바뀌었을 때만 다시 그린다 (2분마다 위젯까지 네트워크를 쓰지 않게)
+        val key = "${shown[state.value.selected]?.dealBasR}|${m?.fetchedAt}"
+        if (key != widgetKey) { widgetKey = key; RateWidget.refresh(app) }
     }
 
     fun select(c: CurrencyType) {
         AppStore.selectedCurrency = c
+        RateWidget.refresh(getApplication())
         _state.update { it.copy(selected = c) }
     }
 

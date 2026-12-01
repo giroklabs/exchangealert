@@ -49,7 +49,7 @@ fun SettingsScreen(onClose: () -> Unit, onPro: () -> Unit) {
                 Spacer(Modifier.width(14.dp))
                 Column(Modifier.weight(1f)) {
                     Text("환율알라미 프로", fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
-                    Text(if (isPro) "사용 중 · 감사합니다" else "광고 제거 · 차트 평단선", fontSize = 15.sp, color = AppColors.secondary())
+                    Text(if (isPro) "사용 중 · 감사합니다" else "광고 제거 · 위젯 · 차트 평단선", fontSize = 15.sp, color = AppColors.secondary())
                 }
                 if (isPro) Icon(Icons.Filled.CheckCircle, null, tint = AppColors.accentText())
                 else Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = AppColors.secondary())
