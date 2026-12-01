@@ -77,3 +77,13 @@ class AlertLogicTest {
         assertNull(h.lastBefore(CurrencyType.EUR, "2026-12-01"))
     }
 }
+
+class TimeAgoTest {
+    @Test fun korean() {
+        val now = 1_000_000_000_000L
+        org.junit.Assert.assertEquals("방금 전", timeAgo(now - 30_000, now))
+        org.junit.Assert.assertEquals("5분 전", timeAgo(now - 5 * 60_000, now))
+        org.junit.Assert.assertEquals("5시간 전", timeAgo(now - 5 * 3_600_000, now))
+        org.junit.Assert.assertEquals("2일 전", timeAgo(now - 2 * 86_400_000, now))
+    }
+}

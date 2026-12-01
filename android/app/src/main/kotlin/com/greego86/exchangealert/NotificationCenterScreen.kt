@@ -4,7 +4,6 @@ import android.Manifest
 import android.content.Intent
 import android.os.Build
 import android.provider.Settings
-import android.text.format.DateUtils
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -99,9 +98,16 @@ private fun sendTest(ctx: android.content.Context) {
     AppStore.addHistory("SYSTEM", if (Notifier.canNotify(ctx)) "테스트 알림이 발송되었습니다" else "알림이 꺼져 있습니다. '알림 권한 설정'에서 켜 주세요.")
 }
 
-private fun timeAgo(t: Long): String {
-    if (kotlin.math.abs(System.currentTimeMillis() - t) < 60_000) return "방금 전"
-    return DateUtils.getRelativeTimeSpanString(t, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS, DateUtils.FORMAT_ABBREV_RELATIVE).toString()
+/** 기기 언어와 관계없이 한국어로 (iOS와 같음): 방금 전 · N분 전 · N시간 전 · N일 전 · 날짜 */
+internal fun timeAgo(t: Long, now: Long = System.currentTimeMillis()): String {
+    val sec = (now - t) / 1000
+    return when {
+        kotlin.math.abs(sec) < 60 -> "방금 전"
+        sec < 3600 -> "${sec / 60}분 전"
+        sec < 86400 -> "${sec / 3600}시간 전"
+        sec < 86400 * 7 -> "${sec / 86400}일 전"
+        else -> java.text.SimpleDateFormat("M월 d일", java.util.Locale.KOREAN).format(java.util.Date(t))
+    }
 }
 
 fun openNotificationSettings(ctx: android.content.Context) {

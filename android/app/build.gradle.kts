@@ -13,12 +13,16 @@ if (file("google-services.json").exists()) {
 
 // 웹 자산을 iOS와 함께 쓰는 앱이면: val webAssets = rootProject.file("<iOS 폴더>/Resources/…") 를 두고 아래 sourceSets에 assets.srcDir(webAssets)
 
-// AdMob: 개발 빌드는 Google 공식 테스트 ID. 출시 빌드는 gradle.properties(또는 ~/.gradle/gradle.properties)에
+// AdMob: 개발 빌드는 Google 공식 테스트 ID. 출시 빌드는 admob.properties(이 폴더, 커밋 안 함 — 오픈견적과 같은 방식)에
 //   ADMOB_APP_ID=ca-app-pub-…~…, ADMOB_BANNER_ID=ca-app-pub-…/… 를 넣어야 만들어진다.
+val admobProps = Properties().apply {
+  val f = rootProject.file("admob.properties")
+  if (f.exists()) f.inputStream().use { load(it) }
+}
 val testAdmobAppId = "ca-app-pub-3940256099942544~3347511713"
 val testAdmobBannerId = "ca-app-pub-3940256099942544/9214589741"
-val releaseAdmobAppId = (findProperty("ADMOB_APP_ID") as String?)?.trim().orEmpty()
-val releaseAdmobBannerId = (findProperty("ADMOB_BANNER_ID") as String?)?.trim().orEmpty()
+val releaseAdmobAppId = (admobProps.getProperty("ADMOB_APP_ID") ?: findProperty("ADMOB_APP_ID") as String?)?.trim().orEmpty()
+val releaseAdmobBannerId = (admobProps.getProperty("ADMOB_BANNER_ID") ?: findProperty("ADMOB_BANNER_ID") as String?)?.trim().orEmpty()
 
 // 출시 서명: keystore.properties(커밋하지 않음)가 있으면 그 업로드 키로 서명한다.
 // Play 앱 서명을 쓰므로 이 키는 '업로드 키'다. 잃어버리면 Play Console에서 재설정할 수 있지만 꼭 백업한다.
@@ -120,7 +124,7 @@ tasks.matching { it.name == "bundleRelease" || it.name == "assembleRelease" }.co
   val ok = hasReleaseAdmobIds // 설정 캐시와 맞도록 값만 넘긴다
   doFirst {
     check(ok) {
-      "출시 빌드에는 실제 AdMob ID가 필요합니다: gradle.properties에 ADMOB_APP_ID, ADMOB_BANNER_ID를 넣어 주세요."
+      "출시 빌드에는 실제 AdMob ID가 필요합니다: admob.properties에 ADMOB_APP_ID, ADMOB_BANNER_ID를 넣어 주세요."
     }
   }
 }
