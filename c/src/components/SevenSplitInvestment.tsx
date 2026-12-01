@@ -237,11 +237,11 @@ export function SevenSplitInvestment() {
             </div>
 
             {/* 현재 상태 정보 */}
-            <div className={`p-4 rounded-xl flex justify-between items-center ${theme === 'dark' ? 'bg-gray-800/50' : 'bg-gray-100'}`}>
-                <span className={`font-medium ${theme === 'dark' ? 'text-gray-300' : 'text-gray-900 dark:text-white'}`}>
+            <div className={`p-4 rounded-xl flex flex-wrap gap-3 justify-between items-center ${theme === 'dark' ? 'bg-gray-800/50' : 'bg-gray-100'}`}>
+                <span className={`font-medium whitespace-nowrap ${theme === 'dark' ? 'text-gray-300' : 'text-gray-900 dark:text-white'}`}>
                     현재 원/달러 환율: <span className="text-xl font-bold">{currentRate.toLocaleString()}원</span>
                 </span>
-                <div className="flex gap-4 text-sm">
+                <div className="flex gap-4 text-sm whitespace-nowrap">
                     <div className="flex items-center gap-2">
                         <div className="w-3 h-3 bg-gray-800 dark:bg-gray-200 text-white dark:text-gray-900 rounded-full"></div>
                         <span className={theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}>운영 중</span>

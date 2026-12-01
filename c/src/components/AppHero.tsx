@@ -41,7 +41,7 @@ export function AppHero({ theme, rateInfo, data }: Props) {
                     )}
                 </div>
                 <div className={`mt-1 text-xs ${muted}`}>
-                    {rateInfo ? `${rateInfo.time.slice(0, 16)} 기준` : '불러오는 중'} · 변동은 직전 고시 대비
+                    {rateInfo ? `${rateInfo.time.slice(0, 16)} 기준` : '불러오는 중'} · 직전 고시 대비
                 </div>
 
                 {(conclusion || sentiment) && (

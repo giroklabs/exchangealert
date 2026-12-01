@@ -114,8 +114,8 @@ function App() {
     <div className={`min-h-screen transition-colors duration-500 ${theme === 'dark' ? 'bg-black text-gray-100' : 'bg-gray-100 text-gray-900'}`}>
       {/* 헤더 */}
       <div className="max-w-6xl mx-auto px-4 pt-4 md:pt-8 w-full">
-        <header className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-6 md:mb-8 w-full">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 w-full md:w-auto">
+        <header className="flex flex-row justify-between items-start md:items-center gap-3 md:gap-6 mb-4 md:mb-8 w-full">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 min-w-0">
             <div 
               onClick={() => { 
                 setActiveTab('dashboard'); 
@@ -124,12 +124,12 @@ function App() {
               className="flex items-center gap-2 md:gap-3 hover:opacity-80 transition-opacity cursor-pointer"
             >
               <img src={logo} alt="달러 인베스트 로고" className="w-8 h-8 md:w-10 md:h-10 rounded-xl shadow-sm flex-shrink-0" />
-              <h1 className={`text-xl md:text-2xl font-black tracking-tight whitespace-nowrap flex-shrink-0 ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
+              <h1 className={`text-lg sm:text-xl md:text-2xl font-black tracking-tight whitespace-nowrap flex-shrink-0 ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
                 달러 인베스트
               </h1>
             </div>
             {currentRateInfo && (
-              <div className={`text-xs md:text-sm font-bold flex items-center flex-wrap gap-x-2 pt-1 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-500'}`}>
+              <div className={`${activeTab === 'dashboard' ? 'hidden md:flex' : 'flex'} text-xs md:text-sm font-bold items-center flex-wrap gap-x-2 pt-1 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-500'}`}>
                 <span className={`text-sm md:text-base whitespace-nowrap ${theme === 'dark' ? 'text-yellow-400' : 'text-yellow-700'}`}>
                   원/달러 {currentRateInfo.rate.toLocaleString('ko-KR', { maximumFractionDigits: 2 })}원
                 </span>
@@ -137,7 +137,7 @@ function App() {
               </div>
             )}
           </div>
-          <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0 w-full md:w-auto overflow-x-auto hide-scrollbar pb-1 md:pb-0">
+          <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
             {isAdmin && (
               <button
                 onClick={() => setShowDevDashboard(true)}

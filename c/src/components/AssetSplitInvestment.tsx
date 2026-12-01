@@ -192,24 +192,24 @@ function SingleAssetManager({
     const totalRoi = totalInvested > 0 ? (totalValue / totalInvested - 1) * 100 : 0;
 
     return (
-        <div className={`p-6 rounded-2xl space-y-8 border shadow-xl ${theme === 'dark' ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-100'}`}>
+        <div className={`p-4 md:p-6 rounded-2xl space-y-8 border shadow-xl ${theme === 'dark' ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-100'}`}>
             {/* 헤더: 종목명 및 기본 정보 */}
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b pb-6 border-dashed border-gray-200">
-                <div className="flex items-center gap-4">
-                    <div className={`p-3 rounded-2xl ${theme === 'dark' ? 'bg-yellow-900/30' : 'bg-yellow-50'}`}>
+                <div className="flex items-center gap-4 min-w-0 w-full md:w-auto">
+                    <div className={`p-3 rounded-2xl shrink-0 ${theme === 'dark' ? 'bg-yellow-900/30' : 'bg-yellow-50'}`}>
                         <BarChart3 className="w-6 h-6 text-slate-400" />
                     </div>
-                    <div>
+                    <div className="min-w-0 flex-1">
                         <input
                             type="text"
                             value={investment.settings.assetName}
                             onChange={(e) => handleSettingUpdate('assetName', e.target.value)}
-                            className={`text-2xl font-black bg-transparent border-b-2 border-transparent hover:border-yellow-300 focus:border-yellow-500 focus:outline-none ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}
+                            className={`w-full min-w-0 text-2xl font-black bg-transparent border-b-2 border-transparent hover:border-yellow-300 focus:border-yellow-500 focus:outline-none ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}
                         />
                         <div className={`text-sm mt-1 font-medium ${totalRoi >= 0 ? 'text-red-500 font-bold' : 'text-blue-500 font-bold'}`}>
                             전체 수익률: {totalRoi >= 0 ? '+' : ''}{totalRoi.toFixed(2)}% ({Math.round(totalProfit).toLocaleString()}원)
                         </div>
-                        <div className={`text-[11px] mt-0.5 font-bold space-x-2 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-500'}`}>
+                        <div className={`text-[11px] mt-0.5 font-bold flex flex-wrap gap-x-2 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-500'}`}>
                             <span>매수총액: {Math.round(totalInvested).toLocaleString()}원</span>
                             <span>•</span>
                             <span>평단가: {Math.round(totalInvested / activeSlots.reduce((sum, s) => sum + s.quantity, 0) || 0).toLocaleString()}원</span>
@@ -690,13 +690,13 @@ export function AssetSplitInvestment() {
 
             {/* 액션 바 (FX Tracker와 동일한 스타일) */}
             <div className={`p-4 rounded-xl flex flex-col md:flex-row gap-4 justify-between items-center ${theme === 'dark' ? 'bg-gray-800/50' : 'bg-gray-100'}`}>
-                <div className="flex items-center gap-3">
-                    <span className={`font-medium ${theme === 'dark' ? 'text-gray-300' : 'text-gray-900'}`}>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-left">
+                    <span className={`font-medium whitespace-nowrap ${theme === 'dark' ? 'text-gray-300' : 'text-gray-900'}`}>
                         포트폴리오 관리:
                     </span>
                     <span className="text-sm text-gray-500">종목별 분할 매수 상황을 확인하세요.</span>
-                    <div className="flex items-center gap-2 ml-4 px-3 py-1 bg-white/50 dark:bg-gray-700/50 rounded-lg">
-                        <span className={`text-[10px] font-bold ${theme === 'dark' ? 'text-gray-400' : 'text-gray-500'}`}>
+                    <div className="flex items-center gap-2 md:ml-4 px-3 py-1 bg-white/50 dark:bg-gray-700/50 rounded-lg">
+                        <span className={`text-[10px] font-bold whitespace-nowrap ${theme === 'dark' ? 'text-gray-400' : 'text-gray-500'}`}>
                             실시간 시세: {new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })}
                         </span>
                         <button
