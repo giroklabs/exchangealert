@@ -1,0 +1,23 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+.kotlin
+
+# 출시 서명 키 (절대 커밋하지 않음, 따로 백업)
+keystore/
+keystore.properties
+
+# Firebase 설정(대표가 콘솔에서 받아 넣음, 공개 저장소라 커밋 안 함)
+app/google-services.json
