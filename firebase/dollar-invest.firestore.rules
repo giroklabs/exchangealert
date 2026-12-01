@@ -1,0 +1,66 @@
+// 달러인베스트(dollarinvest.pro) Firestore 규칙 — 프로젝트 dollar-invest-c893e
+// 2026-12-02: 남의 글 수정·글쓴이 사칭·방문자 수 덮어쓰기/삭제를 막음. 콘솔 규칙 탭에 붙여 넣고 게시.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 1. 커뮤니티 게시글
+    match /community_posts/{postId} {
+      allow read: if true;
+
+      // 글쓴이는 반드시 본인 uid
+      allow create: if request.auth != null
+        && request.resource.data.authorId == request.auth.uid
+        && validPost(request.resource.data);
+
+      allow update: if request.auth != null && (
+        // 글쓴이: 제목·내용·분위기·태그 수정 (글쓴이 정보는 못 바꿈)
+        (request.auth.uid == resource.data.authorId
+          && request.resource.data.diff(resource.data).affectedKeys()
+               .hasOnly(['title', 'content', 'sentiment', 'tags', 'reactions', 'comments'])
+          && validPost(request.resource.data))
+        ||
+        // 다른 사람: 반응·댓글만
+        (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reactions', 'comments'])
+          && request.resource.data.get('comments', []).size() <= 500)
+      );
+
+      allow delete: if request.auth != null && request.auth.uid == resource.data.authorId;
+    }
+
+    // 2. 개인 사용자 데이터 동기화 (본인 것만)
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // 3. 방문자 수 — 읽기는 누구나, 쓰기는 1씩 올리기만
+    match /analytics/{docId} {
+      allow read: if true;
+
+      allow create: if
+        (docId == 'total_stats'
+          && request.resource.data.keys().hasOnly(['totalVisitors'])
+          && request.resource.data.totalVisitors == 1)
+        ||
+        (docId.matches('visitors_[0-9]{4}-[0-9]{2}-[0-9]{2}')
+          && request.resource.data.keys().hasOnly(['date', 'count', 'lastUpdated'])
+          && request.resource.data.count == 1);
+
+      allow update: if
+        (docId == 'total_stats'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['totalVisitors'])
+          && request.resource.data.totalVisitors == resource.data.totalVisitors + 1)
+        ||
+        (docId.matches('visitors_[0-9]{4}-[0-9]{2}-[0-9]{2}')
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['count', 'lastUpdated'])
+          && request.resource.data.count == resource.data.count + 1);
+
+      allow delete: if false;
+    }
+
+    function validPost(d) {
+      return d.title is string && d.title.size() <= 200
+        && d.content is string && d.content.size() <= 5000;
+    }
+  }
+}
