@@ -50,7 +50,7 @@ object Cloud {
      */
     suspend fun syncAlerts(context: Context) {
         if (!isAvailable(context)) return
-        val token = AppStore.fcmToken ?: refreshToken(context) ?: return
+        val token = AppStore.fcmToken ?: refreshToken(context) ?: run { Log.w(TAG, "FCM 토큰 없음 — 알림 동기화 건너뜀"); return }
         if (!signIn()) return
         val uid = FirebaseAuth.getInstance().currentUser?.uid ?: return
         val db = FirebaseFirestore.getInstance()
@@ -69,7 +69,10 @@ object Cloud {
         val prev = AppStore.previousFcmToken
         if (prev != null && prev != token) alerts.keys.forEach { batch.delete(db.collection("alerts").document("${prev}_${it.name}")) }
         runCatching { batch.commit().await() }
-            .onSuccess { if (prev != null) AppStore.previousFcmToken = null }
+            .onSuccess {
+                if (prev != null) AppStore.previousFcmToken = null
+                Log.i(TAG, "알림 동기화 완료: 켜짐 ${alerts.count { it.value.isEnabled }}개")
+            }
             .onFailure { Log.w(TAG, "알림 동기화 실패: ${it.message}") }
     }
 }
