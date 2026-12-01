@@ -67,9 +67,9 @@
       "realtimeSymbol": "DX-Y.NYB",
       "fredId": "DTWEXBGS",
       "isRealtime": true,
-      "value": "104.288",
-      "diff": -0.1,
-      "diffPercent": -0.1,
+      "value": "104.306",
+      "diff": -0.08,
+      "diffPercent": -0.08,
       "trend": "down",
       "realizedImpact": "down",
       "history": [
@@ -111,7 +111,7 @@
         },
         {
           "date": "2026-12-01",
-          "value": 104.29
+          "value": 104.31
         }
       ]
     },
@@ -126,16 +126,12 @@
       "realtimeSymbol": "^TNX",
       "fredId": "GS10",
       "isRealtime": true,
-      "value": "4.923",
-      "diff": -0.02,
-      "diffPercent": -0.4,
-      "trend": "down",
-      "realizedImpact": "down",
+      "value": "5.002",
+      "diff": 0.08,
+      "diffPercent": 1.63,
+      "trend": "up",
+      "realizedImpact": "up",
       "history": [
-        {
-          "date": "2026-11-16",
-          "value": 5.12
-        },
         {
           "date": "2026-11-17",
           "value": 5.1
@@ -171,6 +167,10 @@
         {
           "date": "2026-11-30",
           "value": 4.92
+        },
+        {
+          "date": "2026-12-01",
+          "value": 5
         }
       ]
     },
@@ -184,9 +184,9 @@
       "description": "시장 불안정성 및 공포 심리 지표",
       "realtimeSymbol": "^VIX",
       "isRealtime": true,
-      "value": "21.01",
-      "diff": -0.95,
-      "diffPercent": -4.33,
+      "value": "21.03",
+      "diff": -0.93,
+      "diffPercent": -4.23,
       "trend": "down",
       "realizedImpact": "down",
       "history": [
@@ -228,7 +228,7 @@
         },
         {
           "date": "2026-12-01",
-          "value": 21.01
+          "value": 21.03
         }
       ]
     },
@@ -767,9 +767,9 @@
       "realtimeSymbol": "NQ=F",
       "fredId": null,
       "isRealtime": true,
-      "value": "27,237.75",
-      "diff": 137.25,
-      "diffPercent": 0.51,
+      "value": "27,254",
+      "diff": 153.5,
+      "diffPercent": 0.57,
       "trend": "up",
       "realizedImpact": "down",
       "history": [
@@ -811,7 +811,7 @@
         },
         {
           "date": "2026-12-01",
-          "value": 27237.75
+          "value": 27254
         }
       ]
     },
@@ -826,9 +826,9 @@
       "realtimeSymbol": "ES=F",
       "fredId": null,
       "isRealtime": true,
-      "value": "7,381.5",
-      "diff": 30.5,
-      "diffPercent": 0.41,
+      "value": "7,386",
+      "diff": 35,
+      "diffPercent": 0.48,
       "trend": "up",
       "realizedImpact": "down",
       "history": [
@@ -870,7 +870,7 @@
         },
         {
           "date": "2026-12-01",
-          "value": 7381.5
+          "value": 7386
         }
       ]
     },
@@ -884,9 +884,9 @@
       "description": "유가 상승 시 인플레 및 달러 수요",
       "realtimeSymbol": "CL=F",
       "isRealtime": true,
-      "value": "84.59",
-      "diff": 2.19,
-      "diffPercent": 2.66,
+      "value": "84.57",
+      "diff": 2.17,
+      "diffPercent": 2.63,
       "trend": "up",
       "realizedImpact": "up",
       "history": [
@@ -928,7 +928,7 @@
         },
         {
           "date": "2026-12-01",
-          "value": 84.59
+          "value": 84.57
         }
       ]
     },
@@ -1968,14 +1968,10 @@
       "impact": "up",
       "source": "계산치",
       "description": "금리차 확대 시 자본 유출 압력 가중 (환율 상승 요인)",
-      "value": "1.06",
-      "trend": "down",
-      "realizedImpact": "down",
+      "value": "1.14",
+      "trend": "up",
+      "realizedImpact": "up",
       "history": [
-        {
-          "date": "2026-11-16",
-          "value": 1.15
-        },
         {
           "date": "2026-11-17",
           "value": 1.12
@@ -2011,6 +2007,10 @@
         {
           "date": "2026-11-30",
           "value": 1.08
+        },
+        {
+          "date": "2026-12-01",
+          "value": 1.14
         }
       ]
     },
@@ -2289,24 +2289,24 @@
   "forecast": {
     "sentiment": "환율 하락 우세",
     "kospiSentiment": "보합",
-    "upProb": 35,
-    "downProb": 65,
-    "kospiUpProb": 55,
-    "kospiDownProb": 45,
+    "upProb": 37,
+    "downProb": 63,
+    "kospiUpProb": 50,
+    "kospiDownProb": 50,
     "timeframes": {
       "d1": {
-        "upProb": 49,
-        "downProb": 51,
+        "upProb": 50,
+        "downProb": 50,
         "basis": "초단기 기술적지표(MACD/Stoch)+실시간거시강조"
       },
       "d5": {
-        "upProb": 40,
-        "downProb": 60,
+        "upProb": 42,
+        "downProb": 58,
         "basis": "모멘텀+수급·달러사이클중심"
       },
       "d20": {
-        "upProb": 31,
-        "downProb": 69,
+        "upProb": 33,
+        "downProb": 67,
         "basis": "ECOS+경상·외환중심"
       }
     },
@@ -2314,10 +2314,10 @@
     "detailedAnalysis": "🤖 달러 인베스트 AI 분석\n\n**2026년 12월 1일 한국 외환 및 증시 분석 보고서**\n\n파트A: 원/달러 환율 분석\n현재 원/달러 환율은 1326.61원으로, 정량예측모델에 따르면 향후 1~5거래일 내 환율 상승 확률은 35%로 낮은 수준을 보이고 있어 원화 강세 또는 제한적인 움직임이 예상됩니다. 현재 환율은 볼린저밴드 하단인 1324.29원에 근접해 있으며, RSI(14일)가 34.6, Stochastic %K가 7.8%로 단기 과매도 영역에 진입하여 기술적으로는 단기 반등 가능성도 존재합니다. 그러나 달러인덱스(DXY)의 단기 5일 모멘텀이 -15.98%로 크게 하락하며 전반적인 달러 약세 흐름이 뚜렷하여 원화 강세 압력이 우세할 것으로 보입니다. 단기적으로는 5일 이동평균선인 1339.46원과 20일 이동평균선인 1340.57원 부근이 저항선으로 작용할 수 있으며, 하방으로는 60일 지지선인 1319.52원까지 추가 하락 가능성도 열려 있습니다. 따라서 현재 구간에서는 단기 과매도에 따른 기술적 반등 시 매도 포지션을 고려하거나, 추가적인 하락을 확인하며 관망하는 전략이 유효하며, 주요 저항선은 1340.57원, 지지선은 1319.52원으로 판단됩니다. ① 정량예측모델에서 환율 상승 확률이 35%로 낮은 점. ② 달러인덱스(DXY)의 단기 5일 모멘텀이 -15.98%로 크게 하락하며 원화 강세 압력이 강화되는 점. ③ 원/달러 환율이 볼린저밴드 하단(1324.29원)에 근접하고 RSI 34.6, Stochastic 7.8%로 단기 과매도 상태에 진입하여 기술적 반등 여지는 있으나 추세는 하방에 가깝다는 점.\n\n파트B: 코스피 지수 분석\n현재 코스피 지수는 5,284.58pt를 기록하고 있으며, 정량예측모델은 향후 1~5거래일 내 지수 상승 확률을 55%로 예상하며 긍정적인 흐름을 시사합니다. 반도체(SOX) 단기 5일 모멘텀이 12.25%로 매우 강력한 상승세를 보이고 나스닥 선물 역시 2.01%의 강한 흐름을 나타내고 있어 국내 IT 대형주를 중심으로 한 증시 전반의 상승 기조가 지속될 것으로 전망됩니다. 코스피는 최근 5거래일간 5.56%의 강한 상승 모멘텀을 기록했으며, 5일 이동평균선(4966.03pt)이 20일 이동평균선(5104.14pt) 위에 위치하며 단기적으로 긍정적인 정배열 초입을 형성하고 있습니다. 상단으로는 볼린저밴드 상단인 5604.2pt까지의 상승 여력이 충분하며, 주요 저항선은 5604.2pt로 설정할 수 있습니다. 하방 지지선으로는 단기 이동평균선인 5104.14pt와 4966.03pt가 유효하며, 매수 포지션 유지 또는 신규 매수 접근이 유리한 시점으로 판단됩니다. ① 정량예측모델에서 코스피 상승 확률이 55%로 상승 가능성을 시사하는 점. ② 반도체(SOX) 단기 5일 모멘텀이 12.25%로 강력한 상승세를 보이며 국내 IT 대형주에 긍정적인 영향을 미칠 것으로 예상되는 점. ③ 코스피 지수가 최근 5거래일간 5.56% 상승하는 강한 단기 모멘텀을 보이며 이동평균선이 정배열 초입을 형성하는 점.\n\n실전 투자 대응\n환율: 원/달러 환율 1326.61원, 단기 과매도 및 달러 약세로 1319.52원 지지 확인 후 1340.57원 저항까지 관망.\n코스피: 코스피 지수 5284.58pt, IT 주도 상승 모멘텀 지속되며 5604.2pt 목표로 매수 대응.",
     "lastAiUpdate": 1796128400084,
     "score": {
-      "upScore": 33.57613962989067,
-      "downScore": 61.83922606994251,
-      "kospiUpScore": 22.580215215914013,
-      "kospiDownScore": 18.692113943367143
+      "upScore": 35.582950207205066,
+      "downScore": 60.099096244602116,
+      "kospiUpScore": 21.402286622892344,
+      "kospiDownScore": 21.04273637068418
     }
   },
   "technicals": {
@@ -2389,5 +2389,5 @@
     "kospiRecentHitRate": 100,
     "kospiTotal": 89
   },
-  "lastUpdate": "2026. 12. 1. PM 1:33:00"
+  "lastUpdate": "2026. 12. 1. PM 1:37:58"
 }
