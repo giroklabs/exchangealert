@@ -14,16 +14,19 @@ iOS 1.9.0(프로 포함)을 기준으로 옮긴다. 2026-12-01 main에 합침.
 
 iOS와 다른 점: 잠금화면 위젯 없음(안드로이드에 없음), 애플워치 없음.
 
+| Play 준비 | 업로드 키(`keystore/upload.jks`, 백업 `~/.config/giroklabs/exchangealert-upload.*`), 문안 `../docs/listing.json`(play 칸·프로 상품), 스크린샷 6장·그래픽 이미지·아이콘 `docs/store/`(다시 만들기 `make_play_shots.py`) | play-fill check 막힘 0, 서명된 AAB 시험 빌드(시험 ID라 지움) |
+
 ## 대표 할 일 (Claude가 못 하는 것)
 1. **Firebase 콘솔**(exchange-alert-91b92) → 앱 추가 → Android, 패키지 `com.greego86.exchangealert` → 받은 `google-services.json`을 `android/app/`에 넣기. 넣기 전에는 시장 환율·서버 푸시 없이 고시 환율·기기 안 알림으로만 동작한다. (공개 저장소라 이 파일은 `.gitignore`에 있음)
-2. **업로드 키** 만들기(비밀번호는 대표가) → `android/keystore.properties`(커밋 안 됨), 키 파일 따로 백업.
-3. **AdMob** 안드로이드 앱·배너 만들기 → `~/.gradle/gradle.properties`에 `ADMOB_APP_ID`, `ADMOB_BANNER_ID`.
-4. **Play Console**: 앱 만들기, 한 번 구입 상품 `com.greego86.exchangealert.pro.lifetime` 2,900원, 데이터 보안 양식(아래), 콘텐츠 등급.
+2. ~~업로드 키~~ — Claude가 만듦(2026-12-01). 키 파일·비밀번호는 `~/.config/giroklabs/exchangealert-upload.jks·.properties`에 백업, 맥 밖(외장·클라우드)에도 한 부 두기.
+3. **AdMob** 안드로이드 앱(패키지 `com.greego86.exchangealert`)·배너 만들기 → `android/admob.properties`에 `ADMOB_APP_ID=…`, `ADMOB_BANNER_ID=…` (커밋 안 됨). 넣으면 Claude가 `./gradlew bundleRelease`로 AAB를 만든다.
+4. **Play Console**: 앱 만들기 → 내부 테스트에 첫 AAB 올리기(앱 서명) → 앱 콘텐츠(데이터 보안 아래 메모, 콘텐츠 등급, 타깃 연령, 광고 포함). 그다음 이름·설명·스크린샷·**프로 상품**은 Claude가 API(`play-fill.mjs apply·images·iap`)로 넣는다.
 
 데이터 보안 양식 메모: AdMob(대략 위치·광고 ID·앱 상호작용·진단 수집·공유) + Firebase(기기 식별값: FCM 토큰·익명 사용자 ID, 앱 설정: 알림 기준값 — 목표 환율 푸시용, 전송 중 암호화). 개인 이름·연락처·결제 정보는 받지 않음.
 
 ## 남은 개발
 - Firebase 넣은 뒤: 시장 환율 표시·FCM 푸시·`alerts` 문서 생성 실제 확인
-- Play 스크린샷(1080×1920, 프로 상태)·그래픽 이미지 1024×500·문안(`docs/listing.json` play 칸)
+- AdMob ID 받으면: 출시 AAB 만들기
+- 첫 AAB 올린 뒤: `node ~/.claude/skills/store-ready/scripts/play-fill.mjs diff|apply|images|iap ../docs/listing.json`
 - 실기기(대표 폰) 확인: 실결제(테스트 계정), 실광고, 알림 권한 흐름
 - 출시 빌드 `./gradlew bundleRelease`(키·AdMob ID 넣은 뒤)
