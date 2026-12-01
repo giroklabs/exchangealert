@@ -63,7 +63,7 @@ fun ProScreen(onClose: () -> Unit) {
             Text("환율 알림, 환율 추이 차트, 환차익 계산기는 지금처럼 무료로 계속 사용할 수 있습니다.", fontSize = 11.sp, color = AppColors.secondary())
         }
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-        Column(Modifier.padding(horizontal = 20.dp).padding(top = 10.dp, bottom = 12.dp).navigationBarsPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(top = 10.dp, bottom = 12.dp).navigationBarsPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
             if (isPro) {
                 Row(Modifier.height(52.dp), verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Filled.CheckCircle, null, tint = AppColors.accentText()); Spacer(Modifier.width(6.dp))
