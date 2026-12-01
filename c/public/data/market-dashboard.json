@@ -67,9 +67,9 @@
       "realtimeSymbol": "DX-Y.NYB",
       "fredId": "DTWEXBGS",
       "isRealtime": true,
-      "value": "104.726",
-      "diff": 0.34,
-      "diffPercent": 0.33,
+      "value": "104.725",
+      "diff": 0.33,
+      "diffPercent": 0.32,
       "trend": "up",
       "realizedImpact": "up",
       "history": [
@@ -111,7 +111,7 @@
         },
         {
           "date": "2026-12-01",
-          "value": 104.73
+          "value": 104.72
         }
       ]
     },
@@ -1258,8 +1258,8 @@
       "id": "kr-cpi",
       "statCode": "901Y009",
       "item1": "0",
-      "name": "한국 소비자물가",
-      "unit": "%",
+      "name": "한국 소비자물가지수",
+      "unit": "pt",
       "block": "funding-policy",
       "impact": "down",
       "source": "한국은행",
@@ -2188,9 +2188,9 @@
       "unit": "원",
       "flag": "🇺🇸",
       "value": "1,333.70",
-      "change": "0.00",
-      "changePercent": "0.00",
-      "trend": "neutral"
+      "change": "-7.40",
+      "changePercent": "-0.55",
+      "trend": "down"
     },
     {
       "id": "jpy-krw",
@@ -2199,9 +2199,9 @@
       "flag": "🇯🇵",
       "is100Yen": true,
       "value": "835.39",
-      "change": "0.00",
-      "changePercent": "0.00",
-      "trend": "neutral"
+      "change": "-5.53",
+      "changePercent": "-0.66",
+      "trend": "down"
     },
     {
       "id": "eur-krw",
@@ -2209,9 +2209,9 @@
       "unit": "원",
       "flag": "🇪🇺",
       "value": "1,451.87",
-      "change": "0.00",
-      "changePercent": "0.00",
-      "trend": "neutral"
+      "change": "-15.03",
+      "changePercent": "-1.02",
+      "trend": "down"
     },
     {
       "id": "cny-krw",
@@ -2219,9 +2219,9 @@
       "unit": "원",
       "flag": "🇨🇳",
       "value": "199.92",
-      "change": "0.00",
-      "changePercent": "0.00",
-      "trend": "neutral"
+      "change": "-1.32",
+      "changePercent": "-0.66",
+      "trend": "down"
     }
   ],
   "stockPrices": [
@@ -2389,5 +2389,5 @@
     "kospiRecentHitRate": 100,
     "kospiTotal": 89
   },
-  "lastUpdate": "2026. 12. 1. PM 10:57:49"
+  "lastUpdate": "2026. 12. 1. PM 11:03:36"
 }
