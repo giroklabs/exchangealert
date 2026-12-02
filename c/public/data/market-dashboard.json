@@ -471,16 +471,12 @@
       "realtimeSymbol": "^KS11",
       "fredId": null,
       "isRealtime": true,
-      "value": "5,284.58",
-      "diff": 63.41,
-      "diffPercent": 1.21,
+      "value": "5,412.55",
+      "diff": 127.97,
+      "diffPercent": 2.42,
       "trend": "up",
       "realizedImpact": "down",
       "history": [
-        {
-          "date": "2026-11-18",
-          "value": 5067.44
-        },
         {
           "date": "2026-11-19",
           "value": 5137.89
@@ -516,6 +512,10 @@
         {
           "date": "2026-12-01",
           "value": 5284.58
+        },
+        {
+          "date": "2026-12-02",
+          "value": 5412.55
         }
       ]
     },
@@ -531,51 +531,51 @@
       "historySymbol": "122630.KS",
       "fredId": null,
       "isRealtime": true,
-      "value": "97,195",
-      "diff": 3869.79,
-      "diffPercent": 4.15,
+      "value": "102,115",
+      "diff": 5166.06,
+      "diffPercent": 5.33,
       "trend": "up",
       "realizedImpact": "down",
       "history": [
         {
-          "date": "2026-11-18",
-          "value": 90739.8
-        },
-        {
           "date": "2026-11-19",
-          "value": 93467
+          "value": 93230.37
         },
         {
           "date": "2026-11-20",
-          "value": 83275.45
+          "value": 83064.63
         },
         {
           "date": "2026-11-23",
-          "value": 77704.29
+          "value": 77507.57
         },
         {
           "date": "2026-11-24",
-          "value": 88296.16
+          "value": 88072.63
         },
         {
           "date": "2026-11-25",
-          "value": 75777.74
+          "value": 75585.9
         },
         {
           "date": "2026-11-26",
-          "value": 76536.68
+          "value": 76342.92
         },
         {
           "date": "2026-11-27",
-          "value": 83292.13
+          "value": 83081.26
         },
         {
           "date": "2026-11-30",
-          "value": 93325.21
+          "value": 93088.95
         },
         {
           "date": "2026-12-01",
-          "value": 97195
+          "value": 96948.94
+        },
+        {
+          "date": "2026-12-02",
+          "value": 102115
         }
       ]
     },
@@ -767,9 +767,9 @@
       "realtimeSymbol": "NQ=F",
       "fredId": null,
       "isRealtime": true,
-      "value": "27,516.5",
-      "diff": 32.75,
-      "diffPercent": 0.12,
+      "value": "27,514.25",
+      "diff": 30.5,
+      "diffPercent": 0.11,
       "trend": "up",
       "realizedImpact": "down",
       "history": [
@@ -811,7 +811,7 @@
         },
         {
           "date": "2026-12-02",
-          "value": 27516.5
+          "value": 27514.25
         }
       ]
     },
@@ -826,9 +826,9 @@
       "realtimeSymbol": "ES=F",
       "fredId": null,
       "isRealtime": true,
-      "value": "7,412.5",
-      "diff": 6.5,
-      "diffPercent": 0.09,
+      "value": "7,411.25",
+      "diff": 5.25,
+      "diffPercent": 0.07,
       "trend": "up",
       "realizedImpact": "down",
       "history": [
@@ -870,7 +870,7 @@
         },
         {
           "date": "2026-12-02",
-          "value": 7412.5
+          "value": 7411.25
         }
       ]
     },
@@ -884,11 +884,11 @@
       "description": "유가 상승 시 인플레 및 달러 수요",
       "realtimeSymbol": "CL=F",
       "isRealtime": true,
-      "value": "86.17",
-      "diff": 0,
-      "diffPercent": 0,
-      "trend": "neutral",
-      "realizedImpact": "neutral",
+      "value": "86.15",
+      "diff": -0.02,
+      "diffPercent": -0.02,
+      "trend": "down",
+      "realizedImpact": "down",
       "history": [
         {
           "date": "2026-11-18",
@@ -928,7 +928,7 @@
         },
         {
           "date": "2026-12-02",
-          "value": 86.17
+          "value": 86.15
         }
       ]
     },
@@ -2231,8 +2231,8 @@
       "market": "domestic",
       "name": "삼성전자",
       "enName": "Samsung Electronics",
-      "price": 198900,
-      "changePercent": "+2.95",
+      "price": 198100,
+      "changePercent": "+2.54",
       "trend": "up"
     },
     {
@@ -2241,8 +2241,8 @@
       "market": "domestic",
       "name": "SK하이닉스",
       "enName": "SK Hynix",
-      "price": 1321000,
-      "changePercent": "+4.84",
+      "price": 1318000,
+      "changePercent": "+4.60",
       "trend": "up"
     },
     {
@@ -2251,8 +2251,8 @@
       "market": "domestic",
       "name": "현대차",
       "enName": "Hyundai Motor",
-      "price": 282000,
-      "changePercent": "+0.71",
+      "price": 280500,
+      "changePercent": "+0.18",
       "trend": "up"
     },
     {
@@ -2271,8 +2271,8 @@
       "market": "domestic",
       "name": "네이버",
       "enName": "NAVER",
-      "price": 165650,
-      "changePercent": "+0.64",
+      "price": 165100,
+      "changePercent": "+0.30",
       "trend": "up"
     },
     {
@@ -2281,9 +2281,9 @@
       "market": "domestic",
       "name": "카카오",
       "enName": "Kakao",
-      "price": 31000,
-      "changePercent": "+0.00",
-      "trend": "neutral"
+      "price": 30950,
+      "changePercent": "-0.16",
+      "trend": "down"
     }
   ],
   "forecast": {
@@ -2314,8 +2314,8 @@
     "detailedAnalysis": "🤖 달러 인베스트 AI 분석\n\n**2026년년 12월 2일 한국 외환 및 증시 분석 보고서**\n\n파트A: 원/달러 환율 분석\n현재 원/달러 환율은 1327.99원으로, 정량예측모델은 향후 1~5거래일 내 환율 상승 확률을 40%로 낮게 제시하며 하방 압력 지속을 시사합니다. 최근 DXY의 강한 하락 모멘텀(-15.57%)과 원/달러 환율 자체의 지속적인 하락 추세가 맞물려 단기적으로 1323.44원의 볼린저밴드 하단 또는 60일 지지선인 1319.52원까지 추가 하락 가능성이 열려 있습니다. 다만, RSI(14일)가 36.4, Stochastic(%K)가 20.3%로 과매도권에 진입하고 있어 1319.52원 부근에서는 단기 반등 시도 가능성도 있습니다. 따라서 1337.7원의 MA5 또는 1339.94원의 MA20을 단기 저항선으로 보고, 하방 압력이 우세하므로 매도 포지션을 유지하거나 관망하는 전략이 유효해 보이며, 1319.52원 지지선 근접 시에는 신중하게 접근할 필요가 있습니다. ① DXY의 강력한 단기 하락 모멘텀(-15.57%)이 원화 강세에 우호적으로 작용하고 있습니다. ② 환율의 단기 이동평균선(MA5 1337.7원, MA20 1339.94원)이 현 환율 수준보다 위에 위치하며 하락 모멘텀을 지지하고 있습니다. ③ RSI(14일) 36.4와 Stochastic(%K) 20.3% 등 기술적 지표가 과매도권에 진입하며 단기 반등 가능성을 열어두고 있어 하방 경직성을 확보할 수 있습니다.\n\n파트B: 코스피 지수 분석\n현재 코스피 지수는 5,284.58pt로, 정량예측모델은 향후 1~5거래일 내 지수 상승 확률을 46%로 제시하며 제한적인 상승 여력 또는 보합 가능성을 나타냅니다. 반도체(SOX) 단기 5일 모멘텀 3.08%와 나스닥 선물 단기 흐름 2.59% 등 대외 기술주 지표가 긍정적인 점은 코스피에 우호적으로 작용할 것으로 예상됩니다. 코스피는 최근 5일간 5.56%의 강한 상승 모멘텀을 보였으며, 현재 지수는 MA5 4966.03pt와 MA20 5104.14pt 위에 위치하며 단기적으로 긍정적인 흐름을 이어가고 있습니다. 다만, RSI(14일)가 47.9로 중립적인 수준이고, 장기 이동평균선인 MA60 5967.89pt와의 괴리가 크다는 점은 추가 상승에 대한 부담으로 작용할 수 있습니다. 따라서 5104.14pt를 단기 지지선으로, 5604.2pt의 볼린저밴드 상단을 저항선으로 설정하고, 현재의 상승 흐름을 이어가는 동안 매수 포지션을 유지하되, 저항선 근접 시 이익 실현을 고려하는 관망 전략이 유효해 보입니다. ① 반도체(SOX) 및 나스닥 선물 시장의 긍정적인 흐름이 국내 증시에 우호적으로 작용하고 있습니다. ② 코스피 지수가 MA5 4966.03pt와 MA20 5104.14pt 위에 위치하며 단기 상승 추세를 유지하고 있습니다. ③ 정량예측모델의 상승 확률이 46%로 높지 않아 추가 급등보다는 제한적인 상승 또는 박스권 흐름 가능성이 상존합니다.\n\n실전 투자 대응\n환율: USD/KRW는 1327.99원. 하방 압력 지속, 1319.52원 지지선에서 관망.\n코스피: 5,284.58pt. 대외 호재로 단기 상승 흐름. 5604.2pt 저항선 근접 시 이익 실현.",
     "lastAiUpdate": 1796168315998,
     "score": {
-      "upScore": 37.40258498674942,
-      "downScore": 58.06205234255683,
+      "upScore": 37.402154151092105,
+      "downScore": 58.477581831224434,
       "kospiUpScore": 18.87829161929193,
       "kospiDownScore": 21.431119053238834
     }
@@ -2351,32 +2351,32 @@
     "compoundSignals": []
   },
   "kospiTechnicals": {
-    "rsi14": 47.9,
-    "ma5": 4966.03,
-    "ma20": 5104.14,
-    "ma60": 5967.89,
+    "rsi14": 51.5,
+    "ma5": 5109.04,
+    "ma20": 5090.58,
+    "ma60": 5948.44,
     "bb": {
-      "upper": 5604.2,
-      "mid": 5104.14,
-      "lower": 4604.08,
-      "bandwidth": 19.59
+      "upper": 5539.07,
+      "mid": 5090.58,
+      "lower": 4642.09,
+      "bandwidth": 17.62
     },
     "momentum": {
-      "d1": 1.21,
-      "d5": 5.56,
-      "d20": -6.45
+      "d1": 2.42,
+      "d5": 15.22,
+      "d20": -4.77
     },
     "keyLevels": {
       "support": 4586.8,
       "resistance": 7171.52
     },
     "macd": {
-      "macd": -209.82,
-      "signal": -270.44,
-      "hist": 60.62
+      "macd": -165.92,
+      "signal": -249.54,
+      "hist": 83.62
     },
     "stochastic": {
-      "k": 76
+      "k": 90
     }
   },
   "kospiSentiment": "보합",
@@ -2389,5 +2389,5 @@
     "kospiRecentHitRate": 100,
     "kospiTotal": 89
   },
-  "lastUpdate": "2026. 12. 2. AM 12:18:38"
+  "lastUpdate": "2026. 12. 2. AM 12:23:16"
 }
