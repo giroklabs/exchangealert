@@ -177,7 +177,7 @@ export function SevenSplitInvestment() {
                             총 투자 예산 (KRW)
                         </label>
                         <input
-                            type="number"
+                            type="number" inputMode="decimal"
                             value={settings.totalBudget}
                             onChange={(e) => handleSettingChange('totalBudget', Number(e.target.value))}
                             className={`w-full p-3 rounded-xl border ${theme === 'dark' ? 'bg-gray-700 border-gray-600 text-white' : 'bg-gray-50 border-gray-200 text-gray-900'}`}
@@ -188,7 +188,7 @@ export function SevenSplitInvestment() {
                             매수 간격 (Gap 원)
                         </label>
                         <input
-                            type="number"
+                            type="number" inputMode="decimal"
                             value={settings.gapWon}
                             onChange={(e) => handleSettingChange('gapWon', Number(e.target.value))}
                             className={`w-full p-3 rounded-xl border ${theme === 'dark' ? 'bg-gray-700 border-gray-600 text-white' : 'bg-gray-50 border-gray-200 text-gray-900'}`}
@@ -199,7 +199,7 @@ export function SevenSplitInvestment() {
                             목표 수익률 (%)
                         </label>
                         <input
-                            type="number"
+                            type="number" inputMode="decimal"
                             step="0.1"
                             value={settings.targetProfitPercent}
                             onChange={(e) => handleSettingChange('targetProfitPercent', Number(e.target.value))}
@@ -211,7 +211,7 @@ export function SevenSplitInvestment() {
                             기준 환율 (슬롯1)
                         </label>
                         <input
-                            type="number"
+                            type="number" inputMode="decimal"
                             value={settings.baseExchangeRate}
                             onChange={(e) => handleSettingChange('baseExchangeRate', Number(e.target.value))}
                             className={`w-full p-3 rounded-xl border ${theme === 'dark' ? 'bg-gray-700 border-gray-600 text-white' : 'bg-gray-50 border-gray-200 text-gray-900'}`}
@@ -225,7 +225,7 @@ export function SevenSplitInvestment() {
                             분할 횟수
                         </label>
                         <input
-                            type="number"
+                            type="number" inputMode="decimal"
                             min="1"
                             max="20"
                             value={settings.splitCount}
@@ -300,7 +300,7 @@ export function SevenSplitInvestment() {
                                             <div>
                                                 <label className="text-[10px] font-bold text-gray-400">매수가</label>
                                                 <input
-                                                    type="number"
+                                                    type="number" inputMode="decimal"
                                                     value={editValues.buyPrice}
                                                     onChange={(e) => setEditValues(prev => ({ ...prev, buyPrice: Number(e.target.value) }))}
                                                     className={`w-full p-1 text-xs border rounded ${theme === 'dark' ? 'bg-gray-800 border-gray-600' : 'bg-white border-gray-200'}`}
@@ -309,7 +309,7 @@ export function SevenSplitInvestment() {
                                             <div>
                                                 <label className="text-[10px] font-bold text-gray-400">매수수량 ($)</label>
                                                 <input
-                                                    type="number"
+                                                    type="number" inputMode="decimal"
                                                     value={editValues.amount}
                                                     onChange={(e) => setEditValues(prev => ({ ...prev, amount: Number(e.target.value) }))}
                                                     className={`w-full p-1 text-xs border rounded ${theme === 'dark' ? 'bg-gray-800 border-gray-600' : 'bg-white border-gray-200'}`}
@@ -318,7 +318,7 @@ export function SevenSplitInvestment() {
                                             <div>
                                                 <label className="text-[10px] font-bold text-gray-400">목표가</label>
                                                 <input
-                                                    type="number"
+                                                    type="number" inputMode="decimal"
                                                     value={editValues.targetPrice}
                                                     onChange={(e) => setEditValues(prev => ({ ...prev, targetPrice: Number(e.target.value) }))}
                                                     className={`w-full p-1 text-xs border rounded ${theme === 'dark' ? 'bg-gray-800 border-gray-600' : 'bg-white border-gray-200'}`}

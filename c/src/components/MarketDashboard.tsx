@@ -17,6 +17,16 @@ export function MarketDashboard({ initialData = null, isLoadingExternal = false 
     const [isPredictionExpanded, setIsPredictionExpanded] = useState(true);
     const [isCopied, setIsCopied] = useState(false);
     const [isAiOpen, setIsAiOpen] = useState(false);
+    // 휴대폰에서는 지표 블록을 접은 채로 시작 (제목을 누르면 펼침)
+    const [isMobile, setIsMobile] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches);
+    const [openBlocks, setOpenBlocks] = useState<string[]>([]);
+    useEffect(() => {
+        const mq = window.matchMedia('(max-width: 767px)');
+        const onChange = () => setIsMobile(mq.matches);
+        mq.addEventListener('change', onChange);
+        return () => mq.removeEventListener('change', onChange);
+    }, []);
+    const toggleBlock = (id: string) => setOpenBlocks(prev => prev.includes(id) ? prev.filter(b => b !== id) : [...prev, id]);
     const aiFx = extractAiConclusion(data?.forecast?.aiAnalysis, '환율');
     const aiKospi = extractAiConclusion(data?.forecast?.aiAnalysis, '코스피');
     const handleCopy = () => {
@@ -422,7 +432,12 @@ export function MarketDashboard({ initialData = null, isLoadingExternal = false 
                 {/* 블록별 섹션 */}
                 {['rates-dollar', 'risk', 'assets', 'funding-policy', 'global-indices'].map((blockId) => (
                     <section key={blockId} className={`p-3 md:p-6 text-left rounded-2xl shadow-xl border ${theme === 'dark' ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-100'}`}>
-                        <div className="flex items-center gap-3 mb-4">
+                        <button
+                            type="button"
+                            onClick={() => isMobile && toggleBlock(blockId)}
+                            aria-expanded={!isMobile || openBlocks.includes(blockId)}
+                            className={`w-full flex items-center gap-3 text-left ${!isMobile || openBlocks.includes(blockId) ? 'mb-4' : ''} ${isMobile ? 'cursor-pointer' : 'cursor-default'}`}
+                        >
                             {blockId === 'rates-dollar' ? <Globe className="w-5 h-5 text-slate-400" /> : 
                              blockId === 'risk' ? <AlertCircle className="w-5 h-5 text-slate-400" /> : 
                              blockId === 'assets' ? <Compass className="w-5 h-5 text-slate-400" /> : 
@@ -435,8 +450,13 @@ export function MarketDashboard({ initialData = null, isLoadingExternal = false 
                                  blockId === 'global-indices' ? '글로벌 지수 블록' :
                                  '펀딩·정책 블록'}
                             </h2>
-                        </div>
-                        <div className="grid grid-cols-1 gap-4">
+                            {isMobile && (
+                                <span className={`ml-auto text-xs font-bold ${theme === 'dark' ? 'text-gray-400' : 'text-gray-500'}`}>
+                                    {data?.indicators.filter(i => i.block === blockId).length ?? 0}개 {openBlocks.includes(blockId) ? '▲' : '▼'}
+                                </span>
+                            )}
+                        </button>
+                        <div className={`grid grid-cols-1 gap-4 ${!isMobile || openBlocks.includes(blockId) ? '' : 'hidden'}`}>
                             {data?.indicators.filter(i => i.block === blockId).map((indicator) => (
                                 <IndicatorCard key={indicator.id} indicator={indicator} theme={theme} />
                             ))}
@@ -463,8 +483,8 @@ function IndicatorCard({ indicator, theme }: { indicator: MarketIndicator, theme
 
     return (
         <div className={`p-4 md:p-5 rounded-2xl transition-all duration-300 border hover:scale-[1.01] shadow-md hover:shadow-xl ${theme === 'dark' ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-100'}`}>
-            <div className="flex justify-between items-start mb-3">
-                <div className="flex-1">
+            <div className="flex flex-col sm:flex-row sm:justify-between items-start gap-2 mb-3">
+                <div className="flex-1 min-w-0">
                     <span className={`text-xs font-bold px-2 py-0.5 rounded-full mb-2 inline-block ${theme === 'dark' ? 'bg-gray-700 text-gray-300' : 'bg-gray-100 text-gray-500'}`}>
                         {indicator.source}
                     </span>
@@ -473,12 +493,12 @@ function IndicatorCard({ indicator, theme }: { indicator: MarketIndicator, theme
                         {indicator.description}
                     </p>
                 </div>
-                <div className="text-right shrink-0 pl-3">
+                <div className="sm:text-right shrink-0 sm:pl-3">
                     <div className={`text-[22px] font-black leading-tight ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
                         {formatIndicatorValue(indicator.value)}<span className="text-xs ml-0.5 font-bold opacity-60">{indicator.unit}</span>
                     </div>
                     {indicator.diffPercent !== undefined && indicator.diffPercent !== 0 && (
-                        <div className={`text-xs font-bold mt-1 flex items-center justify-end gap-1 ${indicator.trend === 'up' ? 'text-red-500' : indicator.trend === 'down' ? 'text-blue-500' : 'text-gray-400'}`}>
+                        <div className={`text-xs font-bold mt-1 flex items-center sm:justify-end gap-1 ${indicator.trend === 'up' ? 'text-red-500' : indicator.trend === 'down' ? 'text-blue-500' : 'text-gray-400'}`}>
                             {indicator.trend === 'up' ? '▲' : indicator.trend === 'down' ? '▼' : ''} 
                             {Math.abs(indicator.diffPercent).toFixed(2)}%
                         </div>

@@ -38,7 +38,8 @@ export function UnifiedFXChart({ isEmbedded = false }: { isEmbedded?: boolean })
     const [historyData, setHistoryData] = useState<FXHistoryData[]>([]);
     const [intradayData, setIntradayData] = useState<FXIntradayData[]>([]);
     const [isLoading, setIsLoading] = useState(true);
-    const [period, setPeriod] = useState<Period>('1D');
+    // 휴대폰은 1주로 시작 (1일은 장 열기 전·주말에 거의 빈 그래프)
+    const [period, setPeriod] = useState<Period>(() => (typeof window !== 'undefined' && window.innerWidth < 768 ? '1W' : '1D'));
     const [visibleLines, setVisibleLines] = useState({
         ma5: true,
         ma20: true,

@@ -361,7 +361,7 @@ export function FXExchangeProfitTracker() {
                     {isEditingRate ? (
                         <div className="flex items-center gap-2">
                             <input
-                                type="number"
+                                type="number" inputMode="decimal"
                                 value={tempRate}
                                 onChange={(e) => setTempRate(e.target.value)}
                                 className="w-24 p-1 rounded-lg border border-gray-300 text-right font-bold text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
@@ -422,7 +422,7 @@ export function FXExchangeProfitTracker() {
                             <div className="relative">
                                 <span className="absolute left-3 top-3 text-gray-400">$</span>
                                 <input
-                                    type="number"
+                                    type="number" inputMode="decimal"
                                     value={newInvestment.usdAmount || ''}
                                     onChange={(e) => setNewInvestment({ ...newInvestment, usdAmount: e.target.value === '' ? undefined : Number(e.target.value) })}
                                     className={`w-full p-3 pl-8 rounded-xl border ${theme === 'dark' ? 'bg-gray-700 border-gray-600 text-white' : 'bg-gray-50 border-gray-200 text-gray-900'}`}
@@ -432,7 +432,7 @@ export function FXExchangeProfitTracker() {
                         <div>
                             <label className={`block text-sm font-medium mb-2 ${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}`}>매수 환율 (원)</label>
                             <input
-                                type="number"
+                                type="number" inputMode="decimal"
                                 step="0.1"
                                 value={newInvestment.buyRate || currentRate || ''}
                                 onChange={(e) => setNewInvestment({ ...newInvestment, buyRate: Number(e.target.value) })}
@@ -473,7 +473,7 @@ export function FXExchangeProfitTracker() {
                             <div className="relative">
                                 <span className="absolute left-3 top-3 text-gray-400">$</span>
                                 <input
-                                    type="number"
+                                    type="number" inputMode="decimal"
                                     max={investments.find(i => i.id === partialSellId)?.usdAmount}
                                     value={partialSellAmount}
                                     onChange={(e) => setPartialSellAmount(Number(e.target.value))}
@@ -485,7 +485,7 @@ export function FXExchangeProfitTracker() {
                         <div>
                             <label className={`block text-sm font-medium mb-2 ${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}`}>매도 환율 (원)</label>
                             <input
-                                type="number"
+                                type="number" inputMode="decimal"
                                 step="0.1"
                                 value={partialSellRate}
                                 onChange={(e) => setPartialSellRate(Number(e.target.value))}

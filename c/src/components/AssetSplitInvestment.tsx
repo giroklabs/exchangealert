@@ -240,7 +240,7 @@ function SingleAssetManager({
                     <div>
                         <label className="text-xs font-bold text-gray-400 mb-1 block">총 예산</label>
                         <input
-                            type="number"
+                            type="number" inputMode="decimal"
                             value={investment.settings.totalBudget}
                             onChange={(e) => handleSettingUpdate('totalBudget', Number(e.target.value))}
                             className={`w-full p-2.5 text-sm font-bold rounded-lg border focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-transparent transition-all ${theme === 'dark' ? 'bg-gray-700 border-gray-600 text-white' : 'bg-white border-gray-200 text-gray-900 shadow-sm'}`}
@@ -249,7 +249,7 @@ function SingleAssetManager({
                     <div>
                         <label className="text-xs font-bold text-gray-400 mb-1 block">간격 (%)</label>
                         <input
-                            type="number"
+                            type="number" inputMode="decimal"
                             step="0.1"
                             value={investment.settings.gapPercent}
                             onChange={(e) => handleSettingUpdate('gapPercent', Number(e.target.value))}
@@ -259,7 +259,7 @@ function SingleAssetManager({
                     <div>
                         <label className="text-xs font-bold text-gray-400 mb-1 block">목표 (%)</label>
                         <input
-                            type="number"
+                            type="number" inputMode="decimal"
                             step="0.1"
                             value={investment.settings.targetProfitPercent}
                             onChange={(e) => handleSettingUpdate('targetProfitPercent', Number(e.target.value))}
@@ -269,7 +269,7 @@ function SingleAssetManager({
                     <div>
                         <label className="text-xs font-bold text-gray-400 mb-1 block">기준가(슬롯1)</label>
                         <input
-                            type="number"
+                            type="number" inputMode="decimal"
                             value={investment.settings.basePrice}
                             onChange={(e) => handleSettingUpdate('basePrice', Number(e.target.value))}
                             className={`w-full p-2.5 text-sm font-bold rounded-lg border focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-transparent transition-all ${theme === 'dark' ? 'bg-gray-700 border-gray-600 text-white' : 'bg-white border-gray-200 text-gray-900 shadow-sm'}`}
@@ -296,7 +296,7 @@ function SingleAssetManager({
                     <label className="text-xs font-black text-yellow-600 uppercase tracking-wider">현재 {investment.settings.assetName} 가격</label>
                     <div className="flex items-center gap-2">
                         <input
-                            type="number"
+                            type="number" inputMode="decimal"
                             value={currentPrice || ''}
                             onChange={(e) => {
                                 const val = Number(e.target.value);
@@ -358,7 +358,7 @@ function SingleAssetManager({
                                             <div>
                                                 <label className="text-[10px] font-bold text-gray-400">매수가</label>
                                                 <input
-                                                    type="number"
+                                                    type="number" inputMode="decimal"
                                                     value={editBuyPrice}
                                                     onChange={(e) => setEditBuyPrice(Number(e.target.value))}
                                                     className={`w-full p-1 text-xs border rounded ${theme === 'dark' ? 'bg-gray-800 border-gray-600' : 'bg-white border-gray-200'}`}
@@ -367,7 +367,7 @@ function SingleAssetManager({
                                             <div>
                                                 <label className="text-[10px] font-bold text-gray-400">수량</label>
                                                 <input
-                                                    type="number"
+                                                    type="number" inputMode="decimal"
                                                     value={editQuantity}
                                                     onChange={(e) => setEditQuantity(Number(e.target.value))}
                                                     className={`w-full p-1 text-xs border rounded ${theme === 'dark' ? 'bg-gray-800 border-gray-600' : 'bg-white border-gray-200'}`}
@@ -376,7 +376,7 @@ function SingleAssetManager({
                                             <div>
                                                 <label className="text-[10px] font-bold text-gray-400">목표가</label>
                                                 <input
-                                                    type="number"
+                                                    type="number" inputMode="decimal"
                                                     value={editTargetPrice}
                                                     onChange={(e) => setEditTargetPrice(Number(e.target.value))}
                                                     className={`w-full p-1 text-xs border rounded ${theme === 'dark' ? 'bg-gray-800 border-gray-600' : 'bg-white border-gray-200'}`}
