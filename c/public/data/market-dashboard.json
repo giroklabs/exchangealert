@@ -67,9 +67,9 @@
       "realtimeSymbol": "DX-Y.NYB",
       "fredId": "DTWEXBGS",
       "isRealtime": true,
-      "value": "105.068",
-      "diff": 0.23,
-      "diffPercent": 0.22,
+      "value": "105.078",
+      "diff": 0.24,
+      "diffPercent": 0.23,
       "trend": "up",
       "realizedImpact": "up",
       "history": [
@@ -111,7 +111,7 @@
         },
         {
           "date": "2026-12-03",
-          "value": 105.07
+          "value": 105.08
         }
       ]
     },
@@ -184,9 +184,9 @@
       "description": "시장 불안정성 및 공포 심리 지표",
       "realtimeSymbol": "^VIX",
       "isRealtime": true,
-      "value": "18.81",
-      "diff": 0.43,
-      "diffPercent": 2.34,
+      "value": "18.75",
+      "diff": 0.37,
+      "diffPercent": 2.01,
       "trend": "up",
       "realizedImpact": "up",
       "history": [
@@ -228,7 +228,7 @@
         },
         {
           "date": "2026-12-03",
-          "value": 18.81
+          "value": 18.75
         }
       ]
     },
@@ -590,9 +590,9 @@
       "realtimeSymbol": "^IXIC",
       "fredId": null,
       "isRealtime": true,
-      "value": "24,825.162",
-      "diff": 136.15,
-      "diffPercent": 0.55,
+      "value": "24,798.564",
+      "diff": 109.55,
+      "diffPercent": 0.44,
       "trend": "up",
       "realizedImpact": "down",
       "history": [
@@ -634,7 +634,7 @@
         },
         {
           "date": "2026-12-03",
-          "value": 24825.16
+          "value": 24798.56
         }
       ]
     },
@@ -649,9 +649,9 @@
       "realtimeSymbol": "^GSPC",
       "fredId": null,
       "isRealtime": true,
-      "value": "7,409.58",
-      "diff": 8.32,
-      "diffPercent": 0.11,
+      "value": "7,405.07",
+      "diff": 3.81,
+      "diffPercent": 0.05,
       "trend": "up",
       "realizedImpact": "down",
       "history": [
@@ -693,7 +693,7 @@
         },
         {
           "date": "2026-12-03",
-          "value": 7409.58
+          "value": 7405.07
         }
       ]
     },
@@ -708,9 +708,9 @@
       "realtimeSymbol": "^SOX",
       "fredId": null,
       "isRealtime": true,
-      "value": "10,061.823",
-      "diff": 435.02,
-      "diffPercent": 4.52,
+      "value": "10,033.702",
+      "diff": 406.9,
+      "diffPercent": 4.23,
       "trend": "up",
       "realizedImpact": "down",
       "history": [
@@ -752,7 +752,7 @@
         },
         {
           "date": "2026-12-03",
-          "value": 10061.82
+          "value": 10033.7
         }
       ]
     },
@@ -767,9 +767,9 @@
       "realtimeSymbol": "NQ=F",
       "fredId": null,
       "isRealtime": true,
-      "value": "27,694.5",
-      "diff": 279.5,
-      "diffPercent": 1.02,
+      "value": "27,718.5",
+      "diff": 303.5,
+      "diffPercent": 1.11,
       "trend": "up",
       "realizedImpact": "down",
       "history": [
@@ -811,7 +811,7 @@
         },
         {
           "date": "2026-12-03",
-          "value": 27694.5
+          "value": 27718.5
         }
       ]
     },
@@ -826,11 +826,11 @@
       "realtimeSymbol": "ES=F",
       "fredId": null,
       "isRealtime": true,
-      "value": "7,412",
-      "diff": -2.75,
-      "diffPercent": -0.04,
-      "trend": "down",
-      "realizedImpact": "up",
+      "value": "7,417",
+      "diff": 2.25,
+      "diffPercent": 0.03,
+      "trend": "up",
+      "realizedImpact": "down",
       "history": [
         {
           "date": "2026-11-19",
@@ -870,7 +870,7 @@
         },
         {
           "date": "2026-12-03",
-          "value": 7412
+          "value": 7417
         }
       ]
     },
@@ -2289,8 +2289,8 @@
   "forecast": {
     "sentiment": "환율 하락 우세",
     "kospiSentiment": "코스피 하락 우세",
-    "upProb": 44,
-    "downProb": 56,
+    "upProb": 41,
+    "downProb": 59,
     "kospiUpProb": 44,
     "kospiDownProb": 56,
     "timeframes": {
@@ -2314,10 +2314,10 @@
     "detailedAnalysis": "🤖 달러 인베스트 AI 분석\n\n**2026년년 12월 4일 한국 외환 및 증시 분석 보고서**\n\n파트A: 원/달러 환율 분석\n현재 원/달러 환율은 1,320.42원으로 마감된 가운데 향후 1~5거래일 내 환율 상승 확률은 45%로 집계되며 정량예측모델은 보합(Neutral) 신호를 나타내고 있습니다. 향후 1~5거래일 동안 환율은 볼린저밴드 하단인 1,320.79원과 60일 지지선인 1,319.52원 부근에서 치열한 공방을 벌이며 단기적으로 1,315원~",
     "lastAiUpdate": 1796315617308,
     "score": {
-      "upScore": 44.28073749127294,
-      "downScore": 57.11864765848419,
-      "kospiUpScore": 17.74129921992688,
-      "kospiDownScore": 22.341467251110434
+      "upScore": 39.5492250907528,
+      "downScore": 57.88606306950702,
+      "kospiUpScore": 17.775334534982044,
+      "kospiDownScore": 22.330277869876458
     }
   },
   "technicals": {
@@ -2397,5 +2397,5 @@
     "kospiRecentHitRate": 100,
     "kospiTotal": 89
   },
-  "lastUpdate": "2026. 12. 3. PM 4:48:20"
+  "lastUpdate": "2026. 12. 3. PM 4:53:09"
 }
