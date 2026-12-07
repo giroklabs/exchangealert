@@ -67,9 +67,9 @@
       "realtimeSymbol": "DX-Y.NYB",
       "fredId": "DTWEXBGS",
       "isRealtime": true,
-      "value": "104.995",
-      "diff": 0.09,
-      "diffPercent": 0.09,
+      "value": "105.001",
+      "diff": 0.1,
+      "diffPercent": 0.1,
       "trend": "up",
       "realizedImpact": "up",
       "history": [
@@ -471,11 +471,11 @@
       "realtimeSymbol": "^KS11",
       "fredId": null,
       "isRealtime": true,
-      "value": "5,231.9",
-      "diff": -9.65,
-      "diffPercent": -0.18,
-      "trend": "down",
-      "realizedImpact": "up",
+      "value": "5,259.96",
+      "diff": 18.41,
+      "diffPercent": 0.35,
+      "trend": "up",
+      "realizedImpact": "down",
       "history": [
         {
           "date": "2026-11-24",
@@ -515,7 +515,7 @@
         },
         {
           "date": "2026-12-07",
-          "value": 5231.9
+          "value": 5259.96
         }
       ]
     },
@@ -532,46 +532,46 @@
       "fredId": null,
       "isRealtime": true,
       "value": "95,390",
-      "diff": -709.47,
-      "diffPercent": -0.74,
-      "trend": "down",
-      "realizedImpact": "up",
+      "diff": 566.71,
+      "diffPercent": 0.6,
+      "trend": "up",
+      "realizedImpact": "down",
       "history": [
         {
           "date": "2026-11-24",
-          "value": 89418.62
+          "value": 88231.17
         },
         {
           "date": "2026-11-25",
-          "value": 76741.06
+          "value": 75721.96
         },
         {
           "date": "2026-11-26",
-          "value": 77509.65
+          "value": 76480.35
         },
         {
           "date": "2026-11-27",
-          "value": 84350.98
+          "value": 83230.82
         },
         {
           "date": "2026-11-30",
-          "value": 94511.61
+          "value": 93256.52
         },
         {
           "date": "2026-12-01",
-          "value": 98430.59
+          "value": 97123.45
         },
         {
           "date": "2026-12-02",
-          "value": 100871.5
+          "value": 99531.96
         },
         {
           "date": "2026-12-03",
-          "value": 107543.91
+          "value": 106115.75
         },
         {
           "date": "2026-12-04",
-          "value": 96099.47
+          "value": 94823.29
         },
         {
           "date": "2026-12-07",
@@ -767,9 +767,9 @@
       "realtimeSymbol": "NQ=F",
       "fredId": null,
       "isRealtime": true,
-      "value": "26,900.5",
-      "diff": -37.25,
-      "diffPercent": -0.14,
+      "value": "26,896.5",
+      "diff": -41.25,
+      "diffPercent": -0.15,
       "trend": "down",
       "realizedImpact": "up",
       "history": [
@@ -811,7 +811,7 @@
         },
         {
           "date": "2026-12-07",
-          "value": 26900.5
+          "value": 26896.5
         }
       ]
     },
@@ -826,9 +826,9 @@
       "realtimeSymbol": "ES=F",
       "fredId": null,
       "isRealtime": true,
-      "value": "7,296.75",
-      "diff": -8.25,
-      "diffPercent": -0.11,
+      "value": "7,296.25",
+      "diff": -8.75,
+      "diffPercent": -0.12,
       "trend": "down",
       "realizedImpact": "up",
       "history": [
@@ -870,7 +870,7 @@
         },
         {
           "date": "2026-12-07",
-          "value": 7296.75
+          "value": 7296.25
         }
       ]
     },
@@ -884,9 +884,9 @@
       "description": "유가 상승 시 인플레 및 달러 수요",
       "realtimeSymbol": "CL=F",
       "isRealtime": true,
-      "value": "83.97",
-      "diff": 0.82,
-      "diffPercent": 0.99,
+      "value": "84.01",
+      "diff": 0.86,
+      "diffPercent": 1.03,
       "trend": "up",
       "realizedImpact": "up",
       "history": [
@@ -928,7 +928,7 @@
         },
         {
           "date": "2026-12-07",
-          "value": 83.97
+          "value": 84.01
         }
       ]
     },
@@ -2231,9 +2231,9 @@
       "market": "domestic",
       "name": "삼성전자",
       "enName": "Samsung Electronics",
-      "price": 189400,
-      "changePercent": "+0.32",
-      "trend": "up"
+      "price": 188600,
+      "changePercent": "-0.11",
+      "trend": "down"
     },
     {
       "id": "hynix",
@@ -2241,8 +2241,8 @@
       "market": "domestic",
       "name": "SK하이닉스",
       "enName": "SK Hynix",
-      "price": 1251000,
-      "changePercent": "-0.16",
+      "price": 1242500,
+      "changePercent": "-0.84",
       "trend": "down"
     },
     {
@@ -2251,8 +2251,8 @@
       "market": "domestic",
       "name": "현대차",
       "enName": "Hyundai Motor",
-      "price": 270000,
-      "changePercent": "+0.19",
+      "price": 271000,
+      "changePercent": "+0.56",
       "trend": "up"
     },
     {
@@ -2261,8 +2261,8 @@
       "market": "domestic",
       "name": "기아",
       "enName": "Kia",
-      "price": 100800,
-      "changePercent": "+2.96",
+      "price": 100600,
+      "changePercent": "+2.76",
       "trend": "up"
     },
     {
@@ -2271,8 +2271,8 @@
       "market": "domestic",
       "name": "네이버",
       "enName": "NAVER",
-      "price": 163400,
-      "changePercent": "+0.74",
+      "price": 163500,
+      "changePercent": "+0.80",
       "trend": "up"
     },
     {
@@ -2281,32 +2281,32 @@
       "market": "domestic",
       "name": "카카오",
       "enName": "Kakao",
-      "price": 31300,
-      "changePercent": "+2.79",
+      "price": 31250,
+      "changePercent": "+2.63",
       "trend": "up"
     }
   ],
   "forecast": {
     "sentiment": "보합",
     "kospiSentiment": "코스피 하락 우세",
-    "upProb": 54,
-    "downProb": 46,
+    "upProb": 49,
+    "downProb": 51,
     "kospiUpProb": 36,
     "kospiDownProb": 64,
     "timeframes": {
       "d1": {
-        "upProb": 38,
-        "downProb": 62,
+        "upProb": 30,
+        "downProb": 70,
         "basis": "초단기 기술적지표(MACD/Stoch)+실시간거시강조"
       },
       "d5": {
-        "upProb": 49,
-        "downProb": 51,
+        "upProb": 37,
+        "downProb": 63,
         "basis": "모멘텀+수급·달러사이클중심"
       },
       "d20": {
-        "upProb": 45,
-        "downProb": 55,
+        "upProb": 37,
+        "downProb": 63,
         "basis": "ECOS+경상·외환중심"
       }
     },
@@ -2314,8 +2314,8 @@
     "detailedAnalysis": "🤖 달러 인베스트 AI 분석\n\n**2026년 12월 7일 한국 외환 및 증시 분석 보고서**\n\n파트A: 원/달러 환율 분석\n현재 원/달러 환율은 1,314.79원이며 정량예측모델에 따른 향후 1~5거래일 환율 상승 확률은 54%로 소폭 우세를 보이고 있습니다. 단기 하락 모멘텀과 볼린저밴드 하단(1,318.5원) 부근의 움직임을 고려할 때 향후 1~5거래일 예상 도달 환율 범위는 1,310원~1,325원 수준으로 전망됩니다. 시장의 핵심 지지선은 60일 이동평균선인 1,313.04원이며, 저항선은 볼린저밴드 중단 및 단기 이동평균선이 위치한 1,334.25원 부근으로 설정됩니다. 이러한 국면에서의 실전 대응 전략으로는 환율이 주요 지지선 근처에서 지지를 받을 경우 제한적인 분할 매수 관점을 유지하되, 밴드 하단 이탈 여부를 확인하는 보수적이고 유연한 관망 전략을 권장합니다. 이러한 전망의 핵심 근거로는 첫째, 달러(DXY) 단기 5일 모멘텀이 0.52% 상승하며 하방 경직성을 지지하고 있는 점, 둘째, 정량예측모델의 상승 확률이 54%로 소폭 우세를 나타내며 변동성 확대 가능성을 시사하는 점, 셋째, 한미 2년물 단기 스프레드가 1.15%를 기록하며 상방 압력을 일부 제공하고 있는 점을 들 수 있습니다.\n\n파트B: 코스피 지수 분석\n현재 코스피 지수는 5,171.58포인트이며 정량예측모델에 따른 향후 1~5거래일 지수 상승 확률은 36%로 하방 압력이 우세합니다. 기술적 지표가 보합(Neutral) 신호를 나타내고 RSI가 54.4를 기록한 가운데, 향후 1~5거래일 예상 도달 지수 범위는 5,100포인트~5,250포인트 사이에서 변동성이 나타날 것으로 전망됩니다. 시장의 핵심 지지선은 20일 이동평균선이 위치한 5,111포인트(하단 밴드 4,646포인트)이며, 저항선은 단기 5일 이동평균선 부근인 5,313.58포인트(상단 밴드 5,576포인트)로 설정됩니다. 이러한 국면에서의 실전 대응 전략으로는 나스닥 선물 하락과 리스크 지표 혼조세를 감안하여 신규 추세 추종 매수를 자제하고 지지선 부근에서의 방어력을 확인하는 신중한 관망 및 리스크 관리 중심의 대응을 권장합니다. 이러한 전망의 핵심 근거로는 첫째, 반도체(SOX) 단기 5일 모멘텀이 1.91%로 선전하고 있으나 나스닥 선물 단기 흐름이 -1.28%로 부진한 점, 둘째, 정량예측모델의 코스피 상승 확률이 36%로 낮게 형성되어 단기 조정 압력이 우세한 점, 셋째, 코스피 5일 모멘텀이 -0.89%를 기록하며 단기 상방 탄력이 주춤해진 점을 들 수 있습니다.\n\n실전 투자 대응\n환율: 1,313.04원 지지선 방어 여부를 주시하며 1,310~1,325원 밴드 내 분할 매수 및 유연한 관망 대응.\n코스피: 5,111포인트(MA20) 지지력을 확인하고 신규 추격 매수를 자제하는 리스크 관리 중심의 관망 대응.",
     "lastAiUpdate": 1796607503111,
     "score": {
-      "upScore": 57.590508766969265,
-      "downScore": 48.677492863670444,
+      "upScore": 49.06614325545442,
+      "downScore": 52.02710038943766,
       "kospiUpScore": 13.76670202885722,
       "kospiDownScore": 24.218415240292003
     }
@@ -2359,32 +2359,32 @@
     ]
   },
   "kospiTechnicals": {
-    "rsi14": 55.7,
-    "ma5": 5325.3,
-    "ma20": 5113.93,
-    "ma60": 5869.98,
+    "rsi14": 56.3,
+    "ma5": 5330.64,
+    "ma20": 5115.27,
+    "ma60": 5870.42,
     "bb": {
-      "upper": 5581.23,
-      "mid": 5113.93,
-      "lower": 4646.63,
-      "bandwidth": 18.28
+      "upper": 5584.08,
+      "mid": 5115.27,
+      "lower": 4646.46,
+      "bandwidth": 18.33
     },
     "momentum": {
-      "d1": -0.16,
-      "d5": 0.23,
-      "d20": 4.27
+      "d1": 0.35,
+      "d5": 0.74,
+      "d20": 4.8
     },
     "keyLevels": {
       "support": 4586.8,
       "resistance": 7171.44
     },
     "macd": {
-      "macd": -97.25,
-      "signal": -181.32,
-      "hist": 84.07
+      "macd": -95.12,
+      "signal": -180.9,
+      "hist": 85.78
     },
     "stochastic": {
-      "k": 59
+      "k": 61.4
     }
   },
   "kospiSentiment": "코스피 하락 우세",
@@ -2397,5 +2397,5 @@
     "kospiRecentHitRate": 100,
     "kospiTotal": 89
   },
-  "lastUpdate": "2026. 12. 7. AM 2:13:19"
+  "lastUpdate": "2026. 12. 7. AM 2:17:47"
 }
