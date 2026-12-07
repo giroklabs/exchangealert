@@ -67,7 +67,7 @@
       "realtimeSymbol": "DX-Y.NYB",
       "fredId": "DTWEXBGS",
       "isRealtime": true,
-      "value": "105.029",
+      "value": "105.033",
       "diff": 0.13,
       "diffPercent": 0.12,
       "trend": "up",
@@ -471,9 +471,9 @@
       "realtimeSymbol": "^KS11",
       "fredId": null,
       "isRealtime": true,
-      "value": "5,246.87",
-      "diff": 5.32,
-      "diffPercent": 0.1,
+      "value": "5,258.11",
+      "diff": 16.56,
+      "diffPercent": 0.32,
       "trend": "up",
       "realizedImpact": "down",
       "history": [
@@ -515,7 +515,7 @@
         },
         {
           "date": "2026-12-07",
-          "value": 5246.87
+          "value": 5258.11
         }
       ]
     },
@@ -532,46 +532,46 @@
       "fredId": null,
       "isRealtime": true,
       "value": "94,375",
-      "diff": -374.74,
-      "diffPercent": -0.4,
-      "trend": "down",
-      "realizedImpact": "up",
+      "diff": 66.31,
+      "diffPercent": 0.07,
+      "trend": "up",
+      "realizedImpact": "down",
       "history": [
         {
           "date": "2026-11-24",
-          "value": 88162.72
+          "value": 87752.34
         },
         {
           "date": "2026-11-25",
-          "value": 75663.22
+          "value": 75311.02
         },
         {
           "date": "2026-11-26",
-          "value": 76421.02
+          "value": 76065.29
         },
         {
           "date": "2026-11-27",
-          "value": 83166.25
+          "value": 82779.13
         },
         {
           "date": "2026-11-30",
-          "value": 93184.17
+          "value": 92750.42
         },
         {
           "date": "2026-12-01",
-          "value": 97048.11
+          "value": 96596.37
         },
         {
           "date": "2026-12-02",
-          "value": 99454.74
+          "value": 98991.8
         },
         {
           "date": "2026-12-03",
-          "value": 106033.43
+          "value": 105539.86
         },
         {
           "date": "2026-12-04",
-          "value": 94749.74
+          "value": 94308.69
         },
         {
           "date": "2026-12-07",
@@ -767,9 +767,9 @@
       "realtimeSymbol": "NQ=F",
       "fredId": null,
       "isRealtime": true,
-      "value": "26,807.75",
-      "diff": -130,
-      "diffPercent": -0.48,
+      "value": "26,771.5",
+      "diff": -166.25,
+      "diffPercent": -0.62,
       "trend": "down",
       "realizedImpact": "up",
       "history": [
@@ -811,7 +811,7 @@
         },
         {
           "date": "2026-12-07",
-          "value": 26807.75
+          "value": 26771.5
         }
       ]
     },
@@ -826,9 +826,9 @@
       "realtimeSymbol": "ES=F",
       "fredId": null,
       "isRealtime": true,
-      "value": "7,282.75",
-      "diff": -22.25,
-      "diffPercent": -0.3,
+      "value": "7,278",
+      "diff": -27,
+      "diffPercent": -0.37,
       "trend": "down",
       "realizedImpact": "up",
       "history": [
@@ -870,7 +870,7 @@
         },
         {
           "date": "2026-12-07",
-          "value": 7282.75
+          "value": 7278
         }
       ]
     },
@@ -884,9 +884,9 @@
       "description": "유가 상승 시 인플레 및 달러 수요",
       "realtimeSymbol": "CL=F",
       "isRealtime": true,
-      "value": "84.41",
-      "diff": 1.26,
-      "diffPercent": 1.52,
+      "value": "84.36",
+      "diff": 1.21,
+      "diffPercent": 1.46,
       "trend": "up",
       "realizedImpact": "up",
       "history": [
@@ -928,7 +928,7 @@
         },
         {
           "date": "2026-12-07",
-          "value": 84.41
+          "value": 84.36
         }
       ]
     },
@@ -2241,8 +2241,8 @@
       "market": "domestic",
       "name": "SK하이닉스",
       "enName": "SK Hynix",
-      "price": 1242000,
-      "changePercent": "-0.88",
+      "price": 1241000,
+      "changePercent": "-0.96",
       "trend": "down"
     },
     {
@@ -2251,8 +2251,8 @@
       "market": "domestic",
       "name": "현대차",
       "enName": "Hyundai Motor",
-      "price": 268000,
-      "changePercent": "-0.56",
+      "price": 268500,
+      "changePercent": "-0.37",
       "trend": "down"
     },
     {
@@ -2261,8 +2261,8 @@
       "market": "domestic",
       "name": "기아",
       "enName": "Kia",
-      "price": 100300,
-      "changePercent": "+2.45",
+      "price": 100200,
+      "changePercent": "+2.35",
       "trend": "up"
     },
     {
@@ -2281,32 +2281,32 @@
       "market": "domestic",
       "name": "카카오",
       "enName": "Kakao",
-      "price": 30950,
-      "changePercent": "+1.64",
+      "price": 30925,
+      "changePercent": "+1.56",
       "trend": "up"
     }
   ],
   "forecast": {
     "sentiment": "보합",
     "kospiSentiment": "코스피 하락 우세",
-    "upProb": 52,
-    "downProb": 48,
+    "upProb": 49,
+    "downProb": 51,
     "kospiUpProb": 36,
     "kospiDownProb": 64,
     "timeframes": {
       "d1": {
-        "upProb": 35,
-        "downProb": 65,
+        "upProb": 30,
+        "downProb": 70,
         "basis": "초단기 기술적지표(MACD/Stoch)+실시간거시강조"
       },
       "d5": {
-        "upProb": 45,
-        "downProb": 55,
+        "upProb": 37,
+        "downProb": 63,
         "basis": "모멘텀+수급·달러사이클중심"
       },
       "d20": {
-        "upProb": 43,
-        "downProb": 57,
+        "upProb": 37,
+        "downProb": 63,
         "basis": "ECOS+경상·외환중심"
       }
     },
@@ -2314,8 +2314,8 @@
     "detailedAnalysis": "🤖 달러 인베스트 AI 분석\n\n**2026년 12월 7일 한국 외환 및 증시 분석 보고서**\n\n파트A: 원/달러 환율 분석\n현재 원/달러 환율은 1,313.96원으로 정량예측모델에 따른 향후 1~5거래일 내 환율 상승 확률은 54%로 집계되며, 기술적 지표가 중립(Neutral)을 가리키는 가운데 단기적으로 1,310원~1,325원 구간에서의 등락이 예상됩니다. 향후 예상 도달 범위는 하단 1,313.04원(60일 지지선)에서 상단 1,318.5원(볼린저밴드 하단) 사이로 전망되며, 핵심 저항선은 1,334.25원(MA20) 및 1,389.8원으로 설정됩니다. 현재 시점에서는 뚜렷한 방향성 탐색 국면이 이어지고 있어 무리한 추격 매수보다는 1,313원 부근에서의 지지력을 확인한 뒤 분할 매수 관점으로 접근하거나 변동성 축소를 지켜보는 관망 대응 전략이 유효합니다. 이러한 판단의 핵심 근거로는 ① DXY가 105.005로 상승세를 보이고 VIX가 21.67을 기록하며 달러패닉 신호가 발동되어 신흥국 통화에 하방 압력을 가하고 있으나, ② 5일 단기 모멘텀이 -0.66%로 하락세를 보이며 단기 급등세가 진정되었고, ③ 14일 RSI가 40.1로 과매도 국면에 진입하지 않은 채 중립 영역에 머물러 있기 때문입니다.\n\n파트B: 코스피 지수 분석\n현재 코스피 지수는 5,239.56포인트로 정량예측모델에 따른 향후 1~5거래일 내 지수 상승 확률은 36%이며, 기술적 신호는 보합(Neutral)으로 분류되어 제한적인 탄력 속에서 5,200원선 공방이 지속될 것으로 보입니다. 향후 1~5거래일 예상 도달 지수는 하단 5,114.3포인트(MA20)에서 상단 5,326.76포인트(MA5) 사이로 형성될 가능성이 높으며, 하방 핵심 지지선은 4,646.61포인트(볼린저밴드 하단)이고 상방 주요 저항선은 5,581.99포인트(볼린저밴드 상단)입니다. 현 구간에서는 지수가 단기 이동평균선 부근에서 혼조세를 보이는 만큼 공격적인 비중 확대보다는 리스크를 관리하며 5,110포인트 선의 지지 여부를 점검하는 신중한 관망 및 분할 매수 대응 전략이 적절합니다. 이러한 전망의 배경에는 ① 필라델피아 반도체 지수(SOX)의 5일 모멘텀이 1.91%를 기록하며 양호한 반도체 섹터 선행 흐름을 보여주고 있으나, ② 나스닥 선물의 단기 흐름이 -1.27%로 부진하여 글로벌 위험자산 투자 심리를 위축시키고 있고, ③ RSI가 55.9로 중립권에 위치한 가운데 1일 모멘텀(-0.02%)이 소폭 마이너스를 기록하며 단기 상방 압력이 주춤해진 상황이 복합적으로 작용하고 있기 때문입니다.\n\n실전 투자 대응\n환율: 1,313.96원 중심으로 1,310~1,325원 박스권 등락 예상, 1,313원 지지 확인 후 분할 매수 또는 관망 대응.\n코ส피: 5,239.56포인트 기준 5,114~5,326포인트 변동성 장세 예상, 5,110선 지지 점검하며 신중한 관망 대응.",
     "lastAiUpdate": 1796618246015,
     "score": {
-      "upScore": 55.23105973192413,
-      "downScore": 50.590131519208235,
+      "upScore": 49.16424479441176,
+      "downScore": 52.10085151690458,
       "kospiUpScore": 13.76670202885722,
       "kospiDownScore": 24.218415240292003
     }
@@ -2359,32 +2359,32 @@
     ]
   },
   "kospiTechnicals": {
-    "rsi14": 56,
-    "ma5": 5327.6,
-    "ma20": 5114.51,
-    "ma60": 5870.17,
+    "rsi14": 56.2,
+    "ma5": 5330.27,
+    "ma20": 5115.18,
+    "ma60": 5870.39,
     "bb": {
-      "upper": 5582.42,
-      "mid": 5114.51,
-      "lower": 4646.6,
-      "bandwidth": 18.3
+      "upper": 5583.87,
+      "mid": 5115.18,
+      "lower": 4646.49,
+      "bandwidth": 18.33
     },
     "momentum": {
-      "d1": 0.06,
-      "d5": 0.45,
-      "d20": 4.5
+      "d1": 0.32,
+      "d5": 0.71,
+      "d20": 4.77
     },
     "keyLevels": {
       "support": 4586.8,
       "resistance": 7171.44
     },
     "macd": {
-      "macd": -96.34,
-      "signal": -181.14,
-      "hist": 84.8
+      "macd": -95.27,
+      "signal": -180.93,
+      "hist": 85.66
     },
     "stochastic": {
-      "k": 60
+      "k": 61.3
     }
   },
   "kospiSentiment": "코스피 하락 우세",
@@ -2397,5 +2397,5 @@
     "kospiRecentHitRate": 100,
     "kospiTotal": 89
   },
-  "lastUpdate": "2026. 12. 7. AM 5:07:45"
+  "lastUpdate": "2026. 12. 7. AM 5:12:47"
 }
