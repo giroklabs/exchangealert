@@ -1517,18 +1517,18 @@
       "date": "2026-12-09",
       "predicted": {
         "d1_up": 30,
-        "d5_up": 37,
-        "d20_up": 41,
+        "d5_up": 36,
+        "d20_up": 40,
         "overall_up": 46
       },
       "actual_next_close": null,
       "hit_d1": null,
       "rateAtPrediction": null,
-      "kospi_predicted_up": 36,
+      "kospi_predicted_up": 40,
       "kospi_actual_next_close": null,
       "kospi_hit_d1": null,
       "kospiAtPrediction": 5328.41,
-      "aiAnalysis": "🤖 달러 인베스트 AI 분석\n\n**2026년년 12월 8일 한국 외환 및 증시 분석 보고서**\n\n파트A: 원/달러 환율 분석"
+      "aiAnalysis": "AI 분석 요청 실패 내역:\n[gemini-2.5-flash] Status 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\n[gemini-2.0-flash-exp] Status 404: models/gemini-2.0-flash-exp is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.\n[gemini-2.0-flash] Status 404: This model models/gemini-2.0-flash is no longer available. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).\n[gemini-1.5-flash] Status 404: models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
     }
   ]
 }
