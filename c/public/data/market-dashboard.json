@@ -67,9 +67,9 @@
       "realtimeSymbol": "DX-Y.NYB",
       "fredId": "DTWEXBGS",
       "isRealtime": true,
-      "value": "104.725",
-      "diff": 0.08,
-      "diffPercent": 0.08,
+      "value": "104.713",
+      "diff": 0.07,
+      "diffPercent": 0.07,
       "trend": "up",
       "realizedImpact": "up",
       "history": [
@@ -111,7 +111,7 @@
         },
         {
           "date": "2026-12-08",
-          "value": 104.72
+          "value": 104.71
         }
       ]
     },
@@ -471,9 +471,9 @@
       "realtimeSymbol": "^KS11",
       "fredId": null,
       "isRealtime": true,
-      "value": "5,285.85",
-      "diff": 61.91,
-      "diffPercent": 1.19,
+      "value": "5,278.5",
+      "diff": 54.56,
+      "diffPercent": 1.04,
       "trend": "up",
       "realizedImpact": "down",
       "history": [
@@ -515,7 +515,7 @@
         },
         {
           "date": "2026-12-08",
-          "value": 5285.85
+          "value": 5278.5
         }
       ]
     },
@@ -532,46 +532,46 @@
       "fredId": null,
       "isRealtime": true,
       "value": "94,640",
-      "diff": 2168.9,
-      "diffPercent": 2.35,
+      "diff": 1886.02,
+      "diffPercent": 2.03,
       "trend": "up",
       "realizedImpact": "down",
       "history": [
         {
           "date": "2026-11-25",
-          "value": 74930.21
+          "value": 75159.43
         },
         {
           "date": "2026-11-26",
-          "value": 75680.66
+          "value": 75912.18
         },
         {
           "date": "2026-11-27",
-          "value": 82360.55
+          "value": 82612.51
         },
         {
           "date": "2026-11-30",
-          "value": 92281.42
+          "value": 92563.73
         },
         {
           "date": "2026-12-01",
-          "value": 96107.93
+          "value": 96401.94
         },
         {
           "date": "2026-12-02",
-          "value": 98491.24
+          "value": 98792.55
         },
         {
           "date": "2026-12-03",
-          "value": 105006.2
+          "value": 105327.43
         },
         {
           "date": "2026-12-04",
-          "value": 93831.82
+          "value": 94118.86
         },
         {
           "date": "2026-12-07",
-          "value": 92471.1
+          "value": 92753.98
         },
         {
           "date": "2026-12-08",
@@ -767,9 +767,9 @@
       "realtimeSymbol": "NQ=F",
       "fredId": null,
       "isRealtime": true,
-      "value": "26,610.25",
-      "diff": 119.5,
-      "diffPercent": 0.45,
+      "value": "26,600",
+      "diff": 109.25,
+      "diffPercent": 0.41,
       "trend": "up",
       "realizedImpact": "down",
       "history": [
@@ -811,7 +811,7 @@
         },
         {
           "date": "2026-12-08",
-          "value": 26610.25
+          "value": 26600
         }
       ]
     },
@@ -826,9 +826,9 @@
       "realtimeSymbol": "ES=F",
       "fredId": null,
       "isRealtime": true,
-      "value": "7,239",
-      "diff": 7.75,
-      "diffPercent": 0.11,
+      "value": "7,240",
+      "diff": 8.75,
+      "diffPercent": 0.12,
       "trend": "up",
       "realizedImpact": "down",
       "history": [
@@ -870,7 +870,7 @@
         },
         {
           "date": "2026-12-08",
-          "value": 7239
+          "value": 7240
         }
       ]
     },
@@ -2231,8 +2231,8 @@
       "market": "domestic",
       "name": "삼성전자",
       "enName": "Samsung Electronics",
-      "price": 184500,
-      "changePercent": "-0.54",
+      "price": 184400,
+      "changePercent": "-0.59",
       "trend": "down"
     },
     {
@@ -2241,9 +2241,9 @@
       "market": "domestic",
       "name": "SK하이닉스",
       "enName": "SK Hynix",
-      "price": 1233000,
-      "changePercent": "-0.08",
-      "trend": "down"
+      "price": 1234000,
+      "changePercent": "+0.00",
+      "trend": "neutral"
     },
     {
       "id": "hyundai",
@@ -2251,8 +2251,8 @@
       "market": "domestic",
       "name": "현대차",
       "enName": "Hyundai Motor",
-      "price": 269000,
-      "changePercent": "+0.37",
+      "price": 268500,
+      "changePercent": "+0.19",
       "trend": "up"
     },
     {
@@ -2261,9 +2261,9 @@
       "market": "domestic",
       "name": "기아",
       "enName": "Kia",
-      "price": 100100,
-      "changePercent": "+0.10",
-      "trend": "up"
+      "price": 99800,
+      "changePercent": "-0.20",
+      "trend": "down"
     },
     {
       "id": "naver",
@@ -2271,8 +2271,8 @@
       "market": "domestic",
       "name": "네이버",
       "enName": "NAVER",
-      "price": 161800,
-      "changePercent": "+0.31",
+      "price": 161700,
+      "changePercent": "+0.25",
       "trend": "up"
     },
     {
@@ -2315,7 +2315,7 @@
     "lastAiUpdate": 1796697276941,
     "score": {
       "upScore": 51.2352821205612,
-      "downScore": 57.409210099919186,
+      "downScore": 57.421081433234846,
       "kospiUpScore": 13.73029707825844,
       "kospiDownScore": 25.642067899613085
     }
@@ -2359,32 +2359,32 @@
     ]
   },
   "kospiTechnicals": {
-    "rsi14": 54.8,
-    "ma5": 5323.44,
-    "ma20": 5115.74,
-    "ma60": 5840.37,
+    "rsi14": 54.6,
+    "ma5": 5321.68,
+    "ma20": 5115.3,
+    "ma60": 5840.22,
     "bb": {
-      "upper": 5585.44,
-      "mid": 5115.74,
-      "lower": 4646.04,
-      "bandwidth": 18.36
+      "upper": 5584.39,
+      "mid": 5115.3,
+      "lower": 4646.21,
+      "bandwidth": 18.34
     },
     "momentum": {
-      "d1": 1.16,
-      "d5": 0,
-      "d20": 0.87
+      "d1": 0.99,
+      "d5": -0.17,
+      "d20": 0.7
     },
     "keyLevels": {
       "support": 4586.8,
       "resistance": 7171.44
     },
     "macd": {
-      "macd": -82.77,
-      "signal": -161.73,
-      "hist": 78.96
+      "macd": -83.47,
+      "signal": -161.87,
+      "hist": 78.4
     },
     "stochastic": {
-      "k": 63.7
+      "k": 62.9
     }
   },
   "kospiSentiment": "코스피 하락 우세",
@@ -2397,5 +2397,5 @@
     "kospiRecentHitRate": 100,
     "kospiTotal": 89
   },
-  "lastUpdate": "2026. 12. 8. AM 3:23:03"
+  "lastUpdate": "2026. 12. 8. AM 3:28:19"
 }
