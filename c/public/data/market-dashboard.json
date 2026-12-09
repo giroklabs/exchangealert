@@ -67,9 +67,9 @@
       "realtimeSymbol": "DX-Y.NYB",
       "fredId": "DTWEXBGS",
       "isRealtime": true,
-      "value": "104.766",
-      "diff": 0.03,
-      "diffPercent": 0.03,
+      "value": "104.761",
+      "diff": 0.02,
+      "diffPercent": 0.02,
       "trend": "up",
       "realizedImpact": "up",
       "history": [
@@ -111,7 +111,7 @@
         },
         {
           "date": "2026-12-09",
-          "value": 104.77
+          "value": 104.76
         }
       ]
     },
@@ -184,9 +184,9 @@
       "description": "시장 불안정성 및 공포 심리 지표",
       "realtimeSymbol": "^VIX",
       "isRealtime": true,
-      "value": "22.92",
-      "diff": 1.09,
-      "diffPercent": 4.99,
+      "value": "22.87",
+      "diff": 1.04,
+      "diffPercent": 4.76,
       "trend": "up",
       "realizedImpact": "up",
       "history": [
@@ -228,7 +228,7 @@
         },
         {
           "date": "2026-12-09",
-          "value": 22.92
+          "value": 22.87
         }
       ]
     },
@@ -767,9 +767,9 @@
       "realtimeSymbol": "NQ=F",
       "fredId": null,
       "isRealtime": true,
-      "value": "26,452",
-      "diff": -261,
-      "diffPercent": -0.98,
+      "value": "26,458.75",
+      "diff": -254.25,
+      "diffPercent": -0.95,
       "trend": "down",
       "realizedImpact": "up",
       "history": [
@@ -811,7 +811,7 @@
         },
         {
           "date": "2026-12-09",
-          "value": 26452
+          "value": 26458.75
         }
       ]
     },
@@ -826,9 +826,9 @@
       "realtimeSymbol": "ES=F",
       "fredId": null,
       "isRealtime": true,
-      "value": "7,220.25",
-      "diff": -41.25,
-      "diffPercent": -0.57,
+      "value": "7,222.25",
+      "diff": -39.25,
+      "diffPercent": -0.54,
       "trend": "down",
       "realizedImpact": "up",
       "history": [
@@ -870,7 +870,7 @@
         },
         {
           "date": "2026-12-09",
-          "value": 7220.25
+          "value": 7222.25
         }
       ]
     },
@@ -884,9 +884,9 @@
       "description": "유가 상승 시 인플레 및 달러 수요",
       "realtimeSymbol": "CL=F",
       "isRealtime": true,
-      "value": "82.04",
-      "diff": -0.25,
-      "diffPercent": -0.3,
+      "value": "81.88",
+      "diff": -0.41,
+      "diffPercent": -0.5,
       "trend": "down",
       "realizedImpact": "down",
       "history": [
@@ -928,7 +928,7 @@
         },
         {
           "date": "2026-12-09",
-          "value": 82.04
+          "value": 81.88
         }
       ]
     },
@@ -2231,8 +2231,8 @@
       "market": "domestic",
       "name": "삼성전자",
       "enName": "Samsung Electronics",
-      "price": 182100,
-      "changePercent": "-2.62",
+      "price": 182400,
+      "changePercent": "-2.46",
       "trend": "down"
     },
     {
@@ -2241,8 +2241,8 @@
       "market": "domestic",
       "name": "SK하이닉스",
       "enName": "SK Hynix",
-      "price": 1231000,
-      "changePercent": "-3.07",
+      "price": 1232000,
+      "changePercent": "-2.99",
       "trend": "down"
     },
     {
@@ -2251,8 +2251,8 @@
       "market": "domestic",
       "name": "현대차",
       "enName": "Hyundai Motor",
-      "price": 274000,
-      "changePercent": "+1.29",
+      "price": 273500,
+      "changePercent": "+1.11",
       "trend": "up"
     },
     {
@@ -2261,8 +2261,8 @@
       "market": "domestic",
       "name": "기아",
       "enName": "Kia",
-      "price": 98300,
-      "changePercent": "-2.19",
+      "price": 98200,
+      "changePercent": "-2.29",
       "trend": "down"
     },
     {
@@ -2271,8 +2271,8 @@
       "market": "domestic",
       "name": "네이버",
       "enName": "NAVER",
-      "price": 163400,
-      "changePercent": "+0.31",
+      "price": 163500,
+      "changePercent": "+0.37",
       "trend": "up"
     },
     {
@@ -2314,10 +2314,10 @@
     "detailedAnalysis": "🤖 달",
     "lastAiUpdate": 1796812402469,
     "score": {
-      "upScore": 62.94122419733737,
-      "downScore": 46.51054601424198,
+      "upScore": 62.92299646419691,
+      "downScore": 46.5159233067602,
       "kospiUpScore": 8.788898309344876,
-      "kospiDownScore": 26.78552174581001
+      "kospiDownScore": 26.78021096041411
     }
   },
   "technicals": {
@@ -2397,5 +2397,5 @@
     "kospiRecentHitRate": 100,
     "kospiTotal": 89
   },
-  "lastUpdate": "2026. 12. 9. AM 10:57:51"
+  "lastUpdate": "2026. 12. 9. AM 11:03:31"
 }
