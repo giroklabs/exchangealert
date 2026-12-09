@@ -67,9 +67,9 @@
       "realtimeSymbol": "DX-Y.NYB",
       "fredId": "DTWEXBGS",
       "isRealtime": true,
-      "value": "104.642",
-      "diff": -0.1,
-      "diffPercent": -0.1,
+      "value": "104.592",
+      "diff": -0.15,
+      "diffPercent": -0.14,
       "trend": "down",
       "realizedImpact": "down",
       "history": [
@@ -111,7 +111,7 @@
         },
         {
           "date": "2026-12-09",
-          "value": 104.64
+          "value": 104.59
         }
       ]
     },
@@ -126,7 +126,7 @@
       "realtimeSymbol": "^TNX",
       "fredId": "GS10",
       "isRealtime": true,
-      "value": "4.979",
+      "value": "4.977",
       "diff": -0.02,
       "diffPercent": -0.4,
       "trend": "down",
@@ -184,11 +184,11 @@
       "description": "시장 불안정성 및 공포 심리 지표",
       "realtimeSymbol": "^VIX",
       "isRealtime": true,
-      "value": "21.81",
-      "diff": -0.02,
-      "diffPercent": -0.09,
-      "trend": "down",
-      "realizedImpact": "down",
+      "value": "21.87",
+      "diff": 0.04,
+      "diffPercent": 0.18,
+      "trend": "up",
+      "realizedImpact": "up",
       "history": [
         {
           "date": "2026-11-26",
@@ -228,7 +228,7 @@
         },
         {
           "date": "2026-12-09",
-          "value": 21.81
+          "value": 21.87
         }
       ]
     },
@@ -590,11 +590,11 @@
       "realtimeSymbol": "^IXIC",
       "fredId": null,
       "isRealtime": true,
-      "value": "23,982.857",
-      "diff": -43.25,
-      "diffPercent": -0.18,
-      "trend": "down",
-      "realizedImpact": "up",
+      "value": "24,044.488",
+      "diff": 18.38,
+      "diffPercent": 0.08,
+      "trend": "up",
+      "realizedImpact": "down",
       "history": [
         {
           "date": "2026-11-25",
@@ -634,7 +634,7 @@
         },
         {
           "date": "2026-12-09",
-          "value": 23982.86
+          "value": 24044.49
         }
       ]
     },
@@ -649,11 +649,11 @@
       "realtimeSymbol": "^GSPC",
       "fredId": null,
       "isRealtime": true,
-      "value": "7,244.8",
-      "diff": -12.28,
-      "diffPercent": -0.17,
-      "trend": "down",
-      "realizedImpact": "up",
+      "value": "7,261.08",
+      "diff": 4,
+      "diffPercent": 0.06,
+      "trend": "up",
+      "realizedImpact": "down",
       "history": [
         {
           "date": "2026-11-25",
@@ -693,7 +693,7 @@
         },
         {
           "date": "2026-12-09",
-          "value": 7244.8
+          "value": 7261.08
         }
       ]
     },
@@ -708,9 +708,9 @@
       "realtimeSymbol": "^SOX",
       "fredId": null,
       "isRealtime": true,
-      "value": "9,011.796",
-      "diff": 77.98,
-      "diffPercent": 0.87,
+      "value": "9,092.221",
+      "diff": 158.4,
+      "diffPercent": 1.77,
       "trend": "up",
       "realizedImpact": "down",
       "history": [
@@ -752,7 +752,7 @@
         },
         {
           "date": "2026-12-09",
-          "value": 9011.8
+          "value": 9092.22
         }
       ]
     },
@@ -767,9 +767,9 @@
       "realtimeSymbol": "NQ=F",
       "fredId": null,
       "isRealtime": true,
-      "value": "26,633.75",
-      "diff": -79.25,
-      "diffPercent": -0.3,
+      "value": "26,589.75",
+      "diff": -123.25,
+      "diffPercent": -0.46,
       "trend": "down",
       "realizedImpact": "up",
       "history": [
@@ -811,7 +811,7 @@
         },
         {
           "date": "2026-12-09",
-          "value": 26633.75
+          "value": 26589.75
         }
       ]
     },
@@ -826,9 +826,9 @@
       "realtimeSymbol": "ES=F",
       "fredId": null,
       "isRealtime": true,
-      "value": "7,250.75",
-      "diff": -10.75,
-      "diffPercent": -0.15,
+      "value": "7,239.75",
+      "diff": -21.75,
+      "diffPercent": -0.3,
       "trend": "down",
       "realizedImpact": "up",
       "history": [
@@ -870,7 +870,7 @@
         },
         {
           "date": "2026-12-09",
-          "value": 7250.75
+          "value": 7239.75
         }
       ]
     },
@@ -884,9 +884,9 @@
       "description": "유가 상승 시 인플레 및 달러 수요",
       "realtimeSymbol": "CL=F",
       "isRealtime": true,
-      "value": "82.86",
-      "diff": 0.57,
-      "diffPercent": 0.69,
+      "value": "82.78",
+      "diff": 0.49,
+      "diffPercent": 0.6,
       "trend": "up",
       "realizedImpact": "up",
       "history": [
@@ -928,7 +928,7 @@
         },
         {
           "date": "2026-12-09",
-          "value": 82.86
+          "value": 82.78
         }
       ]
     },
@@ -2289,10 +2289,10 @@
   "forecast": {
     "sentiment": "보합",
     "kospiSentiment": "보합",
-    "upProb": 53,
-    "downProb": 47,
-    "kospiUpProb": 54,
-    "kospiDownProb": 46,
+    "upProb": 52,
+    "downProb": 48,
+    "kospiUpProb": 48,
+    "kospiDownProb": 52,
     "timeframes": {
       "d1": {
         "upProb": 38,
@@ -2300,8 +2300,8 @@
         "basis": "초단기 기술적지표(MACD/Stoch)+실시간거시강조"
       },
       "d5": {
-        "upProb": 49,
-        "downProb": 51,
+        "upProb": 50,
+        "downProb": 50,
         "basis": "모멘텀+수급·달러사이클중심"
       },
       "d20": {
@@ -2310,14 +2310,14 @@
         "basis": "ECOS+경상·외환중심"
       }
     },
-    "aiAnalysis": "AI 분석 요청 실패 내역:\n[gemini-2.5-flash] Status 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\n[gemini-2.0-flash-exp] Status 404: models/gemini-2.0-flash-exp is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.\n[gemini-2.0-flash] Status 404: This model models/gemini-2.0-flash is no longer available. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).\n[gemini-1.5-flash] Status 404: models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.",
-    "detailedAnalysis": "AI 분석 요청 실패 내역:\n[gemini-2.5-flash] Status 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\n[gemini-2.0-flash-exp] Status 404: models/gemini-2.0-flash-exp is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.\n[gemini-2.0-flash] Status 404: This model models/gemini-2.0-flash is no longer available. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).\n[gemini-1.5-flash] Status 404: models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.",
-    "lastAiUpdate": 1796826796767,
+    "aiAnalysis": "🤖 달러 인베스트 AI 분석\n\n**2026년년 12월 9일 한국 외환 및 증시 분석 보고서**\n\n파트A: 원/달러 환율 분석\n현재 원/달러 환율은 1,319.28원으로 마감된 가운데 향후 1~5거래일 내 환율 상승 확률은 정량예측모델 기준 52%로 집계되며, 단기적으로 1,312원~1,325원 사이의 등락이 예상되는 가운데 핵심 지지선은 1,308.56원, 저항선은 1,350.26원으로 설정됩니다. 최근 5일간 -0.53%의 완만한 하락 모멘텀을 보이고 있으나 2년물 금리 스프레드와 글로벌 달러 인덱스(DXY) 104.59 수준의 변동성을 감안",
+    "detailedAnalysis": "🤖 달러 인베스트 AI 분석\n\n**2026년년 12월 9일 한국 외환 및 증시 분석 보고서**\n\n파트A: 원/달러 환율 분석\n현재 원/달러 환율은 1,319.28원으로 마감된 가운데 향후 1~5거래일 내 환율 상승 확률은 정량예측모델 기준 52%로 집계되며, 단기적으로 1,312원~1,325원 사이의 등락이 예상되는 가운데 핵심 지지선은 1,308.56원, 저항선은 1,350.26원으로 설정됩니다. 최근 5일간 -0.53%의 완만한 하락 모멘텀을 보이고 있으나 2년물 금리 스프레드와 글로벌 달러 인덱스(DXY) 104.59 수준의 변동성을 감안",
+    "lastAiUpdate": 1796827218276,
     "score": {
-      "upScore": 56.70510001542041,
-      "downScore": 50.13621013274734,
-      "kospiUpScore": 22.91259862184211,
-      "kospiDownScore": 19.835802078326346
+      "upScore": 55.176760599843895,
+      "downScore": 50.4001976694735,
+      "kospiUpScore": 20.598533662221364,
+      "kospiDownScore": 22.730282174292384
     }
   },
   "technicals": {
@@ -2389,5 +2389,5 @@
     "kospiRecentHitRate": 100,
     "kospiTotal": 89
   },
-  "lastUpdate": "2026. 12. 9. PM 2:33:16"
+  "lastUpdate": "2026. 12. 9. PM 2:40:18"
 }
