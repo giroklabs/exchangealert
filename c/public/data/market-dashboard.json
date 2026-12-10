@@ -67,9 +67,9 @@
       "realtimeSymbol": "DX-Y.NYB",
       "fredId": "DTWEXBGS",
       "isRealtime": true,
-      "value": "105.451",
-      "diff": 0.8,
-      "diffPercent": 0.76,
+      "value": "105.422",
+      "diff": 0.77,
+      "diffPercent": 0.74,
       "trend": "up",
       "realizedImpact": "up",
       "history": [
@@ -111,7 +111,7 @@
         },
         {
           "date": "2026-12-10",
-          "value": 105.45
+          "value": 105.42
         }
       ]
     },
@@ -126,7 +126,7 @@
       "realtimeSymbol": "^TNX",
       "fredId": "GS10",
       "isRealtime": true,
-      "value": "4.935",
+      "value": "4.931",
       "diff": -0.01,
       "diffPercent": -0.2,
       "trend": "down",
@@ -184,9 +184,9 @@
       "description": "시장 불안정성 및 공포 심리 지표",
       "realtimeSymbol": "^VIX",
       "isRealtime": true,
-      "value": "23.46",
-      "diff": 2.73,
-      "diffPercent": 13.17,
+      "value": "23.75",
+      "diff": 3.02,
+      "diffPercent": 14.57,
       "trend": "up",
       "realizedImpact": "up",
       "history": [
@@ -228,7 +228,7 @@
         },
         {
           "date": "2026-12-10",
-          "value": 23.46
+          "value": 23.75
         }
       ]
     },
@@ -590,9 +590,9 @@
       "realtimeSymbol": "^IXIC",
       "fredId": null,
       "isRealtime": true,
-      "value": "23,619.592",
-      "diff": -443.79,
-      "diffPercent": -1.84,
+      "value": "23,587.193",
+      "diff": -476.19,
+      "diffPercent": -1.98,
       "trend": "down",
       "realizedImpact": "up",
       "history": [
@@ -634,7 +634,7 @@
         },
         {
           "date": "2026-12-10",
-          "value": 23619.59
+          "value": 23587.19
         }
       ]
     },
@@ -649,9 +649,9 @@
       "realtimeSymbol": "^GSPC",
       "fredId": null,
       "isRealtime": true,
-      "value": "7,118.33",
-      "diff": -139.74,
-      "diffPercent": -1.93,
+      "value": "7,109.94",
+      "diff": -148.13,
+      "diffPercent": -2.04,
       "trend": "down",
       "realizedImpact": "up",
       "history": [
@@ -693,7 +693,7 @@
         },
         {
           "date": "2026-12-10",
-          "value": 7118.33
+          "value": 7109.94
         }
       ]
     },
@@ -708,9 +708,9 @@
       "realtimeSymbol": "^SOX",
       "fredId": null,
       "isRealtime": true,
-      "value": "8,988.478",
-      "diff": -239.66,
-      "diffPercent": -2.6,
+      "value": "8,954.801",
+      "diff": -273.34,
+      "diffPercent": -2.96,
       "trend": "down",
       "realizedImpact": "up",
       "history": [
@@ -752,7 +752,7 @@
         },
         {
           "date": "2026-12-10",
-          "value": 8988.48
+          "value": 8954.8
         }
       ]
     },
@@ -767,9 +767,9 @@
       "realtimeSymbol": "NQ=F",
       "fredId": null,
       "isRealtime": true,
-      "value": "26,379",
-      "diff": -505.25,
-      "diffPercent": -1.88,
+      "value": "26,375.25",
+      "diff": -509,
+      "diffPercent": -1.89,
       "trend": "down",
       "realizedImpact": "up",
       "history": [
@@ -811,7 +811,7 @@
         },
         {
           "date": "2026-12-10",
-          "value": 26379
+          "value": 26375.25
         }
       ]
     },
@@ -826,9 +826,9 @@
       "realtimeSymbol": "ES=F",
       "fredId": null,
       "isRealtime": true,
-      "value": "7,129.75",
-      "diff": -134.5,
-      "diffPercent": -1.85,
+      "value": "7,128.5",
+      "diff": -135.75,
+      "diffPercent": -1.87,
       "trend": "down",
       "realizedImpact": "up",
       "history": [
@@ -870,7 +870,7 @@
         },
         {
           "date": "2026-12-10",
-          "value": 7129.75
+          "value": 7128.5
         }
       ]
     },
@@ -884,9 +884,9 @@
       "description": "유가 상승 시 인플레 및 달러 수요",
       "realtimeSymbol": "CL=F",
       "isRealtime": true,
-      "value": "81.63",
-      "diff": -0.38,
-      "diffPercent": -0.46,
+      "value": "81.61",
+      "diff": -0.4,
+      "diffPercent": -0.49,
       "trend": "down",
       "realizedImpact": "down",
       "history": [
@@ -928,7 +928,7 @@
         },
         {
           "date": "2026-12-10",
-          "value": 81.63
+          "value": 81.61
         }
       ]
     },
@@ -2312,12 +2312,12 @@
     },
     "aiAnalysis": "AI 분석 요청 실패 내역:\n[gemini-2.5-flash] Status 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\n[gemini-2.0-flash-exp] Status 404: models/gemini-2.0-flash-exp is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.\n[gemini-2.0-flash] Status 404: This model models/gemini-2.0-flash is no longer available. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).\n[gemini-1.5-flash] Status 404: models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.",
     "detailedAnalysis": "AI 분석 요청 실패 내역:\n[gemini-2.5-flash] Status 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\n[gemini-2.0-flash-exp] Status 404: models/gemini-2.0-flash-exp is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.\n[gemini-2.0-flash] Status 404: This model models/gemini-2.0-flash is no longer available. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).\n[gemini-1.5-flash] Status 404: models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.",
-    "lastAiUpdate": 1796920990433,
+    "lastAiUpdate": 1796921304947,
     "score": {
-      "upScore": 54.32812190288009,
-      "downScore": 50.945475205378536,
+      "upScore": 54.45726839429346,
+      "downScore": 50.97924392962959,
       "kospiUpScore": 16.981775014606043,
-      "kospiDownScore": 24.176328120489604
+      "kospiDownScore": 24.233678018214523
     }
   },
   "technicals": {
@@ -2397,5 +2397,5 @@
     "kospiRecentHitRate": 80,
     "kospiTotal": 89
   },
-  "lastUpdate": "2026. 12. 10. PM 4:43:10"
+  "lastUpdate": "2026. 12. 10. PM 4:48:24"
 }
