@@ -67,9 +67,9 @@
       "realtimeSymbol": "DX-Y.NYB",
       "fredId": "DTWEXBGS",
       "isRealtime": true,
-      "value": "104.849",
-      "diff": 0.2,
-      "diffPercent": 0.19,
+      "value": "104.83",
+      "diff": 0.18,
+      "diffPercent": 0.17,
       "trend": "up",
       "realizedImpact": "up",
       "history": [
@@ -111,7 +111,7 @@
         },
         {
           "date": "2026-12-10",
-          "value": 104.85
+          "value": 104.83
         }
       ]
     },
@@ -126,16 +126,12 @@
       "realtimeSymbol": "^TNX",
       "fredId": "GS10",
       "isRealtime": true,
-      "value": "4.937",
-      "diff": -0.06,
-      "diffPercent": -1.2,
-      "trend": "down",
-      "realizedImpact": "down",
+      "value": "4.955",
+      "diff": 0.01,
+      "diffPercent": 0.2,
+      "trend": "up",
+      "realizedImpact": "up",
       "history": [
-        {
-          "date": "2026-11-25",
-          "value": 4.85
-        },
         {
           "date": "2026-11-27",
           "value": 4.94
@@ -171,6 +167,10 @@
         {
           "date": "2026-12-09",
           "value": 4.94
+        },
+        {
+          "date": "2026-12-10",
+          "value": 4.96
         }
       ]
     },
@@ -184,9 +184,9 @@
       "description": "시장 불안정성 및 공포 심리 지표",
       "realtimeSymbol": "^VIX",
       "isRealtime": true,
-      "value": "21.06",
-      "diff": 0.33,
-      "diffPercent": 1.59,
+      "value": "21.01",
+      "diff": 0.28,
+      "diffPercent": 1.35,
       "trend": "up",
       "realizedImpact": "up",
       "history": [
@@ -228,7 +228,7 @@
         },
         {
           "date": "2026-12-10",
-          "value": 21.06
+          "value": 21.01
         }
       ]
     },
@@ -767,9 +767,9 @@
       "realtimeSymbol": "NQ=F",
       "fredId": null,
       "isRealtime": true,
-      "value": "26,724.5",
-      "diff": -159.75,
-      "diffPercent": -0.59,
+      "value": "26,731.75",
+      "diff": -152.5,
+      "diffPercent": -0.57,
       "trend": "down",
       "realizedImpact": "up",
       "history": [
@@ -811,7 +811,7 @@
         },
         {
           "date": "2026-12-10",
-          "value": 26724.5
+          "value": 26731.75
         }
       ]
     },
@@ -826,9 +826,9 @@
       "realtimeSymbol": "ES=F",
       "fredId": null,
       "isRealtime": true,
-      "value": "7,232",
-      "diff": -32.25,
-      "diffPercent": -0.44,
+      "value": "7,237.25",
+      "diff": -27,
+      "diffPercent": -0.37,
       "trend": "down",
       "realizedImpact": "up",
       "history": [
@@ -870,7 +870,7 @@
         },
         {
           "date": "2026-12-10",
-          "value": 7232
+          "value": 7237.25
         }
       ]
     },
@@ -884,9 +884,9 @@
       "description": "유가 상승 시 인플레 및 달러 수요",
       "realtimeSymbol": "CL=F",
       "isRealtime": true,
-      "value": "82.97",
-      "diff": 0.96,
-      "diffPercent": 1.17,
+      "value": "82.78",
+      "diff": 0.77,
+      "diffPercent": 0.94,
       "trend": "up",
       "realizedImpact": "up",
       "history": [
@@ -928,7 +928,7 @@
         },
         {
           "date": "2026-12-10",
-          "value": 82.97
+          "value": 82.78
         }
       ]
     },
@@ -1968,14 +1968,10 @@
       "impact": "up",
       "source": "계산치",
       "description": "금리차 확대 시 자본 유출 압력 가중 (환율 상승 요인)",
-      "value": "1.21",
+      "value": "1.23",
       "trend": "up",
       "realizedImpact": "up",
       "history": [
-        {
-          "date": "2026-11-25",
-          "value": 1.02
-        },
         {
           "date": "2026-11-27",
           "value": 1.11
@@ -2011,6 +2007,10 @@
         {
           "date": "2026-12-09",
           "value": 1.16
+        },
+        {
+          "date": "2026-12-10",
+          "value": 1.23
         }
       ]
     },
@@ -2288,25 +2288,25 @@
   ],
   "forecast": {
     "sentiment": "보합",
-    "kospiSentiment": "보합",
-    "upProb": 49,
-    "downProb": 51,
-    "kospiUpProb": 48,
-    "kospiDownProb": 52,
+    "kospiSentiment": "코스피 하락 우세",
+    "upProb": 50,
+    "downProb": 50,
+    "kospiUpProb": 44,
+    "kospiDownProb": 56,
     "timeframes": {
       "d1": {
-        "upProb": 32,
-        "downProb": 68,
+        "upProb": 33,
+        "downProb": 67,
         "basis": "초단기 기술적지표(MACD/Stoch)+실시간거시강조"
       },
       "d5": {
-        "upProb": 40,
-        "downProb": 60,
+        "upProb": 41,
+        "downProb": 59,
         "basis": "모멘텀+수급·달러사이클중심"
       },
       "d20": {
-        "upProb": 42,
-        "downProb": 58,
+        "upProb": 43,
+        "downProb": 57,
         "basis": "ECOS+경상·외환중심"
       }
     },
@@ -2314,10 +2314,10 @@
     "detailedAnalysis": "🤖 달러 인베스트 AI 분석\n\n**2026년 12월 10일 한국 외환 및 증시 분석 보고서**\n\n파트A: 원/달러 환율 분석\n현재 원/달러 환율은 1321.58원으로 마감된 가운데, 향후 1~5거래일 동안의 환율 상승 확률은 정량예측모델 기준 49%로 중립적인 흐름을 보이며 예상 도달 범위는 1312원~1330원 내외로 전망됩니다. 단기 핵심 지지선은 볼린저밴드 하단 및 60일선 부근인 1308.56원이며, 저항선은 20일선 및 중단 위치인 1331.23원과 상단 1350.26원으로 설정됩니다. 현재 환율은 단기 이동평균선(MA5=1317.99원) 상회 시도가 이어지고 있으나 MACD 지표의 하방 압력과 1330원 선의 두터운 저항을 고려할 때, 변동성 장세 속에서 분할 매도 및 하단 지지선 활용 관망 전략이 유효합니다. 이러한 판단의 핵심 근거로는 첫째, 한미 2년물 단기 금리차가 1.15%를 기록하며 상방 압력을 제공하고 있으나, 둘째, 달러(DXY) 단기 5일 모멘텀이 -15.92%로 급락세를 보이고 있는 점 ①, 셋째, 스토캐스틱 %K가 27.6%로 과매도 국면에 진입해 추가 하락이 제한될 가능성이 높은 점 ②, 마지막으로 볼린저밴드 폭이 2.86%로 수축하며 변동성 확대를 대기하고 있는 점 ③을 들 수 있습니다.\n\n파트B: 코스피 지수 분석\n현재 코스피 지수는 5,351.09포인트로 마감되었으며, 향후 1~5거래일 내 지수 상승 확률은 정량예측모델 기준 47%로 보합(Neutral) 신호가 우세한 가운데 예상 도달 범위는 5,280~5,400포인트 박스권으로 전망됩니다. 단기 핵심 지지선은 5일 이동평균선 및 볼린저밴드 하단인 4,648.48포인트(단기 5일선 기준 5,281.17pt)이며, 저항선은 볼린저밴드 상단인 5,576.78포인트로 설정됩니다. 현재 지수는 RSI 61.2로 완만한 강세를 유지하고 있으나 5일 모멘텀이 -3.03%로 둔화된 모습을 보여주고 있어, 단기 급등에 따른 피로감을 소화하는 박스권 등락 속에서 추격 매수보다는 리스크 관리를 동반한 관망 및 눌림목 분할 매수 대응이 권장됩니다. 이러한 전망의 핵심 근거로는 첫째, 반도체(SOX) 단기 5일 모멘텀이 -4.14%로 조정 압력을 가하고 있으며, 둘째, 나스닥 선물 단기 흐름이 -3.68%로 위축된 점 ①, 셋째, 지수가 20일 이동평균선(5,112.63pt) 위에서 안정적인 흐름을 유지하며 하방 경직성을 확보한 점 ②, 마지막으로 RSI가 61.2로 과열권에 도달하지 않아 추가 조정을 거친 뒤의 기술적 반등 여력이 남아 있는 점 ③을 들 수 있습니다.\n\n실전 투자 대응\n환율: 1308원~1331원 박스권 등락 예상, 1312원 부근 지지 활용 분할 매도 및 관망 대응\n코스피: 5,280pt~5,400pt 조정 장세, 5,281pt 지지력 확인 후 보수적 접근 권장",
     "lastAiUpdate": 1796905994159,
     "score": {
-      "upScore": 49.77693505897427,
-      "downScore": 52.73080631875503,
-      "kospiUpScore": 20.473436745031638,
-      "kospiDownScore": 22.627136722770476
+      "upScore": 50.64233994308464,
+      "downScore": 50.96604031750255,
+      "kospiUpScore": 18.75886912795661,
+      "kospiDownScore": 24.219905437719877
     }
   },
   "technicals": {
@@ -2387,7 +2387,7 @@
       "k": 69.8
     }
   },
-  "kospiSentiment": "보합",
+  "kospiSentiment": "코스피 하락 우세",
   "backtest": {
     "total": 89,
     "hitRate": 63,
@@ -2397,5 +2397,5 @@
     "kospiRecentHitRate": 80,
     "kospiTotal": 89
   },
-  "lastUpdate": "2026. 12. 10. PM 1:33:16"
+  "lastUpdate": "2026. 12. 10. PM 1:37:35"
 }
