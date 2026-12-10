@@ -67,9 +67,9 @@
       "realtimeSymbol": "DX-Y.NYB",
       "fredId": "DTWEXBGS",
       "isRealtime": true,
-      "value": "104.807",
-      "diff": 0.16,
-      "diffPercent": 0.15,
+      "value": "104.838",
+      "diff": 0.19,
+      "diffPercent": 0.18,
       "trend": "up",
       "realizedImpact": "up",
       "history": [
@@ -111,7 +111,7 @@
         },
         {
           "date": "2026-12-10",
-          "value": 104.81
+          "value": 104.84
         }
       ]
     },
@@ -184,9 +184,9 @@
       "description": "시장 불안정성 및 공포 심리 지표",
       "realtimeSymbol": "^VIX",
       "isRealtime": true,
-      "value": "21.47",
-      "diff": 0.74,
-      "diffPercent": 3.57,
+      "value": "21.44",
+      "diff": 0.71,
+      "diffPercent": 3.42,
       "trend": "up",
       "realizedImpact": "up",
       "history": [
@@ -228,7 +228,7 @@
         },
         {
           "date": "2026-12-10",
-          "value": 21.47
+          "value": 21.44
         }
       ]
     },
@@ -767,8 +767,8 @@
       "realtimeSymbol": "NQ=F",
       "fredId": null,
       "isRealtime": true,
-      "value": "26,574.75",
-      "diff": -309.5,
+      "value": "26,575.75",
+      "diff": -308.5,
       "diffPercent": -1.15,
       "trend": "down",
       "realizedImpact": "up",
@@ -811,7 +811,7 @@
         },
         {
           "date": "2026-12-10",
-          "value": 26574.75
+          "value": 26575.75
         }
       ]
     },
@@ -884,11 +884,11 @@
       "description": "유가 상승 시 인플레 및 달러 수요",
       "realtimeSymbol": "CL=F",
       "isRealtime": true,
-      "value": "82.01",
-      "diff": 0,
-      "diffPercent": 0,
-      "trend": "neutral",
-      "realizedImpact": "neutral",
+      "value": "82.11",
+      "diff": 0.1,
+      "diffPercent": 0.12,
+      "trend": "up",
+      "realizedImpact": "up",
       "history": [
         {
           "date": "2026-11-27",
@@ -928,7 +928,7 @@
         },
         {
           "date": "2026-12-10",
-          "value": 82.01
+          "value": 82.11
         }
       ]
     },
@@ -2231,8 +2231,8 @@
       "market": "domestic",
       "name": "삼성전자",
       "enName": "Samsung Electronics",
-      "price": 186100,
-      "changePercent": "+2.03",
+      "price": 186200,
+      "changePercent": "+2.08",
       "trend": "up"
     },
     {
@@ -2241,8 +2241,8 @@
       "market": "domestic",
       "name": "SK하이닉스",
       "enName": "SK Hynix",
-      "price": 1253000,
-      "changePercent": "+1.95",
+      "price": 1255000,
+      "changePercent": "+2.12",
       "trend": "up"
     },
     {
@@ -2289,10 +2289,10 @@
   "forecast": {
     "sentiment": "보합",
     "kospiSentiment": "보합",
-    "upProb": 48,
-    "downProb": 52,
-    "kospiUpProb": 48,
-    "kospiDownProb": 52,
+    "upProb": 49,
+    "downProb": 51,
+    "kospiUpProb": 47,
+    "kospiDownProb": 53,
     "timeframes": {
       "d1": {
         "upProb": 30,
@@ -2314,10 +2314,10 @@
     "detailedAnalysis": "🤖 달러 인베스트 AI 분석\n\n**2026년년 12월 10일 한국 외환 및 증시 분석 보고서**\n\n파트A: 원/달러 환율 분석\n현재 원/달러 환율은 1,321.06원으로 기록되고 있으며, 정량예측모델에 따른 향후 1~5거래일 내 환율 상승 확률은 48%로 중립적인 흐름을 보이고 있습니다. 단기적으로 예상되는 환율의 도달 범위는 1,312원~1,331원 사이로 전망되며, 하방으로는 60일 지지선인 1,308.56원과 볼린저밴드 하단인 1,312.2원이 강력한 지지 역할을 하고 상방으로는 20일 이동평균선이자 볼린저밴드 중단인 1,331.23원이 주요 저항선으로 작용할 것입니다. 현재 시장은 달러(DXY) 단기 5일 모멘텀이 -15.89%로 급감한 점과 스토캐스틱 %K가 27.6%로 침체권에 진입한 점을 반영하고 있으며, 복합 위험 신호로 지적된 달러패닉 요인과 한미 2년물 금리차 1.15%에 따른 상방 압력이 혼재되어 있어 ① 1,312원 선 지지 여부를 확인하는 보수적 관망 대응이 유리합니다 ② RSI 42.5의 중립 구간과 5일 이동평균선(1,317.99원) 부근의 변동성을 고려하여 추격 매매를 자제해야 하며 ③ 단기 하락 모멘텀과 볼린저밴드 수렴 양상을 주시하며 분할 매수나 헷지 전략 중심의 유연한 대응이 필요합니다.\n\n파트B: 코스피 지수 분석\n현재 코스피 지수는 5,351.09포인트로 마감되었으며, 정량예측모델이",
     "lastAiUpdate": 1796895200606,
     "score": {
-      "upScore": 49.24592340533883,
-      "downScore": 52.76632538806145,
+      "upScore": 50.14231282575985,
+      "downScore": 52.76618816332622,
       "kospiUpScore": 20.473436745031638,
-      "kospiDownScore": 22.11754792465173
+      "kospiDownScore": 22.695190548213354
     }
   },
   "technicals": {
@@ -2397,5 +2397,5 @@
     "kospiRecentHitRate": 80,
     "kospiTotal": 89
   },
-  "lastUpdate": "2026. 12. 10. AM 9:37:48"
+  "lastUpdate": "2026. 12. 10. AM 9:42:54"
 }
