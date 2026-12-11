@@ -67,9 +67,9 @@
       "realtimeSymbol": "DX-Y.NYB",
       "fredId": "DTWEXBGS",
       "isRealtime": true,
-      "value": "105.286",
-      "diff": -0.38,
-      "diffPercent": -0.36,
+      "value": "105.317",
+      "diff": -0.35,
+      "diffPercent": -0.33,
       "trend": "down",
       "realizedImpact": "down",
       "history": [
@@ -111,7 +111,7 @@
         },
         {
           "date": "2026-12-11",
-          "value": 105.29
+          "value": 105.32
         }
       ]
     },
@@ -126,7 +126,7 @@
       "realtimeSymbol": "^TNX",
       "fredId": "GS10",
       "isRealtime": true,
-      "value": "4.883",
+      "value": "4.875",
       "diff": -0.05,
       "diffPercent": -1.01,
       "trend": "down",
@@ -184,9 +184,9 @@
       "description": "시장 불안정성 및 공포 심리 지표",
       "realtimeSymbol": "^VIX",
       "isRealtime": true,
-      "value": "26.06",
-      "diff": -0.17,
-      "diffPercent": -0.65,
+      "value": "26.04",
+      "diff": -0.19,
+      "diffPercent": -0.72,
       "trend": "down",
       "realizedImpact": "down",
       "history": [
@@ -228,7 +228,7 @@
         },
         {
           "date": "2026-12-11",
-          "value": 26.06
+          "value": 26.04
         }
       ]
     },
@@ -590,9 +590,9 @@
       "realtimeSymbol": "^IXIC",
       "fredId": null,
       "isRealtime": true,
-      "value": "23,395.027",
-      "diff": 60.69,
-      "diffPercent": 0.26,
+      "value": "23,338.932",
+      "diff": 4.59,
+      "diffPercent": 0.02,
       "trend": "up",
       "realizedImpact": "down",
       "history": [
@@ -634,7 +634,7 @@
         },
         {
           "date": "2026-12-11",
-          "value": 23395.03
+          "value": 23338.93
         }
       ]
     },
@@ -649,11 +649,11 @@
       "realtimeSymbol": "^GSPC",
       "fredId": null,
       "isRealtime": true,
-      "value": "7,048.42",
-      "diff": 1.85,
-      "diffPercent": 0.03,
-      "trend": "up",
-      "realizedImpact": "down",
+      "value": "7,046.22",
+      "diff": -0.35,
+      "diffPercent": 0,
+      "trend": "down",
+      "realizedImpact": "up",
       "history": [
         {
           "date": "2026-11-30",
@@ -693,7 +693,7 @@
         },
         {
           "date": "2026-12-11",
-          "value": 7048.42
+          "value": 7046.22
         }
       ]
     },
@@ -708,9 +708,9 @@
       "realtimeSymbol": "^SOX",
       "fredId": null,
       "isRealtime": true,
-      "value": "8,868.897",
-      "diff": 73.95,
-      "diffPercent": 0.84,
+      "value": "8,861.733",
+      "diff": 66.78,
+      "diffPercent": 0.76,
       "trend": "up",
       "realizedImpact": "down",
       "history": [
@@ -752,7 +752,7 @@
         },
         {
           "date": "2026-12-11",
-          "value": 8868.9
+          "value": 8861.73
         }
       ]
     },
@@ -767,9 +767,9 @@
       "realtimeSymbol": "NQ=F",
       "fredId": null,
       "isRealtime": true,
-      "value": "26,070.5",
-      "diff": 55.5,
-      "diffPercent": 0.21,
+      "value": "26,057",
+      "diff": 42,
+      "diffPercent": 0.16,
       "trend": "up",
       "realizedImpact": "down",
       "history": [
@@ -811,7 +811,7 @@
         },
         {
           "date": "2026-12-11",
-          "value": 26070.5
+          "value": 26057
         }
       ]
     },
@@ -826,8 +826,8 @@
       "realtimeSymbol": "ES=F",
       "fredId": null,
       "isRealtime": true,
-      "value": "7,051",
-      "diff": -2,
+      "value": "7,050.75",
+      "diff": -2.25,
       "diffPercent": -0.03,
       "trend": "down",
       "realizedImpact": "up",
@@ -870,7 +870,7 @@
         },
         {
           "date": "2026-12-11",
-          "value": 7051
+          "value": 7050.75
         }
       ]
     },
@@ -884,9 +884,9 @@
       "description": "유가 상승 시 인플레 및 달러 수요",
       "realtimeSymbol": "CL=F",
       "isRealtime": true,
-      "value": "77.14",
-      "diff": -4.77,
-      "diffPercent": -5.82,
+      "value": "77.43",
+      "diff": -4.48,
+      "diffPercent": -5.47,
       "trend": "down",
       "realizedImpact": "down",
       "history": [
@@ -928,7 +928,7 @@
         },
         {
           "date": "2026-12-11",
-          "value": 77.14
+          "value": 77.43
         }
       ]
     },
@@ -1968,7 +1968,7 @@
       "impact": "up",
       "source": "계산치",
       "description": "금리차 확대 시 자본 유출 압력 가중 (환율 상승 요인)",
-      "value": "1.24",
+      "value": "1.23",
       "trend": "up",
       "realizedImpact": "up",
       "history": [
@@ -2289,8 +2289,8 @@
   "forecast": {
     "sentiment": "보합",
     "kospiSentiment": "보합",
-    "upProb": 50,
-    "downProb": 50,
+    "upProb": 52,
+    "downProb": 48,
     "kospiUpProb": 50,
     "kospiDownProb": 50,
     "timeframes": {
@@ -2310,13 +2310,13 @@
         "basis": "ECOS+경상·외환중심"
       }
     },
-    "aiAnalysis": "🤖 달러 인베스트 AI 분석\n\n**2026년 12월 11일 한국 외환 및 증시 분석 보고서**\n\n파트A: 원/달러 환율 분석\n현재 원/달러 환율은 1,324.71원으로 마감된 가운데 향후 1~5거래일 내 환율 상승 확률은 정량예측모델 기준 52%로 집계되며, 예상 도달 환율 범위는 단기 이동평균선과 볼린저밴드 하단인 1,310원대에서 1,330원대 사이를 오갈 것으로 전망됩니다. 본 환율 흐름의 핵심 지지선은 60일선 부근인 1,308.56원이며 저항선은 1,350.04원(볼린저 상단) 및 1,389.8원으로 설정됩니다. 현 시점에서의 실효적 대응 전략으로는 환율이 단기 지지선 근처에서 완만한 반등 압력을 받을 가능성이 있는 만큼 분할 매수 관점의 접근이 유리하며, 시장 변동성 확대를 주시하는 관망세를 병행하는 것이 바람직합니다. 이러한 전망의 핵심 근거로는 첫째, 달러 인덱스(DXY)가 105.143 수준에서 소폭의 단기 5일 모멘텀(0.23%)을 보이며 하방 경직성을 확보하고 있는 점, 둘째, 한미 2년물 금리차가 1.12% 수준을 유지하며 통화 스프레드에 따른 완만한 달러 우위 압력을 제공하는 점, 셋째, 기술적 지표상 RSI가 39.7로 중립 영역에 머물러 있으나 스토캐스틱 %K가 30.4%로 과매도 국면에서 벗어나며 반등 여지를 열어두고 있는 점을 꼽을 수 있습니다.\n\n파트B: 코스피 지수 분석\n현재 코스피 지수는 5,064.32포인트로 장을 마감한 가운데 향후 1~5거래일 내 지수 상승 확률은 정량예측모델 기준 38%로 다소 낮게 형성되어 있으며, 향후 1~5거래일 예상 도달 지수는 4,950~5,150포인트 박스권 내외가 될 것으로 예상됩니다. 본 증시 흐름의 핵심 지지선은 4,586.8포인트(단기 붕괴 방지선) 및 볼린저 하단인 4,644.09포인트이며 저항선은 5,101.32포인트(MA20) 및 5,558.55포인트로 설정됩니다. 현 시점에서의 실효적 대응 전략으로는 글로벌 기술주 약세 여파로 하방 압력이 우세한 상황이므로 신규 추격 매수를 자제하고 리스크 관리에 집중하는 관망 전략을 취하되, 지지선 근처에서의 기술적 반등 시 비중을 축소하는 보수적 태도가 필요합니다. 이러한 전망의 핵심 근거로는 첫째, 필라델피아 반도체 지수(SOX) 단기 5일 모멘텀이 -12.07%를 기록하며 국내 대형 반도체주에 직접적인 하방 압력을 가하고 있는 점, 둘째, 나스닥 선물 단기 흐름이 -3.09%로 부진하여 투자심리를 위축시키는 점, 셋째, 코스피 1일 모멘텀이 -5.36%, 5일 모멘텀이 -3.38%로 단기 하락 추세가 뚜렷하고 이동평균선(MA5=5,245.73포인트)을 밑돌며 약세 국면을 나타내고 있는 점을 꼽을 수 있습니다.\n\n실전 투자 대응\n환율: 1310~1330원대 박스권 등락이 예상되므로 분할 매수 및 관망 전략 유지\n코스피: 4950~5150포인트 약세 흐름 전망에 따라 신규 매수 자제 및 리스크 관리 중점",
-    "detailedAnalysis": "🤖 달러 인베스트 AI 분석\n\n**2026년 12월 11일 한국 외환 및 증시 분석 보고서**\n\n파트A: 원/달러 환율 분석\n현재 원/달러 환율은 1,324.71원으로 마감된 가운데 향후 1~5거래일 내 환율 상승 확률은 정량예측모델 기준 52%로 집계되며, 예상 도달 환율 범위는 단기 이동평균선과 볼린저밴드 하단인 1,310원대에서 1,330원대 사이를 오갈 것으로 전망됩니다. 본 환율 흐름의 핵심 지지선은 60일선 부근인 1,308.56원이며 저항선은 1,350.04원(볼린저 상단) 및 1,389.8원으로 설정됩니다. 현 시점에서의 실효적 대응 전략으로는 환율이 단기 지지선 근처에서 완만한 반등 압력을 받을 가능성이 있는 만큼 분할 매수 관점의 접근이 유리하며, 시장 변동성 확대를 주시하는 관망세를 병행하는 것이 바람직합니다. 이러한 전망의 핵심 근거로는 첫째, 달러 인덱스(DXY)가 105.143 수준에서 소폭의 단기 5일 모멘텀(0.23%)을 보이며 하방 경직성을 확보하고 있는 점, 둘째, 한미 2년물 금리차가 1.12% 수준을 유지하며 통화 스프레드에 따른 완만한 달러 우위 압력을 제공하는 점, 셋째, 기술적 지표상 RSI가 39.7로 중립 영역에 머물러 있으나 스토캐스틱 %K가 30.4%로 과매도 국면에서 벗어나며 반등 여지를 열어두고 있는 점을 꼽을 수 있습니다.\n\n파트B: 코스피 지수 분석\n현재 코스피 지수는 5,064.32포인트로 장을 마감한 가운데 향후 1~5거래일 내 지수 상승 확률은 정량예측모델 기준 38%로 다소 낮게 형성되어 있으며, 향후 1~5거래일 예상 도달 지수는 4,950~5,150포인트 박스권 내외가 될 것으로 예상됩니다. 본 증시 흐름의 핵심 지지선은 4,586.8포인트(단기 붕괴 방지선) 및 볼린저 하단인 4,644.09포인트이며 저항선은 5,101.32포인트(MA20) 및 5,558.55포인트로 설정됩니다. 현 시점에서의 실효적 대응 전략으로는 글로벌 기술주 약세 여파로 하방 압력이 우세한 상황이므로 신규 추격 매수를 자제하고 리스크 관리에 집중하는 관망 전략을 취하되, 지지선 근처에서의 기술적 반등 시 비중을 축소하는 보수적 태도가 필요합니다. 이러한 전망의 핵심 근거로는 첫째, 필라델피아 반도체 지수(SOX) 단기 5일 모멘텀이 -12.07%를 기록하며 국내 대형 반도체주에 직접적인 하방 압력을 가하고 있는 점, 둘째, 나스닥 선물 단기 흐름이 -3.09%로 부진하여 투자심리를 위축시키는 점, 셋째, 코스피 1일 모멘텀이 -5.36%, 5일 모멘텀이 -3.38%로 단기 하락 추세가 뚜렷하고 이동평균선(MA5=5,245.73포인트)을 밑돌며 약세 국면을 나타내고 있는 점을 꼽을 수 있습니다.\n\n실전 투자 대응\n환율: 1310~1330원대 박스권 등락이 예상되므로 분할 매수 및 관망 전략 유지\n코스피: 4950~5150포인트 약세 흐름 전망에 따라 신규 매수 자제 및 리스크 관리 중점",
-    "lastAiUpdate": 1796992682074,
+    "aiAnalysis": "AI 분석 요청 실패 내역:\n[gemini-2.5-flash] Status 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\n[gemini-2.0-flash-exp] Status 404: models/gemini-2.0-flash-exp is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.\n[gemini-2.0-flash] Status 404: This model models/gemini-2.0-flash is no longer available. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).\n[gemini-1.5-flash] Status 404: models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.",
+    "detailedAnalysis": "AI 분석 요청 실패 내역:\n[gemini-2.5-flash] Status 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\n[gemini-2.0-flash-exp] Status 404: models/gemini-2.0-flash-exp is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.\n[gemini-2.0-flash] Status 404: This model models/gemini-2.0-flash is no longer available. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).\n[gemini-1.5-flash] Status 404: models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.",
+    "lastAiUpdate": 1796999885992,
     "score": {
-      "upScore": 56.186302724053064,
-      "downScore": 55.57657824290335,
-      "kospiUpScore": 27.524493166216423,
+      "upScore": 58.734869740651305,
+      "downScore": 54.85524770263103,
+      "kospiUpScore": 27.525828418470407,
       "kospiDownScore": 27.418818713112053
     }
   },
@@ -2389,5 +2389,5 @@
     "kospiRecentHitRate": 80,
     "kospiTotal": 89
   },
-  "lastUpdate": "2026. 12. 11. PM 2:33:00"
+  "lastUpdate": "2026. 12. 11. PM 2:38:05"
 }
