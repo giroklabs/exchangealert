@@ -67,9 +67,9 @@
       "realtimeSymbol": "DX-Y.NYB",
       "fredId": "DTWEXBGS",
       "isRealtime": true,
-      "value": "105.471",
-      "diff": -0.04,
-      "diffPercent": -0.04,
+      "value": "105.501",
+      "diff": -0.01,
+      "diffPercent": -0.01,
       "trend": "down",
       "realizedImpact": "down",
       "history": [
@@ -111,7 +111,7 @@
         },
         {
           "date": "2026-12-13",
-          "value": 105.47
+          "value": 105.5
         }
       ]
     },
@@ -767,9 +767,9 @@
       "realtimeSymbol": "NQ=F",
       "fredId": null,
       "isRealtime": true,
-      "value": "26,391",
-      "diff": 68.5,
-      "diffPercent": 0.26,
+      "value": "26,398.75",
+      "diff": 76.25,
+      "diffPercent": 0.29,
       "trend": "up",
       "realizedImpact": "down",
       "history": [
@@ -811,7 +811,7 @@
         },
         {
           "date": "2026-12-13",
-          "value": 26391
+          "value": 26398.75
         }
       ]
     },
@@ -826,8 +826,8 @@
       "realtimeSymbol": "ES=F",
       "fredId": null,
       "isRealtime": true,
-      "value": "7,097.75",
-      "diff": 29,
+      "value": "7,097.5",
+      "diff": 28.75,
       "diffPercent": 0.41,
       "trend": "up",
       "realizedImpact": "down",
@@ -870,7 +870,7 @@
         },
         {
           "date": "2026-12-13",
-          "value": 7097.75
+          "value": 7097.5
         }
       ]
     },
@@ -884,11 +884,11 @@
       "description": "유가 상승 시 인플레 및 달러 수요",
       "realtimeSymbol": "CL=F",
       "isRealtime": true,
-      "value": "77.13",
-      "diff": -0.07,
-      "diffPercent": -0.09,
-      "trend": "down",
-      "realizedImpact": "down",
+      "value": "77.26",
+      "diff": 0.06,
+      "diffPercent": 0.08,
+      "trend": "up",
+      "realizedImpact": "up",
       "history": [
         {
           "date": "2026-12-01",
@@ -928,7 +928,7 @@
         },
         {
           "date": "2026-12-13",
-          "value": 77.13
+          "value": 77.26
         }
       ]
     },
@@ -2289,8 +2289,8 @@
   "forecast": {
     "sentiment": "보합",
     "kospiSentiment": "보합",
-    "upProb": 49,
-    "downProb": 51,
+    "upProb": 50,
+    "downProb": 50,
     "kospiUpProb": 50,
     "kospiDownProb": 50,
     "timeframes": {
@@ -2300,8 +2300,8 @@
         "basis": "Regime Switch 가동(매크로 0%+오버나잇 집중)"
       },
       "d5": {
-        "upProb": 54,
-        "downProb": 46,
+        "upProb": 55,
+        "downProb": 45,
         "basis": "모멘텀+수급·달러사이클중심"
       },
       "d20": {
@@ -2314,10 +2314,10 @@
     "detailedAnalysis": "🤖 달러 인베스트 AI 분석\n\n**2026년년 12월 14일 한국 외환 및 증시 분석 보고서**\n\n파트A: 원/달러 환율 분석\n현재 원/달러 환율은 1,324.66원을 기록하고 있으며, 정량예측모델에 따른 향후 1~5거래일 내 환율 상승 확률은 49%, 기술적 시그널은 보합(Neutral)으로 나타났습니다. 향후 1~5거래일 동안 환율은 1,315원~1,335원 사이의 박스권 흐름을 보일 것으로 예상되며, 단기적으로 60일 이동평균선인 1,308.56원이 강력한 지지선으로 작용하는 한편 상단 저항선은 1,349.53원(볼린저밴드 상단) 및 1,376.64원으로 형성되어 있습니다. 이러한 시장 상황에서 투자자들은 급격한 방향성 베팅을 자제하고 분할 매수 및 매도를 병행하는 관망 중심의 대응 전략을 취하는 것이 바람직합니다. 이러한 전망의 핵심 근거로는 첫째, 14일 기준 RSI가 35.1로 중립 영역에 위치해 있고 단기 MACD 히스토그램이 음전환 상태를 보이며 뚜렷한 추세적 상승 모멘텀이 부재하다는 점 ①, 둘째, 달러(DXY) 단기 5일 모멘텀이 0.81%로 완만한 강세를 보이나 한미 2년물 금리차 스프레드가 1.12% 수준에서 제한적인 영향력을 미치고 있다는 점 ②, 셋째, 5일 이동평균선(1,319.14원)과 20일 이동평균선(1,329.24원) 사이에서 이격이 축소되며 좁은 변동성 장세를 예",
     "lastAiUpdate": 1797201215054,
     "score": {
-      "upScore": 50.77236124768714,
-      "downScore": 53.220783911561256,
+      "upScore": 51.412885854253524,
+      "downScore": 51.82601576504682,
       "kospiUpScore": 27.23616810817748,
-      "kospiDownScore": 27.22157006228713
+      "kospiDownScore": 27.53487490704836
     }
   },
   "technicals": {
@@ -2389,5 +2389,5 @@
     "kospiRecentHitRate": 80,
     "kospiTotal": 90
   },
-  "lastUpdate": "2026. 12. 13. PM 11:22:50"
+  "lastUpdate": "2026. 12. 13. PM 11:27:52"
 }
