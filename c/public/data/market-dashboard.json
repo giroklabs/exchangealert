@@ -2300,13 +2300,13 @@
         "basis": "Regime Switch 가동(매크로 0%+오버나잇 집중)"
       },
       "d5": {
-        "upProb": 53,
-        "downProb": 47,
+        "upProb": 54,
+        "downProb": 46,
         "basis": "모멘텀+수급·달러사이클중심"
       },
       "d20": {
-        "upProb": 50,
-        "downProb": 50,
+        "upProb": 51,
+        "downProb": 49,
         "basis": "ECOS+경상·외환중심"
       }
     },
@@ -2321,32 +2321,32 @@
     }
   },
   "technicals": {
-    "rsi14": 33.7,
-    "ma5": 1317.45,
-    "ma20": 1329.69,
-    "ma60": 1338.95,
+    "rsi14": 35.1,
+    "ma5": 1319.14,
+    "ma20": 1329.24,
+    "ma60": 1337.94,
     "bb": {
-      "upper": 1349.91,
-      "mid": 1329.69,
-      "lower": 1309.47,
-      "bandwidth": 3.04
+      "upper": 1349.53,
+      "mid": 1329.24,
+      "lower": 1308.95,
+      "bandwidth": 3.05
     },
     "momentum": {
-      "d1": 0.62,
-      "d5": 0.68,
-      "d20": -0.64
+      "d1": -0.17,
+      "d5": 0.59,
+      "d20": -0.72
     },
     "keyLevels": {
       "support": 1308.56,
-      "resistance": 1386.1
+      "resistance": 1376.64
     },
     "macd": {
-      "macd": -5.88,
-      "signal": -4.85,
-      "hist": -1.03
+      "macd": -5.41,
+      "signal": -4.95,
+      "hist": -0.46
     },
     "stochastic": {
-      "k": 41.5
+      "k": 37.6
     },
     "compoundSignals": []
   },
@@ -2389,5 +2389,5 @@
     "kospiRecentHitRate": 80,
     "kospiTotal": 90
   },
-  "lastUpdate": "2026. 12. 13. AM 11:17:44"
+  "lastUpdate": "2026. 12. 13. AM 11:28:42"
 }
