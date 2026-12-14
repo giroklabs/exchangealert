@@ -67,7 +67,7 @@
       "realtimeSymbol": "DX-Y.NYB",
       "fredId": "DTWEXBGS",
       "isRealtime": true,
-      "value": "105.785",
+      "value": "105.781",
       "diff": 0.27,
       "diffPercent": 0.26,
       "trend": "up",
@@ -184,9 +184,9 @@
       "description": "시장 불안정성 및 공포 심리 지표",
       "realtimeSymbol": "^VIX",
       "isRealtime": true,
-      "value": "23.55",
-      "diff": 0.3,
-      "diffPercent": 1.29,
+      "value": "23.54",
+      "diff": 0.29,
+      "diffPercent": 1.25,
       "trend": "up",
       "realizedImpact": "up",
       "history": [
@@ -228,7 +228,7 @@
         },
         {
           "date": "2026-12-14",
-          "value": 23.55
+          "value": 23.54
         }
       ]
     },
@@ -767,9 +767,9 @@
       "realtimeSymbol": "NQ=F",
       "fredId": null,
       "isRealtime": true,
-      "value": "26,338.5",
-      "diff": 16,
-      "diffPercent": 0.06,
+      "value": "26,356.25",
+      "diff": 33.75,
+      "diffPercent": 0.13,
       "trend": "up",
       "realizedImpact": "down",
       "history": [
@@ -811,7 +811,7 @@
         },
         {
           "date": "2026-12-14",
-          "value": 26338.5
+          "value": 26356.25
         }
       ]
     },
@@ -826,9 +826,9 @@
       "realtimeSymbol": "ES=F",
       "fredId": null,
       "isRealtime": true,
-      "value": "7,152.75",
-      "diff": 84,
-      "diffPercent": 1.19,
+      "value": "7,155",
+      "diff": 86.25,
+      "diffPercent": 1.22,
       "trend": "up",
       "realizedImpact": "down",
       "history": [
@@ -870,7 +870,7 @@
         },
         {
           "date": "2026-12-14",
-          "value": 7152.75
+          "value": 7155
         }
       ]
     },
@@ -884,9 +884,9 @@
       "description": "유가 상승 시 인플레 및 달러 수요",
       "realtimeSymbol": "CL=F",
       "isRealtime": true,
-      "value": "78.22",
-      "diff": 1.02,
-      "diffPercent": 1.32,
+      "value": "78.23",
+      "diff": 1.03,
+      "diffPercent": 1.33,
       "trend": "up",
       "realizedImpact": "up",
       "history": [
@@ -928,7 +928,7 @@
         },
         {
           "date": "2026-12-14",
-          "value": 78.22
+          "value": 78.23
         }
       ]
     },
@@ -2314,10 +2314,10 @@
     "detailedAnalysis": "🤖 달",
     "lastAiUpdate": 1797247990870,
     "score": {
-      "upScore": 47.94137272629183,
-      "downScore": 50.782037115836275,
+      "upScore": 47.940363935790074,
+      "downScore": 50.77377365375523,
       "kospiUpScore": 18.491401871878526,
-      "kospiDownScore": 23.498745933177194
+      "kospiDownScore": 23.49715301638309
     }
   },
   "technicals": {
@@ -2397,5 +2397,5 @@
     "kospiRecentHitRate": 80,
     "kospiTotal": 89
   },
-  "lastUpdate": "2026. 12. 14. AM 11:33:10"
+  "lastUpdate": "2026. 12. 14. AM 11:37:51"
 }
