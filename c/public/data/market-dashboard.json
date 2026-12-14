@@ -67,9 +67,9 @@
       "realtimeSymbol": "DX-Y.NYB",
       "fredId": "DTWEXBGS",
       "isRealtime": true,
-      "value": "105.811",
-      "diff": 0.3,
-      "diffPercent": 0.28,
+      "value": "105.8",
+      "diff": 0.29,
+      "diffPercent": 0.27,
       "trend": "up",
       "realizedImpact": "up",
       "history": [
@@ -111,7 +111,7 @@
         },
         {
           "date": "2026-12-14",
-          "value": 105.81
+          "value": 105.8
         }
       ]
     },
@@ -184,11 +184,11 @@
       "description": "시장 불안정성 및 공포 심리 지표",
       "realtimeSymbol": "^VIX",
       "isRealtime": true,
-      "value": "23.23",
-      "diff": -0.02,
-      "diffPercent": -0.09,
-      "trend": "down",
-      "realizedImpact": "down",
+      "value": "23.49",
+      "diff": 0.24,
+      "diffPercent": 1.03,
+      "trend": "up",
+      "realizedImpact": "up",
       "history": [
         {
           "date": "2026-12-01",
@@ -228,7 +228,7 @@
         },
         {
           "date": "2026-12-14",
-          "value": 23.23
+          "value": 23.49
         }
       ]
     },
@@ -767,9 +767,9 @@
       "realtimeSymbol": "NQ=F",
       "fredId": null,
       "isRealtime": true,
-      "value": "26,353",
-      "diff": 30.5,
-      "diffPercent": 0.12,
+      "value": "26,338.75",
+      "diff": 16.25,
+      "diffPercent": 0.06,
       "trend": "up",
       "realizedImpact": "down",
       "history": [
@@ -811,7 +811,7 @@
         },
         {
           "date": "2026-12-14",
-          "value": 26353
+          "value": 26338.75
         }
       ]
     },
@@ -826,9 +826,9 @@
       "realtimeSymbol": "ES=F",
       "fredId": null,
       "isRealtime": true,
-      "value": "7,150.75",
-      "diff": 82,
-      "diffPercent": 1.16,
+      "value": "7,147.25",
+      "diff": 78.5,
+      "diffPercent": 1.11,
       "trend": "up",
       "realizedImpact": "down",
       "history": [
@@ -870,7 +870,7 @@
         },
         {
           "date": "2026-12-14",
-          "value": 7150.75
+          "value": 7147.25
         }
       ]
     },
@@ -884,9 +884,9 @@
       "description": "유가 상승 시 인플레 및 달러 수요",
       "realtimeSymbol": "CL=F",
       "isRealtime": true,
-      "value": "78.07",
-      "diff": 0.87,
-      "diffPercent": 1.13,
+      "value": "77.97",
+      "diff": 0.77,
+      "diffPercent": 1,
       "trend": "up",
       "realizedImpact": "up",
       "history": [
@@ -928,7 +928,7 @@
         },
         {
           "date": "2026-12-14",
-          "value": 78.07
+          "value": 77.97
         }
       ]
     },
@@ -2288,25 +2288,25 @@
   ],
   "forecast": {
     "sentiment": "보합",
-    "kospiSentiment": "보합",
-    "upProb": 45,
-    "downProb": 55,
-    "kospiUpProb": 48,
-    "kospiDownProb": 52,
+    "kospiSentiment": "코스피 하락 우세",
+    "upProb": 49,
+    "downProb": 51,
+    "kospiUpProb": 44,
+    "kospiDownProb": 56,
     "timeframes": {
       "d1": {
-        "upProb": 48,
-        "downProb": 52,
+        "upProb": 49,
+        "downProb": 51,
         "basis": "초단기 기술적지표(MACD/Stoch)+실시간거시강조"
       },
       "d5": {
-        "upProb": 43,
-        "downProb": 57,
+        "upProb": 45,
+        "downProb": 55,
         "basis": "모멘텀+수급·달러사이클중심"
       },
       "d20": {
-        "upProb": 44,
-        "downProb": 56,
+        "upProb": 45,
+        "downProb": 55,
         "basis": "ECOS+경상·외환중심"
       }
     },
@@ -2314,10 +2314,10 @@
     "detailedAnalysis": "🤖 달",
     "lastAiUpdate": 1797247990870,
     "score": {
-      "upScore": 43.68646496443637,
-      "downScore": 54.111527291601185,
-      "kospiUpScore": 20.017421979145784,
-      "kospiDownScore": 21.96019843114857
+      "upScore": 47.94185644196889,
+      "downScore": 50.790497653502484,
+      "kospiUpScore": 18.491401871878526,
+      "kospiDownScore": 23.489182698002477
     }
   },
   "technicals": {
@@ -2348,7 +2348,15 @@
     "stochastic": {
       "k": 37.6
     },
-    "compoundSignals": []
+    "compoundSignals": [
+      {
+        "type": "DOLLAR_PANIC",
+        "up": 2.5,
+        "down": 0,
+        "block": "risk",
+        "desc": "달러패닉 (DXY↑+VIX↑): 신흥국 자본 이탈 극가속"
+      }
+    ]
   },
   "kospiTechnicals": {
     "rsi14": 53.1,
@@ -2379,7 +2387,7 @@
       "k": 45.4
     }
   },
-  "kospiSentiment": "보합",
+  "kospiSentiment": "코스피 하락 우세",
   "backtest": {
     "total": 89,
     "hitRate": 61,
@@ -2389,5 +2397,5 @@
     "kospiRecentHitRate": 80,
     "kospiTotal": 89
   },
-  "lastUpdate": "2026. 12. 14. PM 12:13:18"
+  "lastUpdate": "2026. 12. 14. PM 12:18:03"
 }
