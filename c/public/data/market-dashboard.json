@@ -67,7 +67,7 @@
       "realtimeSymbol": "DX-Y.NYB",
       "fredId": "DTWEXBGS",
       "isRealtime": true,
-      "value": "105.77",
+      "value": "105.771",
       "diff": -0.15,
       "diffPercent": -0.14,
       "trend": "down",
@@ -184,9 +184,9 @@
       "description": "시장 불안정성 및 공포 심리 지표",
       "realtimeSymbol": "^VIX",
       "isRealtime": true,
-      "value": "24.9",
-      "diff": 0.29,
-      "diffPercent": 1.18,
+      "value": "24.99",
+      "diff": 0.38,
+      "diffPercent": 1.54,
       "trend": "up",
       "realizedImpact": "up",
       "history": [
@@ -228,7 +228,7 @@
         },
         {
           "date": "2026-12-15",
-          "value": 24.9
+          "value": 24.99
         }
       ]
     },
@@ -590,11 +590,11 @@
       "realtimeSymbol": "^IXIC",
       "fredId": null,
       "isRealtime": true,
-      "value": "23,303.365",
-      "diff": -5.38,
-      "diffPercent": -0.02,
-      "trend": "down",
-      "realizedImpact": "up",
+      "value": "23,319.434",
+      "diff": 10.68,
+      "diffPercent": 0.05,
+      "trend": "up",
+      "realizedImpact": "down",
       "history": [
         {
           "date": "2026-12-02",
@@ -634,7 +634,7 @@
         },
         {
           "date": "2026-12-15",
-          "value": 23303.37
+          "value": 23319.43
         }
       ]
     },
@@ -649,9 +649,9 @@
       "realtimeSymbol": "^GSPC",
       "fredId": null,
       "isRealtime": true,
-      "value": "6,937.33",
-      "diff": -47.25,
-      "diffPercent": -0.68,
+      "value": "6,942.45",
+      "diff": -42.13,
+      "diffPercent": -0.6,
       "trend": "down",
       "realizedImpact": "up",
       "history": [
@@ -693,7 +693,7 @@
         },
         {
           "date": "2026-12-15",
-          "value": 6937.33
+          "value": 6942.45
         }
       ]
     },
@@ -708,9 +708,9 @@
       "realtimeSymbol": "^SOX",
       "fredId": null,
       "isRealtime": true,
-      "value": "8,976.24",
-      "diff": 90.16,
-      "diffPercent": 1.01,
+      "value": "8,993.501",
+      "diff": 107.42,
+      "diffPercent": 1.21,
       "trend": "up",
       "realizedImpact": "down",
       "history": [
@@ -752,7 +752,7 @@
         },
         {
           "date": "2026-12-15",
-          "value": 8976.24
+          "value": 8993.5
         }
       ]
     },
@@ -767,9 +767,9 @@
       "realtimeSymbol": "NQ=F",
       "fredId": null,
       "isRealtime": true,
-      "value": "26,296",
-      "diff": 308.75,
-      "diffPercent": 1.19,
+      "value": "26,278.5",
+      "diff": 291.25,
+      "diffPercent": 1.12,
       "trend": "up",
       "realizedImpact": "down",
       "history": [
@@ -811,7 +811,7 @@
         },
         {
           "date": "2026-12-15",
-          "value": 26296
+          "value": 26278.5
         }
       ]
     },
@@ -826,9 +826,9 @@
       "realtimeSymbol": "ES=F",
       "fredId": null,
       "isRealtime": true,
-      "value": "7,011.25",
-      "diff": 19.5,
-      "diffPercent": 0.28,
+      "value": "7,006.25",
+      "diff": 14.5,
+      "diffPercent": 0.21,
       "trend": "up",
       "realizedImpact": "down",
       "history": [
@@ -870,7 +870,7 @@
         },
         {
           "date": "2026-12-15",
-          "value": 7011.25
+          "value": 7006.25
         }
       ]
     },
@@ -884,9 +884,9 @@
       "description": "유가 상승 시 인플레 및 달러 수요",
       "realtimeSymbol": "CL=F",
       "isRealtime": true,
-      "value": "75.81",
-      "diff": -1.71,
-      "diffPercent": -2.21,
+      "value": "75.82",
+      "diff": -1.7,
+      "diffPercent": -2.19,
       "trend": "down",
       "realizedImpact": "down",
       "history": [
@@ -928,7 +928,7 @@
         },
         {
           "date": "2026-12-15",
-          "value": 75.81
+          "value": 75.82
         }
       ]
     },
@@ -2289,8 +2289,8 @@
   "forecast": {
     "sentiment": "보합",
     "kospiSentiment": "보합",
-    "upProb": 52,
-    "downProb": 48,
+    "upProb": 50,
+    "downProb": 50,
     "kospiUpProb": 50,
     "kospiDownProb": 50,
     "timeframes": {
@@ -2314,10 +2314,10 @@
     "detailedAnalysis": "🤖 달러 인베스트 AI 분석\n\n**2026년 12월 16일 한국 외환 및 증시 분석 보고서**\n\n파트A: 원/달러 환율 분석\n현재 원/달러 환율은 1340.01원으로 마감된 가운데, 향후 1~5거래일 동안의 정량예측모델 상승 확률은 50%로 중립적인 방향성을 보이고 있으며 단기적으로 1335.00원~1345.00원 범위 내의 등락이 예상됩니다. 현재 환율의 기술적 지표는 볼린저밴드 상단(1349.53원)과 하단(1308.95원) 사이에서 60일 이동평균선(1337.94원",
     "lastAiUpdate": 1797352101394,
     "score": {
-      "upScore": 58.36541414018109,
-      "downScore": 54.90271861530075,
-      "kospiUpScore": 20.65190398012486,
-      "kospiDownScore": 20.99532152128224
+      "upScore": 55.7342622493061,
+      "downScore": 55.75054834196675,
+      "kospiUpScore": 20.63697818968047,
+      "kospiDownScore": 21.01476595959182
     }
   },
   "technicals": {
@@ -2389,5 +2389,5 @@
     "kospiRecentHitRate": 100,
     "kospiTotal": 89
   },
-  "lastUpdate": "2026. 12. 15. PM 5:23:26"
+  "lastUpdate": "2026. 12. 15. PM 5:28:26"
 }
