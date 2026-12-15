@@ -67,9 +67,9 @@
       "realtimeSymbol": "DX-Y.NYB",
       "fredId": "DTWEXBGS",
       "isRealtime": true,
-      "value": "105.766",
-      "diff": -0.15,
-      "diffPercent": -0.14,
+      "value": "105.749",
+      "diff": -0.17,
+      "diffPercent": -0.16,
       "trend": "down",
       "realizedImpact": "down",
       "history": [
@@ -111,7 +111,7 @@
         },
         {
           "date": "2026-12-15",
-          "value": 105.77
+          "value": 105.75
         }
       ]
     },
@@ -184,9 +184,9 @@
       "description": "시장 불안정성 및 공포 심리 지표",
       "realtimeSymbol": "^VIX",
       "isRealtime": true,
-      "value": "25.29",
-      "diff": 0.68,
-      "diffPercent": 2.76,
+      "value": "25.27",
+      "diff": 0.66,
+      "diffPercent": 2.68,
       "trend": "up",
       "realizedImpact": "up",
       "history": [
@@ -228,7 +228,7 @@
         },
         {
           "date": "2026-12-15",
-          "value": 25.29
+          "value": 25.27
         }
       ]
     },
@@ -412,16 +412,12 @@
       "source": "Fed",
       "description": "미국 무위험 단기 국채 금리",
       "fredId": "DTB3",
-      "value": "4.26",
-      "diff": 0.01,
-      "diffPercent": 0.24,
+      "value": "4.28",
+      "diff": 0.02,
+      "diffPercent": 0.47,
       "trend": "up",
       "realizedImpact": "down",
       "history": [
-        {
-          "date": "2026-11-30",
-          "value": 4.21
-        },
         {
           "date": "2026-12-01",
           "value": 4.22
@@ -457,6 +453,10 @@
         {
           "date": "2026-12-11",
           "value": 4.26
+        },
+        {
+          "date": "2026-12-14",
+          "value": 4.28
         }
       ]
     },
@@ -767,9 +767,9 @@
       "realtimeSymbol": "NQ=F",
       "fredId": null,
       "isRealtime": true,
-      "value": "26,040.25",
-      "diff": 53,
-      "diffPercent": 0.2,
+      "value": "26,065.25",
+      "diff": 78,
+      "diffPercent": 0.3,
       "trend": "up",
       "realizedImpact": "down",
       "history": [
@@ -811,7 +811,7 @@
         },
         {
           "date": "2026-12-15",
-          "value": 26040.25
+          "value": 26065.25
         }
       ]
     },
@@ -826,9 +826,9 @@
       "realtimeSymbol": "ES=F",
       "fredId": null,
       "isRealtime": true,
-      "value": "6,968.5",
-      "diff": -23.25,
-      "diffPercent": -0.33,
+      "value": "6,970.75",
+      "diff": -21,
+      "diffPercent": -0.3,
       "trend": "down",
       "realizedImpact": "up",
       "history": [
@@ -870,7 +870,7 @@
         },
         {
           "date": "2026-12-15",
-          "value": 6968.5
+          "value": 6970.75
         }
       ]
     },
@@ -884,9 +884,9 @@
       "description": "유가 상승 시 인플레 및 달러 수요",
       "realtimeSymbol": "CL=F",
       "isRealtime": true,
-      "value": "75.88",
-      "diff": -1.64,
-      "diffPercent": -2.12,
+      "value": "75.94",
+      "diff": -1.58,
+      "diffPercent": -2.04,
       "trend": "down",
       "realizedImpact": "down",
       "history": [
@@ -928,7 +928,7 @@
         },
         {
           "date": "2026-12-15",
-          "value": 75.88
+          "value": 75.94
         }
       ]
     },
@@ -943,15 +943,11 @@
       "fredId": "DGS1",
       "hidden": true,
       "value": 4.69,
-      "diff": -0.01,
-      "diffPercent": -0.21,
-      "trend": "down",
-      "realizedImpact": "down",
+      "diff": 0,
+      "diffPercent": 0,
+      "trend": "neutral",
+      "realizedImpact": "neutral",
       "history": [
-        {
-          "date": "2026-11-30",
-          "value": 4.64
-        },
         {
           "date": "2026-12-01",
           "value": 4.69
@@ -987,6 +983,10 @@
         {
           "date": "2026-12-11",
           "value": 4.69
+        },
+        {
+          "date": "2026-12-14",
+          "value": 4.69
         }
       ],
       "isInternal": true
@@ -1001,16 +1001,12 @@
       "description": "단기 금리차 계산용",
       "fredId": "DGS2",
       "hidden": true,
-      "value": 4.74,
-      "diff": -0.04,
-      "diffPercent": -0.84,
+      "value": 4.72,
+      "diff": -0.02,
+      "diffPercent": -0.42,
       "trend": "down",
       "realizedImpact": "down",
       "history": [
-        {
-          "date": "2026-11-30",
-          "value": 4.74
-        },
         {
           "date": "2026-12-01",
           "value": 4.84
@@ -1046,6 +1042,10 @@
         {
           "date": "2026-12-11",
           "value": 4.74
+        },
+        {
+          "date": "2026-12-14",
+          "value": 4.72
         }
       ],
       "isInternal": true
@@ -2022,11 +2022,11 @@
       "impact": "up",
       "source": "계산치",
       "description": "은행간 신용 위험 (상승 시 달러 조달 경색)",
-      "value": "-0.120",
-      "diff": 0,
-      "diffPercent": 0,
-      "trend": "up",
-      "realizedImpact": "up",
+      "value": "-0.140",
+      "diff": -0.01,
+      "diffPercent": 7.69,
+      "trend": "down",
+      "realizedImpact": "down",
       "history": [
         {
           "date": "2026-12-01",
@@ -2066,7 +2066,7 @@
         },
         {
           "date": "2026-12-14",
-          "value": -0.12
+          "value": -0.14
         }
       ]
     },
@@ -2139,10 +2139,6 @@
       "realizedImpact": "down",
       "history": [
         {
-          "date": "2026-11-30",
-          "value": -0.765
-        },
-        {
           "date": "2026-12-01",
           "value": -0.815
         },
@@ -2176,6 +2172,10 @@
         },
         {
           "date": "2026-12-11",
+          "value": -0.565
+        },
+        {
+          "date": "2026-12-14",
           "value": -0.565
         }
       ]
@@ -2305,8 +2305,8 @@
         "basis": "모멘텀+수급·달러사이클중심"
       },
       "d20": {
-        "upProb": 49,
-        "downProb": 51,
+        "upProb": 50,
+        "downProb": 50,
         "basis": "ECOS+경상·외환중심"
       }
     },
@@ -2314,10 +2314,10 @@
     "detailedAnalysis": "🤖 달러 인베스트 AI 분석\n\n**2026년 12월 16일 한국 외환 및 증시 분석 보고서**\n\n파트A: 원/달러 환율 분석\n현재 원/달러 환율은 1340.01원으로 마감된 가운데, 향후 1~5거래일 동안의 정량예측모델 상승 확률은 50%로 중립적인 방향성을 보이고 있으며 단기적으로 1335.00원~1345.00원 범위 내의 등락이 예상됩니다. 현재 환율의 기술적 지표는 볼린저밴드 상단(1349.53원)과 하단(1308.95원) 사이에서 60일 이동평균선(1337.94원",
     "lastAiUpdate": 1797352101394,
     "score": {
-      "upScore": 62.72259923567857,
-      "downScore": 55.919262887448454,
+      "upScore": 62.47609267569823,
+      "downScore": 54.83015670501519,
       "kospiUpScore": 16.88951151234863,
-      "kospiDownScore": 23.157868653168673
+      "kospiDownScore": 23.154572343674694
     }
   },
   "technicals": {
@@ -2397,5 +2397,5 @@
     "kospiRecentHitRate": 100,
     "kospiTotal": 89
   },
-  "lastUpdate": "2026. 12. 15. PM 9:13:12"
+  "lastUpdate": "2026. 12. 15. PM 9:18:18"
 }
