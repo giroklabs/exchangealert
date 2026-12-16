@@ -67,7 +67,7 @@
       "realtimeSymbol": "DX-Y.NYB",
       "fredId": "DTWEXBGS",
       "isRealtime": true,
-      "value": "106.037",
+      "value": "106.041",
       "diff": 0.23,
       "diffPercent": 0.22,
       "trend": "up",
@@ -471,9 +471,9 @@
       "realtimeSymbol": "^KS11",
       "fredId": null,
       "isRealtime": true,
-      "value": "5,050.59",
-      "diff": 40.55,
-      "diffPercent": 0.81,
+      "value": "5,039.69",
+      "diff": 29.65,
+      "diffPercent": 0.59,
       "trend": "up",
       "realizedImpact": "down",
       "history": [
@@ -515,7 +515,7 @@
         },
         {
           "date": "2026-12-16",
-          "value": 5050.59
+          "value": 5039.69
         }
       ]
     },
@@ -531,51 +531,51 @@
       "historySymbol": "122630.KS",
       "fredId": null,
       "isRealtime": true,
-      "value": "85,250",
-      "diff": 2099.71,
-      "diffPercent": 2.53,
+      "value": "85,540",
+      "diff": 1886.97,
+      "diffPercent": 2.26,
       "trend": "up",
       "realizedImpact": "down",
       "history": [
         {
           "date": "2026-12-03",
-          "value": 105674.48
+          "value": 106313.4
         },
         {
           "date": "2026-12-04",
-          "value": 94428.98
+          "value": 94999.91
         },
         {
           "date": "2026-12-07",
-          "value": 93059.6
+          "value": 93622.26
         },
         {
           "date": "2026-12-08",
-          "value": 96586.79
+          "value": 97170.77
         },
         {
           "date": "2026-12-09",
-          "value": 93740.14
+          "value": 94306.91
         },
         {
           "date": "2026-12-10",
-          "value": 97566.1
+          "value": 98156
         },
         {
           "date": "2026-12-11",
-          "value": 85938.84
+          "value": 86458.44
         },
         {
           "date": "2026-12-14",
-          "value": 87897.46
+          "value": 88428.91
         },
         {
           "date": "2026-12-15",
-          "value": 83150.29
+          "value": 83653.03
         },
         {
           "date": "2026-12-16",
-          "value": 85250
+          "value": 85540
         }
       ]
     },
@@ -767,9 +767,9 @@
       "realtimeSymbol": "NQ=F",
       "fredId": null,
       "isRealtime": true,
-      "value": "26,296.25",
-      "diff": 547.75,
-      "diffPercent": 2.13,
+      "value": "26,302",
+      "diff": 553.5,
+      "diffPercent": 2.15,
       "trend": "up",
       "realizedImpact": "down",
       "history": [
@@ -811,7 +811,7 @@
         },
         {
           "date": "2026-12-16",
-          "value": 26296.25
+          "value": 26302
         }
       ]
     },
@@ -826,9 +826,9 @@
       "realtimeSymbol": "ES=F",
       "fredId": null,
       "isRealtime": true,
-      "value": "7,003.5",
-      "diff": 104.5,
-      "diffPercent": 1.51,
+      "value": "7,004.75",
+      "diff": 105.75,
+      "diffPercent": 1.53,
       "trend": "up",
       "realizedImpact": "down",
       "history": [
@@ -870,7 +870,7 @@
         },
         {
           "date": "2026-12-16",
-          "value": 7003.5
+          "value": 7004.75
         }
       ]
     },
@@ -2315,7 +2315,7 @@
     "lastAiUpdate": 1797403099897,
     "score": {
       "upScore": 57.37152802344156,
-      "downScore": 53.83018272153962,
+      "downScore": 53.836279377042516,
       "kospiUpScore": 13.458612451663303,
       "kospiDownScore": 25.30339679911361
     }
@@ -2359,32 +2359,32 @@
     ]
   },
   "kospiTechnicals": {
-    "rsi14": 59,
-    "ma5": 5121.46,
-    "ma20": 5104.09,
-    "ma60": 5677.42,
+    "rsi14": 58.8,
+    "ma5": 5119.28,
+    "ma20": 5103.54,
+    "ma60": 5677.24,
     "bb": {
-      "upper": 5559.75,
-      "mid": 5104.09,
-      "lower": 4648.43,
-      "bandwidth": 17.85
+      "upper": 5559.48,
+      "mid": 5103.54,
+      "lower": 4647.6,
+      "bandwidth": 17.87
     },
     "momentum": {
-      "d1": 0.81,
-      "d5": -4,
-      "d20": -0.33
+      "d1": 0.59,
+      "d5": -4.2,
+      "d20": -0.55
     },
     "keyLevels": {
       "support": 4586.8,
       "resistance": 7171.44
     },
     "macd": {
-      "macd": -78.57,
-      "signal": -93.45,
-      "hist": 14.88
+      "macd": -79.44,
+      "signal": -93.63,
+      "hist": 14.19
     },
     "stochastic": {
-      "k": 36.8
+      "k": 35.7
     }
   },
   "kospiSentiment": "코스피 하락 우세",
@@ -2397,5 +2397,5 @@
     "kospiRecentHitRate": 100,
     "kospiTotal": 89
   },
-  "lastUpdate": "2026. 12. 16. AM 6:47:59"
+  "lastUpdate": "2026. 12. 16. AM 6:53:02"
 }
