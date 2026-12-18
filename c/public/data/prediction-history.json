@@ -1528,7 +1528,7 @@
       "kospi_actual_next_close": null,
       "kospi_hit_d1": null,
       "kospiAtPrediction": 5150.48,
-      "aiAnalysis": "🤖 달러 인베스트 AI 분석\n\n**2026년 12월 18일 한국 외환 및 증시 분석 보고서**\n\n파트A: 원/달러 환율 분석\n현재 원/달러 환율은 1,348.08원으로 마감된 가운데, 향후 1~5거래일 동안의 정량예측모델에 따른 환율 상승 확률은 46%로 중립적인 흐름을 보이고 있으며, 단기적으로 볼린저밴드 상단인 1,354.66원과 60일 지지선인 1,308.56원 사이에서 등락을 거듭하며 예상 도달 범위는 1,340원~1,355원 선이 될 것으로 전망됩니다. 기술적 지표상 RSI(14일)가 57.4로 중립 구간에 위치해 있고 MACD 히스토그램이 양수를 기록하며 단기 상승 압력이 일부 존재하나, 전반적인 밴드 내 수렴 국면을 고려할 때 현시점에서의 대응 전략으로는 1,350원 부근에서 분할 매도 관점을 유지하되 밴드 상단 돌파 여부를 확인하는 유"
+      "aiAnalysis": "AI 분석 요청 실패 내역:\n[gemini-2.5-flash] Status 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\n[gemini-2.0-flash-exp] Status 404: models/gemini-2.0-flash-exp is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.\n[gemini-2.0-flash] Status 404: This model models/gemini-2.0-flash is no longer available. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).\n[gemini-1.5-flash] Status 404: models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
     }
   ]
 }
