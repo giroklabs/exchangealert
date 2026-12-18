@@ -67,7 +67,7 @@
       "realtimeSymbol": "DX-Y.NYB",
       "fredId": "DTWEXBGS",
       "isRealtime": true,
-      "value": "106.306",
+      "value": "106.308",
       "diff": 0.26,
       "diffPercent": 0.25,
       "trend": "up",
@@ -126,7 +126,7 @@
       "realtimeSymbol": "^TNX",
       "fredId": "GS10",
       "isRealtime": true,
-      "value": "4.977",
+      "value": "4.983",
       "diff": 0.01,
       "diffPercent": 0.2,
       "trend": "up",
@@ -184,9 +184,9 @@
       "description": "시장 불안정성 및 공포 심리 지표",
       "realtimeSymbol": "^VIX",
       "isRealtime": true,
-      "value": "18.22",
-      "diff": -2.16,
-      "diffPercent": -10.6,
+      "value": "18.09",
+      "diff": -2.29,
+      "diffPercent": -11.24,
       "trend": "down",
       "realizedImpact": "down",
       "history": [
@@ -228,7 +228,7 @@
         },
         {
           "date": "2026-12-18",
-          "value": 18.22
+          "value": 18.09
         }
       ]
     },
@@ -590,9 +590,9 @@
       "realtimeSymbol": "^IXIC",
       "fredId": null,
       "isRealtime": true,
-      "value": "24,750.71",
-      "diff": 330.53,
-      "diffPercent": 1.35,
+      "value": "24,767.646",
+      "diff": 347.47,
+      "diffPercent": 1.42,
       "trend": "up",
       "realizedImpact": "down",
       "history": [
@@ -634,7 +634,7 @@
         },
         {
           "date": "2026-12-18",
-          "value": 24750.71
+          "value": 24767.65
         }
       ]
     },
@@ -649,9 +649,9 @@
       "realtimeSymbol": "^GSPC",
       "fredId": null,
       "isRealtime": true,
-      "value": "7,299.89",
-      "diff": 103.29,
-      "diffPercent": 1.44,
+      "value": "7,305.09",
+      "diff": 108.49,
+      "diffPercent": 1.51,
       "trend": "up",
       "realizedImpact": "down",
       "history": [
@@ -693,7 +693,7 @@
         },
         {
           "date": "2026-12-18",
-          "value": 7299.89
+          "value": 7305.09
         }
       ]
     },
@@ -708,9 +708,9 @@
       "realtimeSymbol": "^SOX",
       "fredId": null,
       "isRealtime": true,
-      "value": "10,068.062",
-      "diff": -111.97,
-      "diffPercent": -1.1,
+      "value": "10,076.296",
+      "diff": -103.73,
+      "diffPercent": -1.02,
       "trend": "down",
       "realizedImpact": "up",
       "history": [
@@ -752,7 +752,7 @@
         },
         {
           "date": "2026-12-18",
-          "value": 10068.06
+          "value": 10076.3
         }
       ]
     },
@@ -767,9 +767,9 @@
       "realtimeSymbol": "NQ=F",
       "fredId": null,
       "isRealtime": true,
-      "value": "27,960.25",
-      "diff": 574.5,
-      "diffPercent": 2.1,
+      "value": "27,977.25",
+      "diff": 591.5,
+      "diffPercent": 2.16,
       "trend": "up",
       "realizedImpact": "down",
       "history": [
@@ -811,7 +811,7 @@
         },
         {
           "date": "2026-12-18",
-          "value": 27960.25
+          "value": 27977.25
         }
       ]
     },
@@ -826,9 +826,9 @@
       "realtimeSymbol": "ES=F",
       "fredId": null,
       "isRealtime": true,
-      "value": "7,360",
-      "diff": 163.75,
-      "diffPercent": 2.28,
+      "value": "7,363.25",
+      "diff": 167,
+      "diffPercent": 2.32,
       "trend": "up",
       "realizedImpact": "down",
       "history": [
@@ -870,7 +870,7 @@
         },
         {
           "date": "2026-12-18",
-          "value": 7360
+          "value": 7363.25
         }
       ]
     },
@@ -884,9 +884,9 @@
       "description": "유가 상승 시 인플레 및 달러 수요",
       "realtimeSymbol": "CL=F",
       "isRealtime": true,
-      "value": "81.1",
-      "diff": -0.41,
-      "diffPercent": -0.5,
+      "value": "80.83",
+      "diff": -0.68,
+      "diffPercent": -0.83,
       "trend": "down",
       "realizedImpact": "down",
       "history": [
@@ -928,7 +928,7 @@
         },
         {
           "date": "2026-12-18",
-          "value": 81.1
+          "value": 80.83
         }
       ]
     },
@@ -1968,7 +1968,7 @@
       "impact": "up",
       "source": "계산치",
       "description": "금리차 확대 시 자본 유출 압력 가중 (환율 상승 요인)",
-      "value": "1.30",
+      "value": "1.31",
       "trend": "up",
       "realizedImpact": "up",
       "history": [
@@ -2314,10 +2314,10 @@
     "detailedAnalysis": "🤖 달",
     "lastAiUpdate": 1797603215524,
     "score": {
-      "upScore": 49.67980939893024,
-      "downScore": 52.25456709080755,
-      "kospiUpScore": 15.545124631755304,
-      "kospiDownScore": 22.406959188127956
+      "upScore": 49.69625125971655,
+      "downScore": 52.29746165008235,
+      "kospiUpScore": 15.582564265281164,
+      "kospiDownScore": 22.402303280845626
     }
   },
   "technicals": {
@@ -2389,5 +2389,5 @@
     "kospiRecentHitRate": 100,
     "kospiTotal": 89
   },
-  "lastUpdate": "2026. 12. 18. PM 4:38:10"
+  "lastUpdate": "2026. 12. 18. PM 4:43:45"
 }
