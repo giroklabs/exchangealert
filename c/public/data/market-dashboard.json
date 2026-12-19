@@ -2295,8 +2295,8 @@
     "kospiDownProb": 53,
     "timeframes": {
       "d1": {
-        "upProb": 80,
-        "downProb": 20,
+        "upProb": 81,
+        "downProb": 19,
         "basis": "초단기 기술적지표(MACD/Stoch)+실시간거시강조"
       },
       "d5": {
@@ -2321,32 +2321,32 @@
     }
   },
   "technicals": {
-    "rsi14": 57.4,
-    "ma5": 1336.9,
-    "ma20": 1330.59,
-    "ma60": 1336.39,
+    "rsi14": 62.9,
+    "ma5": 1340.63,
+    "ma20": 1330.47,
+    "ma60": 1336.18,
     "bb": {
-      "upper": 1354.66,
-      "mid": 1330.59,
-      "lower": 1306.52,
-      "bandwidth": 3.62
+      "upper": 1354.43,
+      "mid": 1330.47,
+      "lower": 1306.51,
+      "bandwidth": 3.6
     },
     "momentum": {
-      "d1": -0.69,
-      "d5": 1.35,
-      "d20": 0.68
+      "d1": 0.61,
+      "d5": 1.79,
+      "d20": 0.2
     },
     "keyLevels": {
       "support": 1308.56,
       "resistance": 1366.77
     },
     "macd": {
-      "macd": 0.18,
-      "signal": -3.1,
-      "hist": 3.28
+      "macd": 1.01,
+      "signal": -2.34,
+      "hist": 3.35
     },
     "stochastic": {
-      "k": 69.4
+      "k": 75.6
     },
     "compoundSignals": []
   },
@@ -2389,5 +2389,5 @@
     "kospiRecentHitRate": 100,
     "kospiTotal": 89
   },
-  "lastUpdate": "2026. 12. 19. AM 3:38:11"
+  "lastUpdate": "2026. 12. 19. AM 3:48:43"
 }
