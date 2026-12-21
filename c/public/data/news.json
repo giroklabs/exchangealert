@@ -1,11 +1,827 @@
 {
-  "lastUpdate": "2026-12-21T03:42:21.024Z",
+  "lastUpdate": "2026-12-21T03:46:16.071Z",
   "news": {
-    "환율": [],
-    "원/달러": [],
-    "달러 투자": [],
-    "한국은행": [],
-    "외환시장": [],
-    "코스피": []
+    "환율": [
+      {
+        "id": "news-0-SMDF3?oc=5",
+        "title": "美 펀드 환전에 원화만 유독 약세...상반기 반도체 차익이 연말 청구서로 - 조선일보",
+        "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNbUFmR2JucjVIN09VVUNiSHFCdndkczQ3ZU5YWVMyYUhvdWZDazR4dm5zczNES2NnY0VBb1M5WG5FLTVmNjMwWmo2Rk1rWWI0TDJEanRBbkx3NUNKeG80Wng2cXkyQkFzeV8xcHJVOG1YSGF0ZDR2NmxZeU5pRXFmM0xiVEhSZTBSMDF3?oc=5",
+        "pubDate": "Sun, 20 Dec 2026 01:05:25 GMT",
+        "source": "조선일보",
+        "sourceUrl": "https://www.chosun.com",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-1-JQOXA?oc=5",
+        "title": "'AI·반도체'에 붙잡힌 환율…높아진 업황 민감도에 변동성 예의주시 - 연합인포맥스",
+        "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5kVGtIbFJiSk9tRmFwa0FrRkE1elF4XzJvUVZfUEFvdkJkQUk3LUVBM29Wekk4RGpwY3dIY1dyQTZ1bFJUQ05uc0pndFJjMU5fdmg0N2tJZlhaQ1AwYmFLblVmRzVMZFYySEFDMUJQOXA?oc=5",
+        "pubDate": "Mon, 21 Dec 2026 01:47:25 GMT",
+        "source": "연합인포맥스",
+        "sourceUrl": "https://news.einfomax.co.kr",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-2-41SnQ?oc=5",
+        "title": "\"샤넬지갑, 日보다 면세점이 저렴\"…환율하락에 내국인 수요 회복 - 연합뉴스",
+        "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1MbkMzdVU0cXh3UWRGVkkyYmQ5dWlER2lpWDdlZFpOaHJjU2htRUNzVXgzcnU0VUdua19SNW11M2lpbG5jWldDUGhRQzJRWWVVU1dTNklBaDByeTjSAWBBVV95cUxPR2JvS1BKT0EzNVAtVG9uOUk3MWd1YXZxUGtqcGphXzhyNzl6Y19EaThWMnlfT1lsa0JVREJaUGRJZnpXeUxUbWw3VjZXcWhBWTBsUldaM3E0VEU1Q241SnQ?oc=5",
+        "pubDate": "Sat, 19 Dec 2026 22:16:00 GMT",
+        "source": "연합뉴스",
+        "sourceUrl": "https://www.yna.co.kr",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-3-KZHZJ?oc=5",
+        "title": "＂일본 가서 샤넬 살 이유 줄었다＂…환율 내리자 ＇급반색＇ - 한국경제TV",
+        "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBXbGdhRkJaQlJOM0c4OWF1RXRWUmwyZFRnSnZSNWdJc3ZSb0VfdjNnQm55TTBFR0x4V1hjRURjcUZab0dfZnF0R2pYU1B4Q0s3cHYtNGpVQl9LMnFHZm9WenY0Z0NuTmdraWhsOWFTZ01GUWNKZHZJ?oc=5",
+        "pubDate": "Sun, 20 Dec 2026 03:39:00 GMT",
+        "source": "한국경제TV",
+        "sourceUrl": "https://www.wowtv.co.kr",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-4-kx6QQ?oc=5",
+        "title": "엔저에도 日보다 싸…환율 하락에 내국인 면세 수요 회복 - www.dt.co.kr",
+        "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5UWjFJRFJLUWpLT05VaXB2ZlJwVF9BUHlpX2NhSkxfc0d5akxKcjlTOVdtZlByTlVQSTNnemoyYy1WWklwVW8zMXZpekx6QQ?oc=5",
+        "pubDate": "Sun, 20 Dec 2026 01:50:06 GMT",
+        "source": "www.dt.co.kr",
+        "sourceUrl": "https://www.dt.co.kr",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-5-Jya1U?oc=5",
+        "title": "토스뱅크, 인뱅 최초 장외파생상품 인가…금리·환율 위험관리 강화 - 마켓인",
+        "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBlNTVGczJaU1FwdV9rbkpSYkhHZ1p2U2FMOUcxa1d4VmdGYUtEWWRaQjd2X3NtazYtV1B4MW83bVZsRmM5a216MEpUbE5BQndZbUFlVFNlUFAyUnBWaER4cmdEZ3N4SkZWeHcyX2RlS2Jya1U?oc=5",
+        "pubDate": "Mon, 21 Dec 2026 01:18:48 GMT",
+        "source": "마켓인",
+        "sourceUrl": "https://marketin.edaily.co.kr",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-6-nUGlB?oc=5",
+        "title": "토스뱅크, 금리·환율 변동 위험 직접 관리한다…“인뱅 최초 장외파생상품 인가” - 헤럴드경제",
+        "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFB4WW4yNkJ1WjFjRVRXQURYaWpWNjBhMU9uc3hNZnZ3Qm03ai1neWg5Q1R1WGxWZUN3SU5TT01kU3lrOS1SejZrU1M1dVVSSmZYTVhnUGlB?oc=5",
+        "pubDate": "Mon, 21 Dec 2026 02:22:33 GMT",
+        "source": "헤럴드경제",
+        "sourceUrl": "https://biz.heraldcorp.com",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-7-xTUFR?oc=5",
+        "title": "토스뱅크, 인뱅 최초 장외파생상품 인가…금리·환율 위험 직접 관리 - 뉴스1",
+        "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5LTkM3MzhQU3lGc0Z1N00teUxRNENqMUszM1lKYTZOM3dldXBwdXllZm1GSWRoZldkVi03LUJuS2xXcHhhbHJUNm5KYk1hTm81RWd1M2xjSHdzcVFrTmwxTUFR?oc=5",
+        "pubDate": "Mon, 21 Dec 2026 02:48:13 GMT",
+        "source": "뉴스1",
+        "sourceUrl": "https://www.news1.kr",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-8-5seGc?oc=5",
+        "title": "[표] 외국환율고시표 - 매일경제 마켓",
+        "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1uSGVabldtN1BuY01OTmNvS0djSHZrSHRRTU9lNlVFVkF1U0xsY2dPVHpWNTg5VnFOWEZXQjA5czRiVkpiTWhiOWhxTERoTU5seGc?oc=5",
+        "pubDate": "Sun, 20 Dec 2026 08:30:52 GMT",
+        "source": "매일경제 마켓",
+        "sourceUrl": "https://stock.mk.co.kr",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-9-nNDRB?oc=5",
+        "title": "원·달러 환율, 4.1원 오른 1342.2원 - Chosunbiz",
+        "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOWWNzQnlmUGNRLV84dUZ2LUdNYzlFVjdHa3BIaDFEbzNIRi1vODh4TXRvVGNUX2hKM0taZ1plZ09mamhXQzdfMEZVd3R6c0pFRUN2TWJTZUZrUmVVcGFjRTdpMmlzd2lTQ09fRkIxOGdoOTZPM213eGhzUVFLYWxSZ056dkd4QdIBmgFBVV95cUxPOVdyeWZoZXdqc2x0UlNHV0IxcDZBUVZUbkpKMFJhVEgtbzU0RnlWd3laMFB4R1lrVVRSbGxxWllxU0gxZDgwZDBfSVQ1aTBIeUpmU01uX1Y4eDI4TS1walhNZUQxLTc2eUdGWVhsN1M1bWtzOVpaLW1WUWxaVHp3MTJKeWI5QjU1NVFQUnM2VFlFVURuc3lnNDRB?oc=5",
+        "pubDate": "Mon, 21 Dec 2026 00:40:00 GMT",
+        "source": "Chosunbiz",
+        "sourceUrl": "https://biz.chosun.com",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-10-VIR1E?oc=5",
+        "title": "[주간환율전망] 네고 물량에 눌린 강달러···1330원선 하향 전망 - 서울파이낸스",
+        "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9HUUY2Yk1CNXpNTW5fcU5UdTgwNFVfcFplUEItaUQyb2IxMVpodWlwWVpIRWpHLWtjVTlvWlJ6WlNFQ0hqRC1BM3JaS0ZMa19hYldmaV9tVUdYNllMZExNcDBXOEdDdmVIR1E?oc=5",
+        "pubDate": "Sun, 20 Dec 2026 05:00:00 GMT",
+        "source": "서울파이낸스",
+        "sourceUrl": "https://www.seoulfn.com",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-11-5OdFE?oc=5",
+        "title": "환율, 1340원대 초반서 등락…유럽·日 금리 인상에도 강달러 지속 - 뉴스투데이",
+        "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBGRTdvaHhnRWNpQVRtQ2xRMXQ3YnZNcHFaNlNmSEMwRHVSaGtDSzR0UVk5UVMtOFN0U1d0NzFCWGxRVmRiTm9EMlZMZ0xHZkoyMFhhcDUtVmtLeG5OdFE?oc=5",
+        "pubDate": "Mon, 21 Dec 2026 00:33:00 GMT",
+        "source": "뉴스투데이",
+        "sourceUrl": "https://www.news2day.co.kr",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-12-KZng4?oc=5",
+        "title": "원·달러 1340원선 등락 예상…외국인 매도세 진정 여부 관건 - 조세일보",
+        "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9JUjZ0a1pVUmxBVEJoZi1sLXZoZjhEbWVlUWhxVFFTbzYxYzJOSXAwOHhaQ3hKM095LUltMXJEMkpaUThXY29Za182XzdMMXJIaWU3Z0xpR1JRN29KZng4?oc=5",
+        "pubDate": "Sun, 20 Dec 2026 23:36:36 GMT",
+        "source": "조세일보",
+        "sourceUrl": "https://m.joseilbo.com",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-13-9lQUY?oc=5",
+        "title": "[뉴욕 금·채권·달러] 미 10년물 5% 육박…달러-원 1339.52원·금 반등 - 블록미디어",
+        "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE85VVhyZjNDa095a0RhZzlza3VUeUd2YVR3dkNVdElocmdJTjNGY0dnd2FXamdtekxrMjFQek44YnhhYUFsa05mQjVPY3gxVVh3cWJhNk9lQUY?oc=5",
+        "pubDate": "Thu, 17 Dec 2026 21:51:32 GMT",
+        "source": "블록미디어",
+        "sourceUrl": "https://www.blockmedia.co.kr",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-14-mJnSQ?oc=5",
+        "title": "[환율 전망] 탄탄한 내실, 불안한 심리 - KB Think",
+        "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1SazVZamZBVm90UWhFdWwyZ3N5OE9QODZGcUgxd3lranUxUURrVUE2SHpPZ3JJb2x0dXdmVFdObFpKZWM2YlJVLTQ0bkZVWHZzUkRWSk10UDBOZ1dMSmJnSQ?oc=5",
+        "pubDate": "Mon, 21 Dec 2026 02:07:37 GMT",
+        "source": "KB Think",
+        "sourceUrl": "https://kbthink.com",
+        "relatedLinks": []
+      }
+    ],
+    "원/달러": [
+      {
+        "id": "news-0-nNDRB?oc=5",
+        "title": "원·달러 환율, 4.1원 오른 1342.2원 - Chosunbiz",
+        "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOWWNzQnlmUGNRLV84dUZ2LUdNYzlFVjdHa3BIaDFEbzNIRi1vODh4TXRvVGNUX2hKM0taZ1plZ09mamhXQzdfMEZVd3R6c0pFRUN2TWJTZUZrUmVVcGFjRTdpMmlzd2lTQ09fRkIxOGdoOTZPM213eGhzUVFLYWxSZ056dkd4QdIBmgFBVV95cUxPOVdyeWZoZXdqc2x0UlNHV0IxcDZBUVZUbkpKMFJhVEgtbzU0RnlWd3laMFB4R1lrVVRSbGxxWllxU0gxZDgwZDBfSVQ1aTBIeUpmU01uX1Y4eDI4TS1walhNZUQxLTc2eUdGWVhsN1M1bWtzOVpaLW1WUWxaVHp3MTJKeWI5QjU1NVFQUnM2VFlFVURuc3lnNDRB?oc=5",
+        "pubDate": "Mon, 21 Dec 2026 00:40:00 GMT",
+        "source": "Chosunbiz",
+        "sourceUrl": "https://biz.chosun.com",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-1-mJnSQ?oc=5",
+        "title": "[환율 전망] 탄탄한 내실, 불안한 심리 - KB Think",
+        "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1SazVZamZBVm90UWhFdWwyZ3N5OE9QODZGcUgxd3lranUxUURrVUE2SHpPZ3JJb2x0dXdmVFdObFpKZWM2YlJVLTQ0bkZVWHZzUkRWSk10UDBOZ1dMSmJnSQ?oc=5",
+        "pubDate": "Mon, 21 Dec 2026 02:07:37 GMT",
+        "source": "KB Think",
+        "sourceUrl": "https://kbthink.com",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-2-o5czM?oc=5",
+        "title": "원/달러 환율, 달러 약세에 이틀째 하락…1,338.1원 - 연합뉴스",
+        "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBlZkJuS1JoT2E2TkRpUE4wZ21DUFhudDJUc3hxOE8tSXVkcjQ4bjF2QXd4alRoSUczbW1jY0x4eU9zSGFzeGVRQ3BKZm5GYWhjRWpJWkxRNTlHSVnSAWBBVV95cUxQY0wzLXdra0NfRl9RczlWYU5jUWoxbGNrOUpFSUJoUU5FZmN2VFlkb1FNRHk4WFNyZVJzaU9WZjFIYXo0YzNubEVRdnliTTlMbERYaDlXMmZXTHBRZmo5czM?oc=5",
+        "pubDate": "Fri, 18 Dec 2026 07:06:54 GMT",
+        "source": "연합뉴스",
+        "sourceUrl": "https://www.yna.co.kr",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-3-KZng4?oc=5",
+        "title": "원·달러 1340원선 등락 예상…외국인 매도세 진정 여부 관건 - 조세일보",
+        "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9JUjZ0a1pVUmxBVEJoZi1sLXZoZjhEbWVlUWhxVFFTbzYxYzJOSXAwOHhaQ3hKM095LUltMXJEMkpaUThXY29Za182XzdMMXJIaWU3Z0xpR1JRN29KZng4?oc=5",
+        "pubDate": "Sun, 20 Dec 2026 23:36:36 GMT",
+        "source": "조세일보",
+        "sourceUrl": "https://m.joseilbo.com",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-4-hPTFE?oc=5",
+        "title": "원-달러 환율 1350원으로 ‘껑충’…코스피는 간신히 5천선 - 한겨레",
+        "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9KTWFvbDJ5dTJqQThvcGdISHJOQWpuVVVQS053R2szekttQ0JqaVFQTXdjNUxOVlQ5VFJUb0t0RXktVTEybFdxTVpaU2pFSkVpYWtyNWc0eFZvODFMTFlGY24xRlhPTFE?oc=5",
+        "pubDate": "Wed, 16 Dec 2026 08:20:00 GMT",
+        "source": "한겨레",
+        "sourceUrl": "https://www.hani.co.kr",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-5-1l0dw?oc=5",
+        "title": "'매파' 연준에 달러 6주째 강세…환율 1350원대 타진하나[외환브리핑] - 이데일리",
+        "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQSEk4aVNia1JEX094My1JSVZNeVU3bHJ4c2cwcEdqNFNXVTF0cWl2NFpKWWh4UWRCamYzdGVmeXVqTlBsOVVpR1lLNjV6UTQ1aWxyOC1BWjUyMXdzdi0yemlUMnZBMU5ESFRwSEtoVURFQmtlNzV6d0xOU095U1l0dw?oc=5",
+        "pubDate": "Sun, 20 Dec 2026 23:19:16 GMT",
+        "source": "이데일리",
+        "sourceUrl": "https://www.edaily.co.kr",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-6-FSmoy?oc=5",
+        "title": "원-엔화 환율, 3원 이상 하락하면서 827원 대까지 밀려…달러-엔화 환율은 미국 금리 변화 전망에 161엔 후반대로 내려서 - 산업일보",
+        "link": "https://news.google.com/rss/articles/CBMiREFVX3lxTE1sYm5zTl9HeGN4ZHQ1Ry1aMUZMd1hFUzJWa0puWC1DcjBlOFBkdTZFN2QwbTZoN1g0NVpkMWY1R2ZFSmoy?oc=5",
+        "pubDate": "Mon, 21 Dec 2026 03:05:45 GMT",
+        "source": "산업일보",
+        "sourceUrl": "https://kidd.co.kr",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-7-Vbm53?oc=5",
+        "title": "[주간환율전망] 환율 1330원대로…연말 달러 매도 몰린다 - 자본시장뉴스",
+        "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5JQ211X0ZTQll0cXVhZUpGR3VDSEo2aDZDRk9SVW85SXdYNEFabzJFZmlCSG92WFlwbHJuVG0tTThkazhkdFFkazQ0NjAyMmVxYVlMc3VVa1hlQTBveDFPZlZGUUtVbm53?oc=5",
+        "pubDate": "Sun, 20 Dec 2026 22:25:00 GMT",
+        "source": "자본시장뉴스",
+        "sourceUrl": "https://www.jabon.co.kr",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-8-05yVQ?oc=5",
+        "title": "생보 빅3, 3분기에만 환손실 10조 넘어…환헤지 전략 적정성 도마 - ESG경제",
+        "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBReUVYQ0gyRGg0aWFTRUV2WlNSZTh1RjQ4M0ZHNmxRUmRyVXItQmt2U3YybmtXQ1hKSGxTSXR6M2VfUlhxRVdOU0ZHcWlrdVFOMUx6UERUQXdBMVpkN3RTTE93dUhXMk9pd05yVQ?oc=5",
+        "pubDate": "Mon, 21 Dec 2026 02:31:38 GMT",
+        "source": "ESG경제",
+        "sourceUrl": "https://www.esgeconomy.com",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-9-ERYVQ?oc=5",
+        "title": "원·달러 환율, 오전 9시 기준 1343.0원 - 데일리안",
+        "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOS0xnTXVLT3lCY2lESTdwaExDSW1tTTRDcVRQNlV4cTJOYnBGOGctVHl5LXpQWmd0YVl4VUNZMGoyNWJBeHFKT3g3ZThGZXdqeU05Z3gzV1RoUnIwLVNLWVdtczNDTTVTc090cjNuTmw0SEIyTUIzY0JseU9aOVlFUkUtbS15VE9mUU1KRl9uZm5NMHVveFJvemRTVVpEelNXandoZHRYeWpGWU9iZ3dKQWhaUDk3dFBuN2ZIdUZtQUg4aFlOdE5PTmxMOW5PUlg4UzN2VHJOZXZzNTVFenpURERYVQ?oc=5",
+        "pubDate": "Mon, 21 Dec 2026 00:33:00 GMT",
+        "source": "데일리안",
+        "sourceUrl": "https://www.dailian.co.kr",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-10-M4SXc?oc=5",
+        "title": "[외환] 원/달러 환율 6.7원 내린 1,338.1원(15:30 기준가) - 매일경제 마켓",
+        "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBmbk5Ydm5Uazh0cUFnSnlqcmFnVFdSOGJrc0s5UUROcGYtUnpIUF9VeVh2Tm5DQjU5ZVZPanNuT1ZFM2hyeDFiSmpxd19PdHM4SXc?oc=5",
+        "pubDate": "Fri, 18 Dec 2026 06:32:51 GMT",
+        "source": "매일경제 마켓",
+        "sourceUrl": "https://stock.mk.co.kr",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-11-WhaQQ?oc=5",
+        "title": "[외환] 外人 달러선물·주식 순매도에 1,330원 후반 보합권 - KB Think",
+        "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBFMm8zUHlOVkhPdTZTYkF0cmdVVnpGZGxFSGtQRFVwYThKYkZ6T1N0bkpKSlBLdkhOUjF4bkdjZk8tNzBFSGx3UVpfcGsySnBHX3dIWGpfTWN0SXF5Y3IzdVFZRGx3b1huNXltdG5EVWhaQQ?oc=5",
+        "pubDate": "Mon, 21 Dec 2026 02:21:16 GMT",
+        "source": "KB Think",
+        "sourceUrl": "https://kbthink.com",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-12-IwVUc?oc=5",
+        "title": "원/달러 환율 이틀새 30원 가까이 상승…1,350원선 올라 - 연합뉴스",
+        "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE90c1VMbkNmRWRfMFJrMG54MUFEU3JraFhkcFZDUkRhX1NST0lwc3F2VUw4TllzR1lucXNJakRVa0RlZVhQVDJrdHRXallCUHk2WklObHJMZjJyQzDSAWBBVV95cUxQV1NRZy10REpjb3lBVkRROWZLVW1WYTVZNm9DMEZDUW45REQ5S2EzZUlNdGw0WlFUTUUzZEZtNmpsaC12V2ZRdFNzSm1wbENsYm1NaVBNZXRuUFVmRXIwVUc?oc=5",
+        "pubDate": "Wed, 16 Dec 2026 06:44:09 GMT",
+        "source": "연합뉴스",
+        "sourceUrl": "https://www.yna.co.kr",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-13-2UUhB?oc=5",
+        "title": "원·달러 환율, 6.7원 내린 1338.1원 - Chosunbiz",
+        "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOVmxjbGpyUXBIU1ktYVhWNzc1clhVOGxuM0RzbU8tSmNYVW96dnVGWms2ZGZTdk9QaHhibnh1WXg3MDVHcl9hb21nazgtaTVfQ0F4T2tTRWZ5RkJYR0VGLU9ieXhNMWcxd1dpNXNqSzdTTmQ3TlRJaTJ4WUxRNGI4dnZ1Nk9kd9IBmgFBVV95cUxPalNHdXBWLWdwQ1hIVmxXSFlyRU1MRGlNZnJwVWJZVE9lblhRdUNwWHRpem9yTTFXUFNlMUs2bkg0U2p2NU1leDBSR2JqRXZja2dtSVFabGdvbXVXZlJYV2NzdDJfNEdoMmRtdVlFendwaXU0cVh1dW16MmFPeW5LOENMQ3dWelV4UndjWkwyTHh1UUd1dVl2UUhB?oc=5",
+        "pubDate": "Fri, 18 Dec 2026 07:14:00 GMT",
+        "source": "Chosunbiz",
+        "sourceUrl": "https://biz.chosun.com",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-14-RWbDg?oc=5",
+        "title": "원·달러 환율 장중 1350원 돌파…17거래일 만 - 마켓인",
+        "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFByMDVpV3kzbzJrRjBaYlpCMGM5Z0ZZMkpuSlU3RURUZTMzMUN1V2tyX3dkU05NSWdEV0VhcU1CR2VDMXJOSlJEZnpFZkw3UjB6VkJfUlpNOV9CbHR6R3hLQTFTWVl0Uno5Y1VMNHhhZzRWbDg?oc=5",
+        "pubDate": "Wed, 16 Dec 2026 08:20:11 GMT",
+        "source": "마켓인",
+        "sourceUrl": "https://marketin.edaily.co.kr",
+        "relatedLinks": []
+      }
+    ],
+    "달러 투자": [
+      {
+        "id": "news-0-0UtZw?oc=5",
+        "title": "물렸을 때 진가 드러나는 ‘외화 투자’ - 신동아",
+        "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9lZE9CUnAwb3RPZE84WE9CUU1sYXFxeDFNYV9WSWZjZ0ZVQXpTeGhyUXNQa0doQTJ4bkdvQ1JibnFyNm9aZm9IQmp0ZHFGM1B3dFRVSUhnc0UtZw?oc=5",
+        "pubDate": "Sun, 06 Dec 2026 08:00:00 GMT",
+        "source": "신동아",
+        "sourceUrl": "https://shindonga.donga.com",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-1-VUYlE?oc=5",
+        "title": "3분기 기관 외화증권 투자 5,700억 달러…전분기보다 3.9%↑ - KBS 뉴스",
+        "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1vTzVsNjVxeUtoczYyR01tczNTV3FVYzk0UTNPYVJxVE94emlmUjVuVFhmNGxRbllXYjJIX2NtRzdUYkpjTkl3ZFZkM29tMW5LcTFiMnBCR0VUYlE?oc=5",
+        "pubDate": "Tue, 01 Dec 2026 08:00:00 GMT",
+        "source": "KBS 뉴스",
+        "sourceUrl": "https://news.kbs.co.kr",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-2-l6Umc?oc=5",
+        "title": "반도체로 번 달러, 해외로 빠진다…내년 환율 1200원 vs 1500원 - OBC 뉴스",
+        "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1iQThva2txVVJlaXhyZ3BmYU5USnJyYk80WWlidWJoY1pPWjVsZk1yY1hVWW9jaENMYVpiNDk0ZDdxTUpzSXRhVHY5dXE1RFpneUR5MXBYeElOTjJSb2hfc3NDWDN5aDl6Umc?oc=5",
+        "pubDate": "Thu, 17 Dec 2026 11:42:36 GMT",
+        "source": "OBC 뉴스",
+        "sourceUrl": "https://www.theonetv.kr",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-3-nF6QQ?oc=5",
+        "title": "[투자지혜 ❷] ‘달러 환테크’ 해볼까…예금부터 RP·달러채권·ETF까지 - 웰스매니지먼트",
+        "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBjaDBHX2JlQTktVDA4bzB0dzhGN1NtODlLT0FfMVZOejN3ZDBSUU81RjNGMWFEZ2t0MkZMYlZSZFR0SkNvcXNKRS1HeWdrODVuZWx1cVVBbzdUSnhzY3hPcVRyd2VUOW0tZHfSAW5BVV95cUxQQmdFTHNqaXJ2Z0g3Ukw5RWwxZkhQbDRGcEFPSEJORzhEVGdzdlVWbkVXLUplT256U0NZZVZwdDIzbTFIVXljNkFzQkpIMTM2c2lGVVhnMEprRVpJNHVPT1Vzb2JWVGlKc2tNanF6QQ?oc=5",
+        "pubDate": "Tue, 24 Nov 2026 08:00:00 GMT",
+        "source": "웰스매니지먼트",
+        "sourceUrl": "http://www.wealthm.co.kr",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-4-i11dw?oc=5",
+        "title": "국민연금 외화채 두 가지 효과…\"지금은 달러 매수 줄이고, 훗날엔 환손실 완충\" - KB Think",
+        "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE9KdUtuZUNVUE1ZZENEc3U0SVBIbDlZbnVoSXJHd2xfR3U4RVFIdXFvYnp0blM0S2hFUUhERmQ1MHAwSnJKZXBxWFdmZWpXQ2d3V3FkVkpPb21jZ3FlT3VqWHYxdmw0SG5aMWVQUkQ5bi11dw?oc=5",
+        "pubDate": "Thu, 03 Dec 2026 08:00:00 GMT",
+        "source": "KB Think",
+        "sourceUrl": "https://kbthink.com",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-5-RudlE?oc=5",
+        "title": "IBK투자증권, 달러·엔화 투자 문 넓힌다…외화 신탁 3종 출시 - 매일경제 마켓",
+        "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE51cVFrQW5RVmRtaWMtRVdmUUItNTRZUF9sNnNZSUZhd0pTdWFPc1IzZTc4cC1qQjJxaDhaZDZVWGJ6d3VSLUg5ZjM2QUFnRERudlE?oc=5",
+        "pubDate": "Fri, 06 Nov 2026 08:00:00 GMT",
+        "source": "매일경제 마켓",
+        "sourceUrl": "https://stock.mk.co.kr",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-6-I2YXc?oc=5",
+        "title": "3분기 기관투자가 외화증권투자 212억2천만 달러 증가 - 동양뉴스",
+        "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9NUjlXMllPLWR2ay1WaEt6VUJ1Mkt1UXY0Njk2OUVLVzNleEd5REZKR3JvVWV0Um03Sl9LVnJURmxhaGNSZmxQN3NyV014ZTBFRzFyYnRUaG9wR0xkaTFmYlk4R0lYcDI2YXc?oc=5",
+        "pubDate": "Tue, 01 Dec 2026 07:08:20 GMT",
+        "source": "동양뉴스",
+        "sourceUrl": "https://www.dynews1.com",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-7-VSGlr?oc=5",
+        "title": "수출로 번 달러, 다시 해외로…원화 강세 폭 가르는 '투자 수요' - 비즈월드",
+        "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1QRFdmTE9TNjNqQ3FXaF9wUnVNQ09QeWU4ZHBVWXVONFR5WmctWWxhY01faTVfZFA5Zm0xUGRfeTBjd0lSOVdCeFBlcmV3RURMSGJtaFp5YzBBZG5pRXczX0MwcDhueEJVSGlr?oc=5",
+        "pubDate": "Tue, 01 Dec 2026 10:43:00 GMT",
+        "source": "비즈월드",
+        "sourceUrl": "https://www.bizwnews.com",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-8-maEI5?oc=5",
+        "title": "[2026 국감] \"달러 팔고 투자 때 다시 사라?\"…수출대기업 환전 요구 도마(종합) - 뉴스핌",
+        "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5MTDBfTUQ5OWVLUWFQX2h3ZFpSOGVlcGhzMkFFYkJNMHVwalhyRVJvcU4xQlkybVZsdTlZMTk2WFBWVmhZY0s4YWxOLXU2V1pPSVpMOUJUV2dmaEI5?oc=5",
+        "pubDate": "Tue, 06 Oct 2026 07:00:00 GMT",
+        "source": "뉴스핌",
+        "sourceUrl": "https://www.newspim.com",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-9-XBSVQ?oc=5",
+        "title": "대미투자 불확실성 커지는데…한미전략투자공사는 달러채 조달 시동 - 인베스트조선",
+        "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOODREaWpqWXBWYjBNVVcxWW0yNGc5Y0tIUE41c1cwVXJWWVhpUGJROGI2aXVfdHhqZkVaUFNaT0VXcnZ1VjczMk52Mk5xeEZzeGVFLUp0YkY2QjEwOFFLNUFLdjRRaFB2X2tmVm1LOTFYRGFhLWE1TzYta3JTSG84ZXBSVQ?oc=5",
+        "pubDate": "Fri, 27 Nov 2026 08:00:00 GMT",
+        "source": "인베스트조선",
+        "sourceUrl": "https://www.investchosun.com",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-10-JfWlE?oc=5",
+        "title": "기관투자가 해외증권투자 212억 달러↑…주식·채권 동반 확대 - 금융소비자뉴스",
+        "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE40aUVjMmxnVWNUOTNxaWREenRHZ3dYc0xyMHdLMmdtcWh1amFBeVdmOThzOHlBT3d4eU1OZlR4c2JoX2YzVk1xOUU4UndyZ2l5TkQ2Z1RYeElNUWRXX1JBRnpiaUo2TWJfWlE?oc=5",
+        "pubDate": "Tue, 01 Dec 2026 05:47:11 GMT",
+        "source": "금융소비자뉴스",
+        "sourceUrl": "https://www.newsfc.co.kr",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-11-tY3p3?oc=5",
+        "title": "11월 외환보유액 4493억 달러…한 달 새 61억 달러 증가 - 뉴스로드",
+        "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9XVU5Hbkp0QUdmWnZLdEloOEpGd2NBR2FMUDRyS1Z3R1YydFYxUFB5SHF0Rk4zeEQtOHBpb3hqWFJZV2oyc21qSy0zeGZDTmQxWW1vbEhJaVkwN2JRbV9UakprVmo0Zll0Q0g00gFvQVVfeXFMTWIxSFpSLTRCVUZFVjhsNERaZnMyZUtETXZBU0E2ZmRzSFhfY0pZXzhRblpFQU93Z1ktalF2dXRiWjZhZkYtbmRuZS1ZZDdGcTAwLXZSODZRSUdLakxjcGthRTY0bDNYeDdVY1ptY3p3?oc=5",
+        "pubDate": "Thu, 03 Dec 2026 03:38:45 GMT",
+        "source": "뉴스로드",
+        "sourceUrl": "http://www.newsroad.co.kr",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-12-kk3UQ?oc=5",
+        "title": "IBK투자증권, 달러·엔화 운용 외화신탁 상품 3종 출시 - 전자신문",
+        "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBZUWZmTk94dTNRaFVBRkRnc0N0SkZVNzE5cDctN3N0N1F4NTFvMDY3WmZDekRXXzhPcllwc1NwazhUQnREOHBIM3Z2Ykk3UQ?oc=5",
+        "pubDate": "Fri, 06 Nov 2026 08:00:00 GMT",
+        "source": "전자신문",
+        "sourceUrl": "https://www.etnews.com",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-13-uR05B?oc=5",
+        "title": "“달러 환전 없이 굴리고, 원화로 일본 국채 투자”…IBK투자증권, 외화 신탁 3종 출시 - 디지털데일리",
+        "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1XQURRNlhCbVNkNjV3eEpPaDV1M3ZYWHUwNWNqM1llQXEyWHVkX0p0M0NBODR0SF9fbHRFUXRjN3ZzOUNPMm9RczBmellHZkt4SFhlVWg3RlRMTzFnbEduR05B?oc=5",
+        "pubDate": "Fri, 06 Nov 2026 08:00:00 GMT",
+        "source": "디지털데일리",
+        "sourceUrl": "https://m.ddaily.co.kr",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-14-NkWTg?oc=5",
+        "title": "1300원대 환율에 외화투자 관심 쑥, 달러예금 트래블통장 더해 ETF도 눈길 - 비즈니스포스트",
+        "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9zUjFEMWV6X1pjMU82NUR6LWJKNUpLTXZMZl9xclpnNFdyWUNLNml5VVZybXROVlV3NUhWTHFGZl9PUHBSTUhtN1RLcDlrMHVzZW1jTDVnbTJUanFHOURTS2dOeXJWdUt4YnhVOF9xWVNkWTg?oc=5",
+        "pubDate": "Sun, 01 Nov 2026 07:00:00 GMT",
+        "source": "비즈니스포스트",
+        "sourceUrl": "https://www.businesspost.co.kr",
+        "relatedLinks": []
+      }
+    ],
+    "한국은행": [
+      {
+        "id": "news-0-NVjJB?oc=5",
+        "title": "블룸버그 \"한은 지방 이전 일방 추진, 독립성 훼손…환율·금리 악영향 우려\" - 조선일보",
+        "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNT1lqME0zU25ZNFEtVWp3clJ3R3AybUxGZ2pLOHlRSnZ4N3BIeV9DQ0FUenFBbHhmOHR5THg4U3A2S011QUFRaXBxTkhTRmlJQ3JINzNwQV9wM3FFdVBwU3FrOTVwX3hGdDhJZFk3a1NJZDRNVnlqclJydjlPRDVQbS1uQW1UTzIzZWZNVjJB?oc=5",
+        "pubDate": "Thu, 17 Dec 2026 07:46:40 GMT",
+        "source": "조선일보",
+        "sourceUrl": "https://www.chosun.com",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-1-ZTUp3?oc=5",
+        "title": "＂오늘은 지방이전, 내일은 금리 개입?＂ 부글부글…외신은 ＇환율·금리＇ 짚었다 - 한국경제TV",
+        "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9NeW5SRG9YOVVzckd5NmxoWjJDT25BV0lFMHNoR0UtZWx4ZEp1Z2YxejlrU0E2NVNrTTFrdklBUTMzdmVjWmFEaXgwV0J5MGZMXzUwRnNoZG14eDRTdzRnX0poS1Z5T1pwS3dLeVY0N21TRnZZTUp3?oc=5",
+        "pubDate": "Fri, 18 Dec 2026 02:14:00 GMT",
+        "source": "한국경제TV",
+        "sourceUrl": "https://www.wowtv.co.kr",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-2-ndCZw?oc=5",
+        "title": "신현송, FOMC 후 환율 안정에 한은 '호미질' 효과 묻자 \"어느 정도 작용\" - KB Think",
+        "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE55LTgxb3ZSRzV3VWVkUGpPUmlmbXF0U2hTdFR4UHExemRGS0EtbHM1eGxPMkpQd1p5bFhYT1RlaFAwTDlOdExfMkdlZFdUNDhhVmFWbHJCR1FKNFNRYjBacWJyVDE0UnVjWGl3MTZfWndCZw?oc=5",
+        "pubDate": "Tue, 15 Dec 2026 06:37:17 GMT",
+        "source": "KB Think",
+        "sourceUrl": "https://kbthink.com",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-3-pfdVY?oc=5",
+        "title": "원/달러 환율, 금통위 금리 인상에 1,340원선 아래로 - 연합뉴스",
+        "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9HdkJwUmpjSnZETUpmTXpuZko5RzJQYzdOTjhOVmRUZ2JqdGVucEQzYUIzblR0QkpDaFBWdjl0Wk5URlNJYjQ2dWRPQThTQ2swRmRrNThhaERLb03SAWBBVV95cUxOSWtFVlp5eFQ0Z3pCaVpuV2twdmJzWG9ZX0N5QXpEYm1DSWFmZENWVTlIbnhPWFJXRlVtZzNYYnE0YU5hRjhDcG9hblV1WHhwekhvRmZEc29tWC00ZFpfdVY?oc=5",
+        "pubDate": "Thu, 26 Nov 2026 08:00:00 GMT",
+        "source": "연합뉴스",
+        "sourceUrl": "https://www.yna.co.kr",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-4-2clV0?oc=5",
+        "title": "[매일 금리·환율 브리핑] 12월 17일, 원/달러 환율 5.2원 하락 - 데일리팝",
+        "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9Tbm1Kal9fMDMwOWJEVlQ4M0oxWl9DTmEwMEVkNm1qVk5VSEtfX2ZLNVBTWVZkZGxBSFpUZkJ5RlBudXhoSlNrVVVqa2s5QlhRZkZERW9Vc1Q3bTFPcFRKX2Nhd192clV0?oc=5",
+        "pubDate": "Thu, 17 Dec 2026 09:00:00 GMT",
+        "source": "데일리팝",
+        "sourceUrl": "http://www.dailypop.kr",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-5-HQ2VR?oc=5",
+        "title": "[포커스] 미국 금리 또 인상…한국, 금리·환율·증시 삼중 부담 - 대한데일리",
+        "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9aa0l4akhfT21oc0MwRXFieEppUkRlYXRNS3RPQ3p1cE01ekRlTm9RWVpBWXdtazVCa3VRVUNvQ1dMc3U2OWl6QXZSLWZGWElFX3hIODYyUktQYjViLUxTS2FZcF94VFBHQ2VR?oc=5",
+        "pubDate": "Thu, 10 Dec 2026 02:14:01 GMT",
+        "source": "대한데일리",
+        "sourceUrl": "https://www.dhdaily.co.kr",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-6-pCM2s?oc=5",
+        "title": "12월 FOMC, 금리 인상…韓美 금리차 확대에 환율·금리 부담 - 스트레이트뉴스",
+        "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1tTlduN0l0bUk5LWE4Tm9JU0ZGaG9VbExvWW1pVjV1XzlzV09mWmFTUXRmckRHTzBiaU82dUFBbk95a0VoVWo2RmR5QnRPa3hpVnpvZVh6bGx0OW9Gc3JIU29pcnZzUE43b0c0Vkc0RlpCM2s?oc=5",
+        "pubDate": "Wed, 09 Dec 2026 19:53:21 GMT",
+        "source": "스트레이트뉴스",
+        "sourceUrl": "https://www.straightnews.co.kr",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-7-VUwQQ?oc=5",
+        "title": "[이번주 환율] 한은 금리 인상에 1330원대로…美 고용·증시 변동성 주목 - 오피니언뉴스",
+        "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFA3LWJLNGtaTzU0Ni1aWW5LLWpydWgxcnIwLUpPMGh1RGNBYTM1OVg1N2RsQ2c0MDJ6Qk9iQTN4Xy0yUGVZNnJiMVpSYnFGZXBpQjNKTmZ4MVBoLTUwV3dFUDBTZkwySi1wVnlLLUJfaVUwQQ?oc=5",
+        "pubDate": "Sun, 29 Nov 2026 01:28:59 GMT",
+        "source": "오피니언뉴스",
+        "sourceUrl": "https://www.opinionnews.co.kr",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-8-RUYmg?oc=5",
+        "title": "원화 강세에도 금리 더 올리나…환율 안정 이후 한은 선택은 - 연합인포맥스",
+        "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5lS0ZpVGhBRVVQbExtNm5IS3hkWF9JTnRWbWtBVUdUb1RMWl9RdnVuNnlpU2lZNHdBc3lPNFBCT3VZYTdyYllKMkkyQkpnMVpWb05JcmxqUHN3N05uczNZYmI1aXpoSkhDeHdUb3RUYmg?oc=5",
+        "pubDate": "Wed, 18 Nov 2026 08:00:00 GMT",
+        "source": "연합인포맥스",
+        "sourceUrl": "https://news.einfomax.co.kr",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-9-pja2c?oc=5",
+        "title": "달러·원 환율 1342.7원 '소폭 하락'…한은 금리 인상·수출업체 네고(종합) - 뉴스1",
+        "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE01TkZUODJlZnBrUmF4QW9iRVJSLWsxLUlmeF9QNmhCRmhKTlZtT1kzcnhEakh3c09RbUZHdlVPYkdrbFlMNkdNTDBVQnRVYnZVSVg2MmRJM3pja2c?oc=5",
+        "pubDate": "Thu, 26 Nov 2026 08:00:00 GMT",
+        "source": "뉴스1",
+        "sourceUrl": "https://www.news1.kr",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-10-pYelE?oc=5",
+        "title": "한국기업평가 \"내년 증권업계 전반 실적 저하 예상\" - 중기이코노미",
+        "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBFUFQ2SnZPQnQ5Wk5XZTdfOGNZLVdtRC1QeHV4Q2lRbHZOeDBPY2h3YlNja09kYTR0SEpSNGduZXgtTVJ2T3ZpUmxmTE1oT3VsSEFKSnJKUnAwWFFnbHZQUUhVR1NUaGpYelE?oc=5",
+        "pubDate": "Fri, 11 Dec 2026 03:24:48 GMT",
+        "source": "중기이코노미",
+        "sourceUrl": "https://www.junggi.co.kr",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-11-oOS1B?oc=5",
+        "title": "한국은행의 강한 성장 전망, 원화에도 강세 영향 - KB Think",
+        "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1VRUNMU0Q5eWQ1TzY2bGRZN2NGWXptLW9DQW9xSWVyd3Z2V0RLajFfV3RzWjdwOWlORlBGLWI3NmptdURzODZSRUxWa2IzSnJqZUdSdEF6N1BFRzRaaDhoOS1B?oc=5",
+        "pubDate": "Mon, 30 Nov 2026 08:00:00 GMT",
+        "source": "KB Think",
+        "sourceUrl": "https://kbthink.com",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-12-VUcXA?oc=5",
+        "title": "[일문일답] 한은 총재 \"환율, 예측가능성 중요…주가, 실물경제에 영향\" - 연합뉴스",
+        "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBtbU51NzRDR0xwN1E0Vk96WTZSbEZpd2RyelEzUkhPNHkxTzF5VktBdU53MFgwZ2RWdzdYbmRPMHF3R1NhUDdHQlpuZXlxUUJ1M1ptNXdDSVotY3PSAWBBVV95cUxQZER5VW5rN2NJX25iUmdIM2ItTXliYlFOTjdiV0Z5UUlZeXdVVUVrbGt3aE9hWlQ3bUNEVW1Oa0JNNkJ6WWJLd3ZIUjh2MlFETFgwRF9HSUQ0N052UjVUcXA?oc=5",
+        "pubDate": "Thu, 22 Oct 2026 07:00:00 GMT",
+        "source": "연합뉴스",
+        "sourceUrl": "https://www.yna.co.kr",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-13-3VGhL?oc=5",
+        "title": "미국 기준금리 왜 ‘범위’로 정할까? - KB Think",
+        "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5XdTRONWxucUlBN2hjNVlkaVRSeFROVzF5aHRBd0NaaHczeVMxbFJvRDFGWVBrWWdsMFFha1lGM2VmajYxZ0xDZWU1UWN5d3ZOanFGUDN6dXE3VGhL?oc=5",
+        "pubDate": "Thu, 10 Dec 2026 08:00:00 GMT",
+        "source": "KB Think",
+        "sourceUrl": "https://kbthink.com",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-14-5yY1k?oc=5",
+        "title": "원/달러 환율, 금리 인상에도 보합권…전날보다 0.5원��(종합) - 연합뉴스",
+        "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5LLTFVSE8xTEc5NktUWXVjc1ZNTnc1N0JjRmFBU1dFemhUTG5SQWdVU0JmRGo1cUpTZFNGRlhTeDdTeGlNNTZLa21lRHhobGtrVUtIS0s5amd4XzTSAWBBVV95cUxOM1dlTkZkZWFGMHpkTjE4U0JLdmtOYllmUnIyNHJnY2l2STJmYUM3bDN4NlZJS2hyODgzbG1Nalo4VElCZjlaTFpIUEl2cEt5bUFGRkM3QWRwWVE0dG5yY1k?oc=5",
+        "pubDate": "Thu, 26 Nov 2026 08:00:00 GMT",
+        "source": "연합뉴스",
+        "sourceUrl": "https://www.yna.co.kr",
+        "relatedLinks": []
+      }
+    ],
+    "외환시장": [
+      {
+        "id": "news-0-lIWTA?oc=5",
+        "title": "[외환] 지칠 줄 모르는 수출…1,340원 초·중반대로 - 연합인포맥스",
+        "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBDbFA3dkhfQ2FVV2NrS0Q0ZXh1UUVRelNuRWFZU0RSOFJYNklEdGNvb0JkeHp5N1R6UjlGaDVLNXNnUTNSRmZ3TndCd19oa2Q1ZE1hbWVRMnJJQTlYdVdDekJ2RURoWGJULXVldVlIWTA?oc=5",
+        "pubDate": "Mon, 21 Dec 2026 02:22:56 GMT",
+        "source": "연합인포맥스",
+        "sourceUrl": "https://news.einfomax.co.kr",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-1-mJnSQ?oc=5",
+        "title": "[환율 전망] 탄탄한 내실, 불안한 심리 - KB Think",
+        "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1SazVZamZBVm90UWhFdWwyZ3N5OE9QODZGcUgxd3lranUxUURrVUE2SHpPZ3JJb2x0dXdmVFdObFpKZWM2YlJVLTQ0bkZVWHZzUkRWSk10UDBOZ1dMSmJnSQ?oc=5",
+        "pubDate": "Mon, 21 Dec 2026 02:07:37 GMT",
+        "source": "KB Think",
+        "sourceUrl": "https://kbthink.com",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-2-WhaQQ?oc=5",
+        "title": "[외환] 外人 달러선물·주식 순매도에 1,330원 후반 보합권 - KB Think",
+        "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBFMm8zUHlOVkhPdTZTYkF0cmdVVnpGZGxFSGtQRFVwYThKYkZ6T1N0bkpKSlBLdkhOUjF4bkdjZk8tNzBFSGx3UVpfcGsySnBHX3dIWGpfTWN0SXF5Y3IzdVFZRGx3b1huNXltdG5EVWhaQQ?oc=5",
+        "pubDate": "Mon, 21 Dec 2026 02:21:16 GMT",
+        "source": "KB Think",
+        "sourceUrl": "https://kbthink.com",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-3-1l0dw?oc=5",
+        "title": "'매파' 연준에 달러 6주째 강세…환율 1350원대 타진하나[외환브리핑] - 이데일리",
+        "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQSEk4aVNia1JEX094My1JSVZNeVU3bHJ4c2cwcEdqNFNXVTF0cWl2NFpKWWh4UWRCamYzdGVmeXVqTlBsOVVpR1lLNjV6UTQ1aWxyOC1BWjUyMXdzdi0yemlUMnZBMU5ESFRwSEtoVURFQmtlNzV6d0xOU095U1l0dw?oc=5",
+        "pubDate": "Sun, 20 Dec 2026 23:19:16 GMT",
+        "source": "이데일리",
+        "sourceUrl": "https://www.edaily.co.kr",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-4-W1BVA?oc=5",
+        "title": "엔화, 美 금리인상 전망에 1달러=161엔대 후반 하락 출발 - 뉴시스",
+        "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9peUQyclpLbTY4cV9NR0NCUXhpM25McG1CdVZNZTRaZEtnQ3pVa2xzWEdubU5aTXQ0NzhLMVFEdGtVb1ZmcFJuT2d4LWliVFpuY3lETVlDX2JDR2s5c2NUNNIBeEFVX3lxTFBkQ09HUXQ1d3lITlNYYVlxaWJPTjRpSnh1OGdTRDM2RlFFRC1tdEh0X2NWbENIeWdLTTlwMTl5TFFEQXpLbmlhQzJlamFUZGtaZ1BnM196ZGtZU1ZGMGtyaVM0MnI1MTgyb19NSHNkY2xyZXc1OW1BVA?oc=5",
+        "pubDate": "Mon, 21 Dec 2026 00:57:47 GMT",
+        "source": "뉴시스",
+        "sourceUrl": "https://www.newsis.com",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-5-jB2Zw?oc=5",
+        "title": "엔저에 日정부 속 타는데..'와타나베 부인' 역대급 돈방석 - 파이낸셜뉴스",
+        "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9Qd1k2ZG8teVJjaUNwUzI2TWpMVzBGbDFLQVBqS2NfU181bjcydkwyVS1rTEQ0WS1NemYxT3pQX2dDU2FkaVMtT2VDM2lnbmlBRFpSZzloRjB2Zw?oc=5",
+        "pubDate": "Mon, 21 Dec 2026 00:19:32 GMT",
+        "source": "파이낸셜뉴스",
+        "sourceUrl": "https://www.fnnews.com",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-6-5OdFE?oc=5",
+        "title": "환율, 1340원대 초반서 등락…유럽·日 금리 인상에도 강달러 지속 - 뉴스투데이",
+        "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBGRTdvaHhnRWNpQVRtQ2xRMXQ3YnZNcHFaNlNmSEMwRHVSaGtDSzR0UVk5UVMtOFN0U1d0NzFCWGxRVmRiTm9EMlZMZ0xHZkoyMFhhcDUtVmtLeG5OdFE?oc=5",
+        "pubDate": "Mon, 21 Dec 2026 00:33:00 GMT",
+        "source": "뉴스투데이",
+        "sourceUrl": "https://www.news2day.co.kr",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-7-1htUQ?oc=5",
+        "title": "日 금리 인상에 엔화 반등…달러당 160엔대 복귀 - 한국경제",
+        "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1aSXJPUHlYclpiZnRZUy0xVEd3MEtES25GcTBzajF0c18tQy13MVJkckNNNE1XWVBpeDh1dXZGa21pbkxWNDVMNXpkQ29MYjQ1aWdFQUlZY1htUQ?oc=5",
+        "pubDate": "Fri, 18 Dec 2026 04:29:02 GMT",
+        "source": "한국경제",
+        "sourceUrl": "https://www.hankyung.com",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-8-o5czM?oc=5",
+        "title": "원/달러 환율, 달러 약세에 이틀째 하락…1,338.1원 - 연합뉴스",
+        "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBlZkJuS1JoT2E2TkRpUE4wZ21DUFhudDJUc3hxOE8tSXVkcjQ4bjF2QXd4alRoSUczbW1jY0x4eU9zSGFzeGVRQ3BKZm5GYWhjRWpJWkxRNTlHSVnSAWBBVV95cUxQY0wzLXdra0NfRl9RczlWYU5jUWoxbGNrOUpFSUJoUU5FZmN2VFlkb1FNRHk4WFNyZVJzaU9WZjFIYXo0YzNubEVRdnliTTlMbERYaDlXMmZXTHBRZmo5czM?oc=5",
+        "pubDate": "Fri, 18 Dec 2026 07:06:54 GMT",
+        "source": "연합뉴스",
+        "sourceUrl": "https://www.yna.co.kr",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-9-WM1bw?oc=5",
+        "title": "[외환] 9시 이전 마(MAR) '파' 거래…픽싱 스퀘어 - 연합인포맥스",
+        "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1aM2kxU01wWUpZVTBkS0VQU1R5WWx1a2xRRGtfVFJyU0tKYm56UlVPUVBfNGNLaTNyb3d3a2pTU3U5TmtHaEk0LWxmcXJKSVBvV1JkUHA4U2dDQTJIcUFDZW93N1dSMjN1QXBNbDJQVlLSAXRBVV95cUxNUGlQd2N6TlEtRFEtb1VsTkVNQndSVkQycWhQMzRwN1ZoTlZuMEhha1NUQ2lZTXFHRmtQV09rU29yRnc4My16Z1RZYmtFQjNKMjhPVmtCZElhUUw2N2FXaDB3UXIzeVowNl91WTN4empacWM1bw?oc=5",
+        "pubDate": "Mon, 21 Dec 2026 02:03:01 GMT",
+        "source": "연합인포맥스",
+        "sourceUrl": "https://news.einfomax.co.kr",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-10-ZkMjQ?oc=5",
+        "title": "[외환] 강달러·위험회피에 1,330원 중반대 급등…12.50원↑ - 연합인포맥스",
+        "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9xSGNvTU9YS1hUY0hJRzBfSkowSXJ6cWRQSEMzbkNuMW8zanpGYmNzSURPQ3pVM0dzV1E4XzAxWHBzZDJHS241VlJVZnkxZm5WOTNmY2dkbXZib2hIc2E1dk54b3QyeXZuUl81eDZkMjQ?oc=5",
+        "pubDate": "Fri, 11 Dec 2026 08:00:00 GMT",
+        "source": "연합인포맥스",
+        "sourceUrl": "https://news.einfomax.co.kr",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-11-hkSmc?oc=5",
+        "title": "한은 \"외환보유액 순위 공표하면 금융시장 불안해질 수도\" - 연합뉴스",
+        "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE4wWTlpNWkyankxSU8wcXFhaGkzNU9TRlAwa2kxY2hkREZTd3ExTFNvMnRMZDM2YmcydWhiYlJoTmVtZTkydHN1SUU4T09MVzhFTGZqUXNQRDBkYUHSAWBBVV95cUxORzhsY3JQc2JUMGJJOUJtaGVEQnF4bGtsYUVzeHpEb2lnM3RsVWhFZGg4Tm4yYkhMamkwclFQOTVPQ3lBaXB5cnFsb3JnXzdtcE9FeWhLTVN6TVJOLXhkSmc?oc=5",
+        "pubDate": "Wed, 02 Dec 2026 08:00:00 GMT",
+        "source": "연합뉴스",
+        "sourceUrl": "https://www.yna.co.kr",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-12-FQQWs?oc=5",
+        "title": "외환시장 선도은행 평가서 '주간실적 제외' - 세이프타임즈",
+        "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBtaXlXVHJDam5sdnVPVUFIXzJaeVp6VWI2XzhVSGk0YXpBNllmM3BUYTZJbkFtVzVOYWhNak93R0g1aEJrbWQtRG82UmF2UnJKalhJeTlLRU9PMWhoQm5UVmtVaEZyMHhzSUc0NGtOd9IBc0FVX3lxTE1RbldvYkdxaDNGbl9pNlhJaXY2TVBlTmVrbUtROTNvblBwQVQwYmpFNmhESjBCM2tuYzBLbDNsd2paWHNPMXlNU3BPZERnV09xSzJDZjdtVVVtVDBadEF1S0tac1ZvU3Y0cWFSUjF4STFQQWs?oc=5",
+        "pubDate": "Thu, 17 Dec 2026 00:21:43 GMT",
+        "source": "세이프타임즈",
+        "sourceUrl": "https://www.safetimes.co.kr",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-13-VwUUw?oc=5",
+        "title": "[외환-마감] 쏟아진 매도 물량에 연저점 경신…한때 1,320원 하회 - 연합인포맥스",
+        "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5HanBNZGo3WHQwejF3b0tudDF5NXpQSjdaVGJnZFRLM3pNd1lldEFCT09MTGttQ2tjT3hWVGhpak9zQUlvbk80TWVUckpCVTc0MWd5ZVBvZzlEaUFNX1VNZG9YOFpaSzZ0M1BFaVVwUUw?oc=5",
+        "pubDate": "Thu, 03 Dec 2026 08:00:00 GMT",
+        "source": "연합인포맥스",
+        "sourceUrl": "https://news.einfomax.co.kr",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-14-GtYbQ?oc=5",
+        "title": "정부, 야간 외환거래 은행 우대…심야·새벽 최대 3배 가중치 - 연합뉴스",
+        "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9SbUhQOG9fMlNsN2NyLTNDSjZINGxaNjJxVkxyY05UVUVBMVdaaWhFMW9yZlNpdFRoRThCVkx5aUdoYnNKMnNOOGhZbnhmbTl4SzNZSjVZdDlvNmhDSGtYbdIBYEFVX3lxTE9SbUhQOG9fMlNsN2NyLTNDSjZINGxaNjJxVkxyY05UVUVBMVdaaWhFMW9yZlNpdFRoRThCVkx5aUdoYnNKMnNOOGhZbnhmbTl4SzNZSjVZdDlvNmhDSGtYbQ?oc=5",
+        "pubDate": "Wed, 16 Dec 2026 06:00:00 GMT",
+        "source": "연합뉴스",
+        "sourceUrl": "https://www.yna.co.kr",
+        "relatedLinks": []
+      }
+    ],
+    "코스피": [
+      {
+        "id": "news-0-JYQkU?oc=5",
+        "title": "코스피, 미 증시 강세에 상승…5,200선 재탈환 - 연합뉴스TV",
+        "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE8wTHV3TTk0ZUtHaWNZVUpoc3FzekExNGo0d3dobmFCSFJsUm1Rbm5RWmZtMG1KRlhCMWdmVHBXc2JWZ0IwLVB6ZTUzMkFQcE5xbXNRMFQxWDh2T2ZQMGxJRFk4ZEJYQkU?oc=5",
+        "pubDate": "Mon, 21 Dec 2026 03:35:00 GMT",
+        "source": "연합뉴스TV",
+        "sourceUrl": "https://www.yonhapnewstv.co.kr",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-1-lBPUQ?oc=5",
+        "title": "주말 뉴욕증시 일제히 상승...코스피 반등 기대감 - YTN",
+        "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBObjFBZGEtUzBDNEVMdnpsTV9QX3k4ekFlVmFTZnQ2NTh6dEU0RF82YXBzdGdvNjFIOWFHR1pJam5VLTU0UXlkZFBtLWxMSzZpTjZYbkg1b19qQ1dlMlVJYi1PeTRKU250dXkzdlBPUQ?oc=5",
+        "pubDate": "Mon, 21 Dec 2026 00:04:00 GMT",
+        "source": "YTN",
+        "sourceUrl": "https://www.ytn.co.kr",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-2-nF1MA?oc=5",
+        "title": "코스피, 미국 증시 훈풍에 5200선 회복 - 뉴스토마토",
+        "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5sM09QcVRRWjRRU1JKREMtZ0UzQVItV2NldElwbWRaMld6V2hDSTYzOUxFWkFONmdRdGR5SXp4aGRZSjV2RWJRM3FMQjczdGI3OUJJb3JfR09ZZzR5enF1MA?oc=5",
+        "pubDate": "Mon, 21 Dec 2026 00:44:36 GMT",
+        "source": "뉴스토마토",
+        "sourceUrl": "https://www.newstomato.com",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-3-ZjZWM?oc=5",
+        "title": "국내 증시 동반 상승세…코스피 5200선 등락 - 강원도민일보",
+        "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5FbF93bmJFZHJpUFk3b0VhTGJ3d2ltLW91TzlrcGJqOE9QSENlOW9KRnFFcDB0dmM2NE5raVllUk1rSThXNlNZTXR5emlpUVkzdV9UV2lrNFBoamEtcmMwX203VGZjZWM?oc=5",
+        "pubDate": "Mon, 21 Dec 2026 01:04:10 GMT",
+        "source": "강원도민일보",
+        "sourceUrl": "https://www.kado.net",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-4-VZc2c?oc=5",
+        "title": "국채선물 하락 출발…美증시 산타랠리 속 코스피 주시 - 연합인포맥스",
+        "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE4ydzVnNHIxeC1MY3psYW5MMURnazF1ci1kTDFOMTd6R2ZZTkpfR09Zd3YxR0hqY3pJNE5ndVBsaGcyN1JlaWdZcUtXZnhIdG1yVWNOejF4SXUzZ1E4MjJhUGdETWRBX3ByanA1U3VZc2c?oc=5",
+        "pubDate": "Mon, 21 Dec 2026 02:04:12 GMT",
+        "source": "연합인포맥스",
+        "sourceUrl": "https://news.einfomax.co.kr",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-5-xRNHo?oc=5",
+        "title": "코스피 5200선 회복…美 증시 강세에 1%대 상승 출발 - 서울경제TV",
+        "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE40aGNRaEtzU2J5WjV2TFdkWWEyNVlYQlZzbllLY20tVGlJZVQxY3diOTc3dmlGdTBmTF9JSlNoTjc0cWc1cTJvSkswVVB2cG9DQWROMFpQSGpiRkpscUxuMkxRNHo?oc=5",
+        "pubDate": "Mon, 21 Dec 2026 00:49:16 GMT",
+        "source": "서울경제TV",
+        "sourceUrl": "https://www.sentv.co.kr",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-6-zd09u?oc=5",
+        "title": "[AI MY 증시전망] 코스피, 美 기술주 강세에 반등 전망…외국인 수급 주목 - 뉴스핌",
+        "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1rSUFkRWxtNTNXT2haVUJ1RW5UbnZHNWptbHd0c3JjR29idXZZa1ppd19mNGVOUzZHby1fMjdJYm1tVEluYWllamVfVXdZN09POXNuc3dkT2Qzd09u?oc=5",
+        "pubDate": "Sun, 20 Dec 2026 23:06:00 GMT",
+        "source": "뉴스핌",
+        "sourceUrl": "https://www.newspim.com",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-7-g3Wm8?oc=5",
+        "title": "외국인이 판 코스피, 개인·자사주가 받아냈다[2026 증시 결산] - 에너지경제신문",
+        "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE8tcmJDWXhYYnM0VnZ4ZDVaNFdtbm9seGV6M1dUQ3E1VnRxSnhGdm00Zk4waXB4S0xYV2dtZGFpS2VERTJTZmlUcXVOYWpTblZHc3lYR0g4RFg3Wm8?oc=5",
+        "pubDate": "Mon, 21 Dec 2026 00:29:54 GMT",
+        "source": "에너지경제신문",
+        "sourceUrl": "https://m.ekn.kr",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-8-Rrd0E?oc=5",
+        "title": "코스피, 1% 넘게 올라 5200선…코스닥도 장 초반 2%대 상승 - 매일경제 마켓",
+        "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE96MERsenRsOEZCY0NWZDFERHMyM1FwOVpJNEJFeTNMMkNxbHQxQjdKb3JBcklsTGJPZWluTzNMZ3RUazFPbThZcWxsbG81clRrd0E?oc=5",
+        "pubDate": "Mon, 21 Dec 2026 00:44:56 GMT",
+        "source": "매일경제 마켓",
+        "sourceUrl": "https://stock.mk.co.kr",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-9-TdDBB?oc=5",
+        "title": "`산타` 기다리는 코스피…외국인 귀환에 달린 연말 증시 - 매일신문",
+        "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9hV21TZlhmeDFhbklabkk3a3BCRzdJa0I4RTNlaGk4R0tMcnZMNnhnNG04REdFZWlweGJCY09XMFNTN0o0NWp3VDlvbzFzQ2RSeWJVLWx4cE1DTUpzSFpTdDBB?oc=5",
+        "pubDate": "Mon, 21 Dec 2026 00:27:54 GMT",
+        "source": "매일신문",
+        "sourceUrl": "https://www.imaeil.com",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-10-XNfUQ?oc=5",
+        "title": "코스피 5,200선 회복 출발…외인은 '팔자' - KB Think",
+        "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5MM0FoU1JfQ2NNRktnd3ZSZkJsRkdubnZkcDZYVzlwRmVjWjY1TXZubEZlbXUxbl9NZVdkbFBiMEtwMXZnWnNyQ3Y2LU1meHhJODliY0g4NENRODlRSGl3cHlvQVVVTmRjN0NWLWVPNXNfUQ?oc=5",
+        "pubDate": "Mon, 21 Dec 2026 00:18:02 GMT",
+        "source": "KB Think",
+        "sourceUrl": "https://kbthink.com",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-11-lMycw?oc=5",
+        "title": "코스피, 美 증시 훈풍 장 초반 '강세'⋯코스닥 '760선' 돌파 - 아이뉴스24",
+        "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1EQjA4a2ViWXhiQi1xZlBCdlJIa1Rlbm5GZU5fMVd3cm9DdUlWX1dQTHB4TXVtU2FDVVhWVHpBamd1ZXQzdWxXYlMycw?oc=5",
+        "pubDate": "Mon, 21 Dec 2026 00:42:43 GMT",
+        "source": "아이뉴스24",
+        "sourceUrl": "http://www.inews24.com",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-12-XhQaw?oc=5",
+        "title": "코스피, 美 증시 강세에 1% 가까이 상승…외인 매도세는 지속 - 뉴시스",
+        "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBLU0hIWlNnSHVzQjN5VG41ODE2UzJzSDFqX1JTNXpPOVdtSlptbWc2dEJSempYbzRMUmY0c1RxYmkwUTRETjFNV19haWhxLWdSYnVNVVFpczhxN0xSWG5CY9IBeEFVX3lxTE15N0xHeGRNaUNTemhOVll4WTltbGpneTBOb2xKeE43MFIwNWJpcThvTXNTZkJYZDdwYUtTZVctY1E1bWh5Smo1eEpCNl9WajRXb1VYRGNtamQ1NUhXbWhxMEZqaVVpdWFlQmdvRjdLMFRUQ2QtdXhQaw?oc=5",
+        "pubDate": "Mon, 21 Dec 2026 00:48:02 GMT",
+        "source": "뉴시스",
+        "sourceUrl": "https://www.newsis.com",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-13-ZSNzA?oc=5",
+        "title": "[마켓인사이트] 美증시 사흘째 상승…코스피, 산타랠리 가능할까 - 연합뉴스",
+        "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5qcW5WU2pza2V0YmtuakFsYVdPWHV6T0JrMkRKMGt5Z1BZRGY2NXdYT3NFOE16R3dMVk1EWjVfYkVDTW9YbEpPaUxaN2tpMVBydGVmRG5ITzhLRDDSAWBBVV95cUxNSzlocmZBMUNRUVRCUHlGTndFRUFHNkVKdW10MG1MOWJFSVFtSzY1Q2RQQ0xIZ2ZHekpNMmNZa1lhQTB0RDJJX29HYW1xb3p3OTZEeWZrV0x3OXl4MTZSNzA?oc=5",
+        "pubDate": "Sat, 19 Dec 2026 21:00:02 GMT",
+        "source": "연합뉴스",
+        "sourceUrl": "https://www.yna.co.kr",
+        "relatedLinks": []
+      },
+      {
+        "id": "news-14-GtaNA?oc=5",
+        "title": "코스피, 장중 5200선 등락하며 강세…코스닥도 1.6%대 상승 - 전남일보|진일보",
+        "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE11Q0pkc0QzWklVbnlObjlGUldCOGJMZlh3S1BZN0h3ZjY4Z0NTS1N1NXRMeGxVclR5cGFqWDJpUEdqVnRMUjNlYzVUYnNSaUF6WUc1eVp2MjB0MU9GRFpFRHJWREp6a2c0dWR5TGtaNA?oc=5",
+        "pubDate": "Mon, 21 Dec 2026 00:56:21 GMT",
+        "source": "전남일보|진일보",
+        "sourceUrl": "https://www.jnilbo.com",
+        "relatedLinks": []
+      }
+    ]
   }
 }
