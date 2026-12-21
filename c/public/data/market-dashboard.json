@@ -67,7 +67,7 @@
       "realtimeSymbol": "DX-Y.NYB",
       "fredId": "DTWEXBGS",
       "isRealtime": true,
-      "value": "106.316",
+      "value": "106.323",
       "diff": 0.03,
       "diffPercent": 0.03,
       "trend": "up",
@@ -471,9 +471,9 @@
       "realtimeSymbol": "^KS11",
       "fredId": null,
       "isRealtime": true,
-      "value": "5,286.16",
-      "diff": 135.68,
-      "diffPercent": 2.63,
+      "value": "5,289.82",
+      "diff": 139.34,
+      "diffPercent": 2.71,
       "trend": "up",
       "realizedImpact": "down",
       "history": [
@@ -515,7 +515,7 @@
         },
         {
           "date": "2026-12-21",
-          "value": 5286.16
+          "value": 5289.82
         }
       ]
     },
@@ -531,51 +531,51 @@
       "historySymbol": "122630.KS",
       "fredId": null,
       "isRealtime": true,
-      "value": "95,365",
-      "diff": 5608.22,
-      "diffPercent": 6.25,
+      "value": "94,940",
+      "diff": 5575.36,
+      "diffPercent": 6.24,
       "trend": "up",
       "realizedImpact": "down",
       "history": [
         {
           "date": "2026-12-08",
-          "value": 97707.36
+          "value": 97280.48
         },
         {
           "date": "2026-12-09",
-          "value": 94827.69
+          "value": 94413.39
         },
         {
           "date": "2026-12-10",
-          "value": 98698.03
+          "value": 98266.83
         },
         {
           "date": "2026-12-11",
-          "value": 86935.87
+          "value": 86556.06
         },
         {
           "date": "2026-12-14",
-          "value": 88917.22
+          "value": 88528.75
         },
         {
           "date": "2026-12-15",
-          "value": 84114.97
+          "value": 83747.48
         },
         {
           "date": "2026-12-16",
-          "value": 86012.36
+          "value": 85636.58
         },
         {
           "date": "2026-12-17",
-          "value": 90117.78
+          "value": 89724.07
         },
         {
           "date": "2026-12-18",
-          "value": 89756.78
+          "value": 89364.64
         },
         {
           "date": "2026-12-21",
-          "value": 95365
+          "value": 94940
         }
       ]
     },
@@ -767,8 +767,8 @@
       "realtimeSymbol": "NQ=F",
       "fredId": null,
       "isRealtime": true,
-      "value": "28,262.5",
-      "diff": 891.82,
+      "value": "28,263.75",
+      "diff": 893.07,
       "diffPercent": 3.26,
       "trend": "up",
       "realizedImpact": "down",
@@ -811,7 +811,7 @@
         },
         {
           "date": "2026-12-21",
-          "value": 28262.5
+          "value": 28263.75
         }
       ]
     },
@@ -826,9 +826,9 @@
       "realtimeSymbol": "ES=F",
       "fredId": null,
       "isRealtime": true,
-      "value": "7,391.25",
-      "diff": 176.19,
-      "diffPercent": 2.44,
+      "value": "7,389.5",
+      "diff": 174.44,
+      "diffPercent": 2.42,
       "trend": "up",
       "realizedImpact": "down",
       "history": [
@@ -870,7 +870,7 @@
         },
         {
           "date": "2026-12-21",
-          "value": 7391.25
+          "value": 7389.5
         }
       ]
     },
@@ -2315,7 +2315,7 @@
     "lastAiUpdate": 1797834814823,
     "score": {
       "upScore": 36.8747975788963,
-      "downScore": 57.70944994461378,
+      "downScore": 57.703145760005995,
       "kospiUpScore": 18.787091588737802,
       "kospiDownScore": 21.012446011819517
     }
@@ -2352,28 +2352,28 @@
   },
   "kospiTechnicals": {
     "rsi14": 50.2,
-    "ma5": 5128.63,
-    "ma20": 5147.39,
-    "ma60": 5588.47,
+    "ma5": 5128.74,
+    "ma20": 5147.42,
+    "ma60": 5588.48,
     "bb": {
-      "upper": 5554.43,
-      "mid": 5147.39,
-      "lower": 4740.35,
+      "upper": 5554.5,
+      "mid": 5147.42,
+      "lower": 4740.34,
       "bandwidth": 15.82
     },
     "momentum": {
-      "d1": 2.7,
-      "d5": 3.08,
-      "d20": 12.33
+      "d1": 2.71,
+      "d5": 3.09,
+      "d20": 12.35
     },
     "keyLevels": {
       "support": 4586.8,
       "resistance": 7153.99
     },
     "macd": {
-      "macd": -51.54,
-      "signal": -78.44,
-      "hist": 26.9
+      "macd": -51.5,
+      "signal": -78.43,
+      "hist": 26.93
     },
     "stochastic": {
       "k": 52.1
@@ -2389,5 +2389,5 @@
     "kospiRecentHitRate": 100,
     "kospiTotal": 89
   },
-  "lastUpdate": "2026. 12. 21. AM 6:33:34"
+  "lastUpdate": "2026. 12. 21. AM 6:37:34"
 }
