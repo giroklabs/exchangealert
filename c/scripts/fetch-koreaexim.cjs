@@ -53,10 +53,37 @@ function readCurrentMeta() {
     }
 }
 
+// 연결 자체가 안 된 오류(서버 끊김·시간 초과). API가 답한 오류(인증키·한도·형식)와 구분한다.
+class NetworkError extends Error {}
+
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+// 2026-12 기록: 1,000번 중 13번 "fetch failed"(수출입은행 서버 연결 실패)로 작업 전체가 실패했다.
+// 몇 초 뒤 다시 부르면 대부분 붙으므로 두 번 더 시도한다.
 async function fetchDay(authkey, ymd) {
+    const waits = [5000, 15000];
+    for (let attempt = 0; ; attempt++) {
+        try {
+            return await fetchDayOnce(authkey, ymd);
+        } catch (error) {
+            if (!(error instanceof NetworkError) || attempt >= waits.length) throw error;
+            console.log(`⚠️ 수출입은행 연결 실패(${error.message}), ${waits[attempt] / 1000}초 뒤 다시 시도`);
+            await sleep(waits[attempt]);
+        }
+    }
+}
+
+async function fetchDayOnce(authkey, ymd) {
     const url = `${API}?authkey=${encodeURIComponent(authkey)}&searchdate=${ymd}&data=AP01`;
-    const response = await fetch(url, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(20000) });
-    const text = await response.text();
+    let response;
+    let text;
+    try {
+        response = await fetch(url, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(20000) });
+        text = await response.text();
+    } catch (error) {
+        throw new NetworkError(error.cause?.code || error.message);
+    }
+    if (response.status >= 500) throw new NetworkError(`HTTP ${response.status}`);
     if (!response.ok) throw new Error(`HTTP ${response.status}: ${text.slice(0, 120)}`);
     let data;
     try {
@@ -116,6 +143,19 @@ async function main() {
         return;
     }
 
+    // 이미 수출입은행 데이터가 있으면 새 고시가 나올 수 없는 때(주말, 평일 09:30 전)는 부르지 않는다.
+    // 고시는 영업일 10:01 무렵 들어온다(2026-11~12 기록). 연결 실패의 대부분이 이 시간대였다.
+    if (current?.source === 'koreaexim') {
+        const kst = new Date(now.getTime() + 9 * 3600 * 1000);
+        const weekday = kst.getUTCDay();
+        const minutes = kst.getUTCHours() * 60 + kst.getUTCMinutes();
+        if (weekday === 0 || weekday === 6 || minutes < 9 * 60 + 30) {
+            console.log(`⏭️ 고시 시간이 아니라 부르지 않습니다 (마지막 고시 ${current.rate_date}).`);
+            setOutput(false);
+            return;
+        }
+    }
+
     // 오늘 고시분이 없으면(고시 전·휴일) 아직 수출입은행 데이터가 없을 때만 최근 영업일을 찾는다.
     const days = current?.source === 'koreaexim' ? 1 : LOOKBACK_DAYS;
     for (let i = 0; i < days; i++) {
@@ -146,6 +186,13 @@ async function main() {
 }
 
 main().catch(error => {
+    if (error instanceof NetworkError) {
+        // 서버에 잠깐 못 붙은 것뿐이면 기존 파일을 그대로 두고 나머지 단계(차트·알림 트리거)는 계속 돌린다.
+        // 다음 5분 실행에서 다시 받는다.
+        console.log(`::warning::수출입은행 연결 실패(${error.message}) — 기존 환율 유지, 다음 실행에서 다시 시도`);
+        setOutput(false);
+        return;
+    }
     console.error('❌ 수출입은행 환율 수집 실패:', error.message);
     process.exitCode = 1;
 });
