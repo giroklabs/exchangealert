@@ -67,11 +67,11 @@
       "realtimeSymbol": "DX-Y.NYB",
       "fredId": "DTWEXBGS",
       "isRealtime": true,
-      "value": "106.155",
-      "diff": 0,
-      "diffPercent": 0,
-      "trend": "down",
-      "realizedImpact": "down",
+      "value": "106.17",
+      "diff": 0.01,
+      "diffPercent": 0.01,
+      "trend": "up",
+      "realizedImpact": "up",
       "history": [
         {
           "date": "2026-12-09",
@@ -111,7 +111,7 @@
         },
         {
           "date": "2026-12-22",
-          "value": 106.16
+          "value": 106.17
         }
       ]
     },
@@ -126,7 +126,7 @@
       "realtimeSymbol": "^TNX",
       "fredId": "GS10",
       "isRealtime": true,
-      "value": "5.018",
+      "value": "5.016",
       "diff": 0.01,
       "diffPercent": 0.2,
       "trend": "up",
@@ -184,9 +184,9 @@
       "description": "시장 불안정성 및 공포 심리 지표",
       "realtimeSymbol": "^VIX",
       "isRealtime": true,
-      "value": "17.64",
-      "diff": 0.64,
-      "diffPercent": 3.76,
+      "value": "17.68",
+      "diff": 0.68,
+      "diffPercent": 4,
       "trend": "up",
       "realizedImpact": "up",
       "history": [
@@ -228,7 +228,7 @@
         },
         {
           "date": "2026-12-22",
-          "value": 17.64
+          "value": 17.68
         }
       ]
     },
@@ -590,9 +590,9 @@
       "realtimeSymbol": "^IXIC",
       "fredId": null,
       "isRealtime": true,
-      "value": "24,647.799",
-      "diff": -369.48,
-      "diffPercent": -1.48,
+      "value": "24,632.389",
+      "diff": -384.89,
+      "diffPercent": -1.54,
       "trend": "down",
       "realizedImpact": "up",
       "history": [
@@ -634,7 +634,7 @@
         },
         {
           "date": "2026-12-22",
-          "value": 24647.8
+          "value": 24632.39
         }
       ]
     },
@@ -649,9 +649,9 @@
       "realtimeSymbol": "^GSPC",
       "fredId": null,
       "isRealtime": true,
-      "value": "7,296.53",
-      "diff": -52.63,
-      "diffPercent": -0.72,
+      "value": "7,293.08",
+      "diff": -56.08,
+      "diffPercent": -0.76,
       "trend": "down",
       "realizedImpact": "up",
       "history": [
@@ -693,7 +693,7 @@
         },
         {
           "date": "2026-12-22",
-          "value": 7296.53
+          "value": 7293.08
         }
       ]
     },
@@ -708,9 +708,9 @@
       "realtimeSymbol": "^SOX",
       "fredId": null,
       "isRealtime": true,
-      "value": "9,556.437",
-      "diff": -569.18,
-      "diffPercent": -5.62,
+      "value": "9,545.881",
+      "diff": -579.74,
+      "diffPercent": -5.73,
       "trend": "down",
       "realizedImpact": "up",
       "history": [
@@ -752,7 +752,7 @@
         },
         {
           "date": "2026-12-22",
-          "value": 9556.44
+          "value": 9545.88
         }
       ]
     },
@@ -767,9 +767,9 @@
       "realtimeSymbol": "NQ=F",
       "fredId": null,
       "isRealtime": true,
-      "value": "27,674.25",
-      "diff": -503.25,
-      "diffPercent": -1.79,
+      "value": "27,648.75",
+      "diff": -528.75,
+      "diffPercent": -1.88,
       "trend": "down",
       "realizedImpact": "up",
       "history": [
@@ -811,7 +811,7 @@
         },
         {
           "date": "2026-12-22",
-          "value": 27674.25
+          "value": 27648.75
         }
       ]
     },
@@ -826,9 +826,9 @@
       "realtimeSymbol": "ES=F",
       "fredId": null,
       "isRealtime": true,
-      "value": "7,365.25",
-      "diff": -49.5,
-      "diffPercent": -0.67,
+      "value": "7,359.25",
+      "diff": -55.5,
+      "diffPercent": -0.75,
       "trend": "down",
       "realizedImpact": "up",
       "history": [
@@ -870,7 +870,7 @@
         },
         {
           "date": "2026-12-22",
-          "value": 7365.25
+          "value": 7359.25
         }
       ]
     },
@@ -884,9 +884,9 @@
       "description": "유가 상승 시 인플레 및 달러 수요",
       "realtimeSymbol": "CL=F",
       "isRealtime": true,
-      "value": "84.61",
-      "diff": 2.67,
-      "diffPercent": 3.26,
+      "value": "84.47",
+      "diff": 2.53,
+      "diffPercent": 3.09,
       "trend": "up",
       "realizedImpact": "up",
       "history": [
@@ -928,7 +928,7 @@
         },
         {
           "date": "2026-12-22",
-          "value": 84.61
+          "value": 84.47
         }
       ]
     },
@@ -2287,26 +2287,26 @@
     }
   ],
   "forecast": {
-    "sentiment": "보합",
+    "sentiment": "환율 상승 우세",
     "kospiSentiment": "코스피 하락 우세",
-    "upProb": 54,
-    "downProb": 46,
-    "kospiUpProb": 44,
-    "kospiDownProb": 56,
+    "upProb": 57,
+    "downProb": 43,
+    "kospiUpProb": 37,
+    "kospiDownProb": 63,
     "timeframes": {
       "d1": {
-        "upProb": 79,
-        "downProb": 21,
+        "upProb": 80,
+        "downProb": 20,
         "basis": "초단기 기술적지표(MACD/Stoch)+실시간거시강조"
       },
       "d5": {
-        "upProb": 59,
-        "downProb": 41,
+        "upProb": 60,
+        "downProb": 40,
         "basis": "모멘텀+수급·달러사이클중심"
       },
       "d20": {
-        "upProb": 51,
-        "downProb": 49,
+        "upProb": 52,
+        "downProb": 48,
         "basis": "ECOS+경상·외환중심"
       }
     },
@@ -2314,10 +2314,10 @@
     "detailedAnalysis": "🤖 달러 인베스트 AI 분석\n\n**2026년년 12월 22일 한국 외환 및 증시 분석 보고서**\n\n파트A: 원/달러 환율 분석\n현재 원/달러 환율은 1,337.94원을 기록하고 있으며, 향후 1~5거래일 내 환율 상승 확률은 정량예측모델 기준 53%로 중립적인 흐름이 예상됩니다. 단기적으로 1,330.13원의 20일 이동평균선과 1,308.56원 부근의 60일선이 주요 지지선으로 작용하고 있으며, 상단으로는 1,353.35원의 볼린저밴드 상단 및 1,366.77원이",
     "lastAiUpdate": 1797951507160,
     "score": {
-      "upScore": 57.025855648839915,
-      "downScore": 48.45071960756495,
-      "kospiUpScore": 17.27303509529522,
-      "kospiDownScore": 22.189266128156746
+      "upScore": 61.822171045352306,
+      "downScore": 45.856854623831744,
+      "kospiUpScore": 14.040199180906146,
+      "kospiDownScore": 24.098493409018594
     }
   },
   "technicals": {
@@ -2348,7 +2348,15 @@
     "stochastic": {
       "k": 59.6
     },
-    "compoundSignals": []
+    "compoundSignals": [
+      {
+        "type": "DOLLAR_PANIC",
+        "up": 2.5,
+        "down": 0,
+        "block": "risk",
+        "desc": "달러패닉 (DXY↑+VIX↑): 신흥국 자본 이탈 극가속"
+      }
+    ]
   },
   "kospiTechnicals": {
     "rsi14": 44.5,
@@ -2389,5 +2397,5 @@
     "kospiRecentHitRate": 100,
     "kospiTotal": 89
   },
-  "lastUpdate": "2026. 12. 22. PM 4:28:06"
+  "lastUpdate": "2026. 12. 22. PM 4:33:19"
 }
