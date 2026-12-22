@@ -10,6 +10,7 @@ import {
   History,
   LayoutDashboard,
   MoreHorizontal,
+  Home,
 } from 'lucide-react';
 
 interface Tab {
@@ -109,6 +110,15 @@ export const BottomNavigation: React.FC<BottomNavigationProps> = ({ activeTab, o
                   </button>
                 );
               })}
+              <a
+                href="https://giroklabs.github.io/jeonse/"
+                target="_blank"
+                rel="noopener"
+                className={`flex items-center gap-3 rounded-2xl px-4 py-4 text-left text-sm font-bold ${isDark ? 'bg-gray-800 text-gray-100' : 'bg-gray-100 text-gray-900'}`}
+              >
+                <Home className="w-5 h-5 shrink-0" />
+                전세 vs 매매
+              </a>
             </div>
           </div>
         </div>
