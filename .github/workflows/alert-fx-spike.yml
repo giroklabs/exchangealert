@@ -25,13 +25,13 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Install Korean Fonts
         run: sudo apt-get update && sudo apt-get install -y fonts-nanum
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: '20'
           cache: 'npm'
@@ -49,7 +49,7 @@ jobs:
 
       # 직전 조회 기록. 없거나 복원에 실패하면 조회를 수행하므로 알림이 누락되지는 않는다.
       - name: Restore FCM scan state
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v5
         with:
           path: .fcm-scan-state.json
           key: fcm-scan-state-${{ github.run_id }}
@@ -68,7 +68,7 @@ jobs:
 
       - name: Save FCM scan state
         if: steps.fcm.outputs.scanned == 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v5
         with:
           path: .fcm-scan-state.json
           key: fcm-scan-state-${{ github.run_id }}-${{ github.run_attempt }}
