@@ -723,6 +723,51 @@ async function kisRequest(method, path, headers, params = null) {
  * KIS 시장별 투자자 매매동향 (v15.2 최종 성공 버전)
  * [성공 전략] FID_COND_SCR_DIV_CODE: '20403' 필수
  */
+// --- 지난 실행 결과(마지막 진짜 값) 읽기 (2026-12-23) ---
+// 수집이 실패하면 박아 둔 가짜 값 대신 지난번에 올린 값을 그대로 둔다(날짜가 남아 앱이 '갱신 멈춤'으로 표시).
+let _prevDashboard;
+function prevIndicator(id) {
+    if (_prevDashboard === undefined) {
+        _prevDashboard = null;
+        const f = [path.join(__dirname, '..', 'public', 'data', 'market-dashboard.json'), path.join(process.cwd(), 'public', 'data', 'market-dashboard.json')].find(fs.existsSync);
+        try { if (f) _prevDashboard = JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { _prevDashboard = null; }
+    }
+    return (_prevDashboard?.indicators || []).find(i => i.id === id) || null;
+}
+function prevNewestFirst(id) {
+    const h = prevIndicator(id)?.history;
+    return Array.isArray(h) && h.length ? [...h].reverse().map(d => ({ date: d.date, value: d.value })) : null;
+}
+
+// --- KIS 시장별 투자자매매동향(일별) [국내주식-075] FHPTJ04040000 (2026-12-23) ---
+// 삼성증권 화면 API는 GitHub 실행기(해외 IP)에서 차단 페이지를 돌려줘 4/3부터 멈췄다 → 공식 KIS API로 대체.
+async function fetchInvestorTrendKIS(token) {
+    if (!token) return null;
+    try {
+        const d = todayStr.replace(/-/g, '');
+        const data = await kisRequest("GET", "/uapi/domestic-stock/v1/quotations/inquire-investor-daily-by-market", {
+            "Authorization": `Bearer ${token}`, "appkey": KIS_APP_KEY, "appsecret": KIS_APP_SECRET,
+            "tr_id": "FHPTJ04040000", "custtype": "P"
+        }, {
+            FID_COND_MRKT_DIV_CODE: "U", FID_INPUT_ISCD: "0001", FID_INPUT_DATE_1: d,
+            FID_INPUT_ISCD_1: "KSP", FID_INPUT_DATE_2: d, FID_INPUT_ISCD_2: "0001"
+        });
+        const rows = [data?.output, data?.output1, data?.output2].find(a => Array.isArray(a) && a.length) || [];
+        if (!rows.length) { console.warn(`ℹ️ [KIS] 투자자매매동향 응답 없음: ${data?.error || ''} ${data?.msg_cd || ''} ${data?.msg1 || ''}`); return null; }
+        const toEok = v => Math.round(parseFloat(String(v ?? '0').replace(/,/g, '')) / 100); // 거래대금 백만원 → 억원
+        const series = f => rows.filter(r => r.stck_bsop_date && r[f] !== undefined)
+            .map(r => ({ date: r.stck_bsop_date.replace(/(\d{4})(\d{2})(\d{2})/, '$1-$2-$3'), value: toEok(r[f]) }))
+            .sort((a, b) => b.date.localeCompare(a.date)).slice(0, 30);
+        const out = { foreigner: series('frgn_ntby_tr_pbmn'), institution: series('orgn_ntby_tr_pbmn'), individual: series('prsn_ntby_tr_pbmn') };
+        if (!out.foreigner.length) { console.warn('ℹ️ [KIS] 투자자매매동향: 날짜·금액 칸 없음', Object.keys(rows[0] || {}).slice(0, 12).join(',')); return null; }
+        console.log(`✅ [KIS] KOSPI 수급 ${out.foreigner.length}일 (${out.foreigner[0].date}): 외 ${out.foreigner[0].value} / 기 ${out.institution[0]?.value} / 개 ${out.individual[0]?.value} 억원 (원시 외 ${rows[0].frgn_ntby_tr_pbmn})`);
+        return { ...out, status: 'Confirmed', subState: null, realtimeMsg: '', source: '한국투자증권(KIS)' };
+    } catch (e) {
+        console.error('❌ [KIS] 투자자매매동향 실패:', e.message);
+        return null;
+    }
+}
+
 async function fetchMarketInvestorTrend() {
     // [v16.0 삼성증권 스크래핑 전략] KIS API 대신 삼성증권 내부 API 사용
     const url = 'https://www.samsungpop.com/wts/fidBuilder.do';
@@ -785,7 +830,9 @@ async function fetchMarketInvestorTrend() {
         console.log(`✅ [Samsung-Scrape] KOSPI 수급 데이터 획득: 개 ${result.personal}, 외 ${result.foreigner}, 기 ${result.institution}`);
         
         const mergeHistory = (type, currentVal) => {
-            const hist = [...KOSPI_INVESTOR_HISTORY[type]];
+            const prevId = { foreigner: 'foreigner-net-buy-market', institution: 'institution-net-buy-market', individual: 'individual-net-buy-market' }[type];
+            const cutoff = new Date(Date.now() - 45 * 86400000).toLocaleDateString('en-CA', { timeZone: 'Asia/Seoul' });
+            const hist = (prevNewestFirst(prevId) || []).filter(h => String(h.date) >= cutoff); // 오래 멈췄던 이력은 버림(4월→12월 건너뛰기 방지)
             //  [개선] 주말/공휴일에는 오늘(KST 토/일) 날짜의 새로운 노드를 생성하지 않음
             const day = new Date().getDay(); // 0:일, 6:토
             const isWeekend = (day === 0 || day === 6);
@@ -797,14 +844,14 @@ async function fetchMarketInvestorTrend() {
             } else if (!isWeekend) {
                 hist.unshift({ date: today, value: currentVal });
             }
-            return hist;
+            return hist.slice(0, 30);
         };
 
         return {
             foreigner:   mergeHistory('foreigner', result.foreigner),
             institution: mergeHistory('institution', result.institution),
             individual:  mergeHistory('individual', result.personal),
-            status: 'Confirmed', subState: null, realtimeMsg: ''
+            status: 'Confirmed', subState: null, realtimeMsg: '', source: '삼성증권 실시간'
         };
     } catch (e) {
         console.error('❌ [Samsung-Scrape] 삼성증권 수집 실패:', e.message);
@@ -878,9 +925,7 @@ async function fetchMarketStats(token) {
             "tr_id": "FHKST649100C0",
             "custtype": "P"
         }, {
-            FID_COND_MRKT_DIV_CODE: "J", 
-            FID_INPUT_ISCD: "0000",
-            FID_INPUT_DATE_1: endDate
+            FID_INPUT_DATE_1: endDate // [국내주식-193] 쿼리는 이것 하나
         });
 
         if (data?.output && Array.isArray(data.output) && data.output.length > 0) {
@@ -890,16 +935,18 @@ async function fetchMarketStats(token) {
             const deposits = sortedOutput.map(d => ({
                 date: (d.bsop_date || "").replace(/(\d{4})(\d{2})(\d{2})/, '$1-$2-$3'),
                 // pbmn: 백만원 -> 100으로 나눠서 억원(0.1억 정밀도) 치환
-                value: Math.round(parseFloat(d.cst_marg_amt || d.CST_MARG_AMT || 0) / 100)
+                value: Math.round(parseFloat(String(d.cust_dpmn_amt ?? '0').replace(/,/g, ''))) // 고객예탁금, 이미 억원
             })).filter(d => d.date);
 
             const creditMargin = sortedOutput.map(d => ({
                 date: (d.bsop_date || "").replace(/(\d{4})(\d{2})(\d{2})/, '$1-$2-$3'),
-                value: Math.round(parseFloat(d.marg_cncl_amt || d.MARG_CNCL_AMT || 0) / 100)
+                value: Math.round(parseFloat(String(d.crdt_loan_rmnd ?? '0').replace(/,/g, ''))) // 신용융자잔고, 억원
             })).filter(d => d.date);
 
+            console.log(`✅ [KIS] 증시자금 ${deposits.length}일: 예탁금 ${deposits[0]?.value}억원 (${deposits[0]?.date})`);
             return { deposits, creditMargin };
         }
+        console.warn(`ℹ️ [KIS] 증시자금 응답 없음: ${data?.error || ''} ${data?.msg_cd || ''} ${data?.msg1 || ''}`);
     } catch (e) {
         console.error('❌ KIS 증시자금 수집 에러:', e.message);
     }
@@ -1562,18 +1609,30 @@ async function main() {
 
     const indicators = [];
     const kisToken = await getKisAccessToken();
-    const investorTrend = await fetchMarketInvestorTrend();
+    let investorTrend = await fetchMarketInvestorTrend();
+    if (investorTrend?.status === 'Error') {
+        const kisTrend = await fetchInvestorTrendKIS(kisToken);
+        if (kisTrend) investorTrend = kisTrend;
+        else {
+            const pf = prevNewestFirst('foreigner-net-buy-market'), pi = prevNewestFirst('institution-net-buy-market'), pp = prevNewestFirst('individual-net-buy-market');
+            if (pf && pi && pp) {
+                investorTrend = { ...investorTrend, foreigner: pf, institution: pi, individual: pp, source: prevIndicator('foreigner-net-buy-market')?.source || '지난 수집값' };
+                console.warn(`⚠️ [수급] 모든 출처 실패 → 지난 값 유지 (${pf[0]?.date})`);
+            }
+        }
+    }
     
     // ⚠️ [Disabled] 현재 작동하지 않는 KIS API 들 (FID_DIV_CLS_CODE 등 에러) - 필요시 복구
     // const marketStats = kisToken ? await fetchMarketStats(kisToken) : null;
     // const samsungProvisional = kisToken ? await fetchStockProvisionalTrend(kisToken, "005930") : null;
     // const programTrading = kisToken ? await fetchProgramTrading(kisToken) : null;
     // const bondRates = kisToken ? await fetchBondRates(kisToken) : null;
-    const marketStats = null;
     const samsungProvisional = null;
     const programTrading = null;
     const bondRates = null;
     const freesisDeposits = await fetchFromFreeSIS("STATSCU0100000060BO");
+    // 금투협(FreeSIS)은 GitHub 실행기에서 연결이 막힘 → 실패하면 KIS 증시자금(같은 금투협 자료)으로
+    const marketStats = (!freesisDeposits || freesisDeposits.length === 0) && kisToken ? await fetchMarketStats(kisToken) : null;
     const freesisCreditMargin = await fetchFromFreeSIS("STATSCU0100000070BO");
     
     // 블록별 점수 합산용 (정규화용)
@@ -1925,7 +1984,7 @@ async function main() {
                     TIME: s.date.replace(/-/g, ''),
                     DATA_VALUE: (s.value * 100000000).toString() 
                 }));
-                item.source = 'Yahoo Finance 실시간';
+                item.source = '금융투자협회(KIS 경유)';
                 console.log(`⚡ [KIS] 투자자예탁금 실시간 적용 완료 (${marketStats.deposits[0].value}억원)`);
             }
         }
@@ -1973,10 +2032,15 @@ async function main() {
             // --- 강제 늘여 그리기 폐기 (수집된 데이터만 사용) ---
         } else {
             const fallback = fallbacks[item.id] || { value: '0', trend: 'neutral', history: [] };
-            val = parseFloat(String(fallback.value).replace(/,/g, ''));
-            trend = fallback.trend;
-            displayVal = fallback.value;
-            history = fallback.history;
+            const prev = prevIndicator(item.id);
+            const prevIsReal = prev && Array.isArray(prev.history) && prev.history.length > 0
+                && String(prev.value).replace(/,/g, '') !== String(fallback.value).replace(/,/g, '');
+            const use = prevIsReal ? { value: prev.value, trend: prev.trend || 'neutral', history: prev.history } : fallback;
+            if (prevIsReal) { item.source = prev.source || item.source; console.warn(`⚠️ [Keep] ${item.name}: 수집 실패 → 지난 값 유지 (${prev.history[prev.history.length - 1]?.date})`); }
+            val = parseFloat(String(use.value).replace(/,/g, ''));
+            trend = use.trend;
+            displayVal = use.value;
+            history = use.history;
         }
 
         // --- 고도화 로직 적용 ---
@@ -2166,7 +2230,7 @@ async function main() {
             unit: '억원',
             block: FACTOR_BLOCKS.ASSETS.id,
             impact: 'down',
-            source: '삼성증권 실시간',
+            source: investorTrend?.source || '삼성증권 실시간',
             status: invStatus,
             description: `KOSPI 시장 전체 외국인 실시간 누적 순매수 대금 (단위: 억원)`,
             value: (latest || 0).toLocaleString(),
@@ -2198,7 +2262,7 @@ async function main() {
             unit: '억원',
             block: FACTOR_BLOCKS.ASSETS.id,
             impact: 'down',
-            source: '삼성증권 실시간',
+            source: investorTrend?.source || '삼성증권 실시간',
             status: invStatus,
             description: `KOSPI 시장 전체 기관 실시간 누적 순매수 대금${detailTxt}`,
             value: (latest || 0).toLocaleString(),
@@ -2222,7 +2286,7 @@ async function main() {
             unit: '억원',
             block: FACTOR_BLOCKS.ASSETS.id,
             impact: 'down',
-            source: '삼성증권 실시간',
+            source: investorTrend?.source || '삼성증권 실시간',
             status: invStatus,
             description: `KOSPI 시장 전체 개인 실시간 누적 순매수 대금 (단위: 억원)`,
             value: (latest || 0).toLocaleString(),
