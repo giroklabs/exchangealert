@@ -383,6 +383,54 @@ function detectKeyLevels(historyData) {
     return { support, resistance };
 }
 
+// --- 예측 채점 (2026-12-23) ---
+// 예측한 날의 종가(그날 또는 그 전 마지막 거래일)와 그다음 거래일 종가를 일별 종가 파일에서 찾아 채점한다.
+// 예전 방식은 ① 환율 기준값(rateAtPrediction)이 늘 비어 '실제 상승'으로만, ② 코스피는 다음 날 종가가 갱신되기 전에
+// 같은 값을 '다음 날 종가'로 넣어 '실제 하락'으로만 채점돼 적중률이 부풀었다. 매 실행마다 전체를 다시 채점(멱등).
+function readDailyCloses(file) {
+    const candidates = [path.join(__dirname, '..', 'public', 'data', file), path.join(process.cwd(), 'public', 'data', file)];
+    const f = candidates.find(fs.existsSync);
+    if (!f) return [];
+    try {
+        const rows = JSON.parse(fs.readFileSync(f, 'utf8')).data || [];
+        return rows.filter(d => d && d.date && typeof d.close === 'number' && d.close > 0)
+            .map(d => ({ date: String(d.date).slice(0, 10), close: d.close }))
+            .sort((a, b) => a.date.localeCompare(b.date));
+    } catch (e) { return []; }
+}
+
+function scoreAgainst(series, date, pUp, isFinal) {
+    if (pUp === null || pUp === undefined || series.length < 2) return null;
+    let i = -1;
+    for (let k = 0; k < series.length && series[k].date <= date; k++) i = k;
+    if (i < 0 || i + 1 >= series.length) return null;
+    const base = series[i], next = series[i + 1];
+    if (!isFinal(next.date)) return null; // 다음 거래일 종가가 아직 확정 안 됨
+    if (next.close === base.close) return { base: base.close, next: next.close, hit: null };
+    return { base: base.close, next: next.close, hit: (pUp > 50) === (next.close > base.close) };
+}
+
+function rescorePredictionHistory(records) {
+    if (!Array.isArray(records) || records.length === 0) return records;
+    const fx = readDailyCloses('fx-history-6m.json');
+    const kospi = readDailyCloses('kospi-history-6m.json');
+    const nowKst = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Seoul' }));
+    const afterKospiClose = nowKst.getHours() * 60 + nowKst.getMinutes() >= 15 * 60 + 45;
+    const fxFinal = d => d < todayStr;                                   // 환율 일별 종가는 하루가 지나야 확정
+    const kospiFinal = d => d < todayStr || (d === todayStr && afterKospiClose);
+    let fxN = 0, kN = 0;
+    for (const r of records) {
+        const f = scoreAgainst(fx, r.date, r.predicted?.d1_up, fxFinal);
+        if (f) { r.rateAtPrediction = f.base; r.actual_next_close = f.next; r.hit_d1 = f.hit; fxN++; }
+        else if (fx.length && r.date >= fx[0].date) { r.actual_next_close = null; r.hit_d1 = null; }
+        const k = scoreAgainst(kospi, r.date, r.kospi_predicted_up, kospiFinal);
+        if (k) { r.kospiAtPrediction = k.base; r.kospi_actual_next_close = k.next; r.kospi_hit_d1 = k.hit; kN++; }
+        else if (kospi.length && r.date >= kospi[0].date) { r.kospi_actual_next_close = null; r.kospi_hit_d1 = null; }
+    }
+    console.log(`📏 [PredHist] 종가 기준 재채점: 환율 ${fxN}건, 코스피 ${kN}건`);
+    return records;
+}
+
 // --- 4단계: 백테스팅 통계 ---
 function calcStreak(evaluated) {
     if (!evaluated || evaluated.length === 0) return '이력 없음';
@@ -2457,6 +2505,7 @@ async function main() {
         const predFile = fs.existsSync(predHistPath) ? predHistPath : (fs.existsSync(altPath) ? altPath : null);
         if (predFile) {
             predHist = JSON.parse(fs.readFileSync(predFile, 'utf8'));
+            rescorePredictionHistory(predHist.records || []);
             backtest = calcBacktestSummary(predHist.records || []);
             if (backtest) {
                 console.log(`📈 [Backtest Summary] 총 ${backtest.total}일 | 적중률 ${backtest.hitRate}% | 최근5일 ${backtest.recentHitRate}% | ${backtest.streak}`);
@@ -2549,8 +2598,8 @@ async function main() {
     let kospiUpProb = rawKospiUpProb;
     if (predHist && predHist.records) {
         const pastKospiProbs = predHist.records
-            .filter(r => r.predicted && r.predicted.kospi_predicted_up !== undefined)
-            .map(r => r.predicted.kospi_predicted_up);
+            .filter(r => r.date !== todayStr && typeof r.kospi_predicted_up === 'number') // 기록은 맨 위 칸에 있음(예전엔 predicted 안에서 찾아 EMA가 안 돌았음)
+            .map(r => r.kospi_predicted_up);
         if (pastKospiProbs.length > 0) {
             const probSeries = [...pastKospiProbs, rawKospiUpProb].slice(-5); // 최근 5일치로 3일 EMA 산출
             const emaProbs = calculateEMA(probSeries, 3);
@@ -2567,7 +2616,7 @@ async function main() {
             kospiUpProb = finalEmaProb;
             
             // --- [Phase 1] 오차 수정 모형 (ECM) 적용 ---
-            const lastRecord = predHist.records.filter(r => r.kospi_actual_next_close !== undefined && r.kospi_actual_next_close !== null).pop();
+            const lastRecord = predHist.records.filter(r => r.kospi_hit_d1 !== null && r.kospi_hit_d1 !== undefined && r.kospi_actual_next_close && r.kospiAtPrediction).pop();
             if (lastRecord && lastRecord.kospi_predicted_up !== undefined && lastRecord.kospiAtPrediction !== undefined) {
                 const predictedUp = lastRecord.kospi_predicted_up;
                 const actualDir = lastRecord.kospi_actual_next_close > lastRecord.kospiAtPrediction ? 100 : 0;
@@ -3171,8 +3220,8 @@ async function main() {
             const predHistPath = path.join(__dirname, '..', 'public', 'data', 'prediction-history.json');
             if (fs.existsSync(predHistPath)) {
                 const histData = JSON.parse(fs.readFileSync(predHistPath, 'utf8'));
-                const lastFxRecord = (histData.records || []).filter(r => r.actual_next_close !== undefined && r.actual_next_close !== null).pop();
-                if (lastFxRecord && lastFxRecord.predicted && lastFxRecord.predicted.d1_up !== undefined && lastFxRecord.rateAtPrediction !== undefined) {
+                const lastFxRecord = (histData.records || []).filter(r => r.hit_d1 !== null && r.hit_d1 !== undefined && r.actual_next_close && r.rateAtPrediction).pop();
+                if (lastFxRecord && lastFxRecord.predicted && lastFxRecord.predicted.d1_up !== undefined && lastFxRecord.rateAtPrediction) {
                     const predictedUp = lastFxRecord.predicted.d1_up;
                     const actualDir = lastFxRecord.actual_next_close > lastFxRecord.rateAtPrediction ? 100 : 0;
                     const error = actualDir - predictedUp;
@@ -3316,40 +3365,7 @@ async function main() {
         const todayStrHist = todayStr;
         const currentRate = closes => closes && closes.length > 0 ? closes[0] : null;
 
-        // 전일 레코드에 실제 종가 채우기 (환율 + 코스피)
-        const prevRecord = predHist.records.find(r => r.date !== todayStr && r.actual_next_close === null);
-        if (prevRecord) {
-            const fxHistFile2 = fs.existsSync(path.join(__dirname, '..', 'public', 'data', 'fx-history-6m.json'))
-                ? path.join(__dirname, '..', 'public', 'data', 'fx-history-6m.json')
-                : path.join(process.cwd(), 'public', 'data', 'fx-history-6m.json');
-            if (fs.existsSync(fxHistFile2)) {
-                const fxH = JSON.parse(fs.readFileSync(fxHistFile2, 'utf8'));
-                const todayClose = fxH.data[0]?.close || null;
-                if (todayClose) {
-                    prevRecord.actual_next_close = todayClose;
-                    const predicted_up = prevRecord.predicted?.d1_up > 50;
-                    const actual_up = todayClose > prevRecord.rateAtPrediction;
-                    prevRecord.hit_d1 = predicted_up === actual_up;
-                    console.log(`📈 [PredHist] 전일 적중률 업데이트: ${prevRecord.date} → hit_d1=${prevRecord.hit_d1}`);
-                }
-            }
-
-            // 코스피 적중률 업데이트
-            const kospiHistFile2 = fs.existsSync(path.join(__dirname, '..', 'public', 'data', 'kospi-history-6m.json'))
-                ? path.join(__dirname, '..', 'public', 'data', 'kospi-history-6m.json')
-                : path.join(process.cwd(), 'public', 'data', 'kospi-history-6m.json');
-            if (prevRecord.kospi_predicted_up !== null && prevRecord.kospi_predicted_up !== undefined && fs.existsSync(kospiHistFile2)) {
-                const kospiH = JSON.parse(fs.readFileSync(kospiHistFile2, 'utf8'));
-                const todayKospiClose = kospiH.data[0]?.close || null;
-                if (todayKospiClose && prevRecord.kospiAtPrediction) {
-                    prevRecord.kospi_actual_next_close = todayKospiClose;
-                    const kospi_pred_up = prevRecord.kospi_predicted_up > 50;
-                    const kospi_actual_up = todayKospiClose > prevRecord.kospiAtPrediction;
-                    prevRecord.kospi_hit_d1 = kospi_pred_up === kospi_actual_up;
-                    console.log(`📊 [PredHist] 코스피 적중률 업데이트: ${prevRecord.date} → kospi_hit_d1=${prevRecord.kospi_hit_d1}`);
-                }
-            }
-        }
+        // 지난 레코드 채점: 일별 종가 파일 기준으로 전체 다시 채점(아래에서 오늘 레코드 추가 후 한 번 더)
 
         // 코스피 현재 지수 저장
         const kospiHistFile3 = fs.existsSync(path.join(__dirname, '..', 'public', 'data', 'kospi-history-6m.json'))
@@ -3363,7 +3379,8 @@ async function main() {
         const isWeekendPred = (dayPred === 0 || dayPred === 6);
 
         const usdkrwInd = indicators.find(i => i.id.toLowerCase() === 'usdkrw' || i.id === '미국 달러');
-        const todayRate = usdkrwInd && usdkrwInd.value !== null ? parseFloat(usdkrwInd.value) : null;
+        const fxDailyLatest = readDailyCloses('fx-history-6m.json').slice(-1)[0]?.close ?? null;
+        const todayRate = usdkrwInd && usdkrwInd.value !== null ? parseFloat(usdkrwInd.value) : fxDailyLatest; // 'usdkrw' 지표는 없음 → 일별 종가
 
         // 오늘 레코드 조회 및 추가/업데이트 로직
         const existingRecordIndex = predHist.records.findIndex(r => r.date === todayStr);
@@ -3398,6 +3415,7 @@ async function main() {
                 predHist.records.push(newRecord);
             }
         }
+        rescorePredictionHistory(predHist.records);
         // 최대 90일치만 보관
         predHist.records = predHist.records.slice(-90);
         fs.writeFileSync(predHistPath, JSON.stringify(predHist, null, 2), 'utf8');
