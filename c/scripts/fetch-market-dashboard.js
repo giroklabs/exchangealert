@@ -3497,6 +3497,10 @@ async function main() {
             const rec = {
                 ...(old || {}),
                 date: target, v: 2, madeOn: todayStr, model: `v2 환율:${modelV2.fxMode} 코스피:${modelV2.kospiMode}`,
+                // 앱 상태 표시용: morning = 미국 장 반영 완료, evening = 미국 장 마감 전
+                kospi_mode: Number.isFinite(modelV2.kospiUp) ? modelV2.kospiMode : (old?.kospi_mode ?? null),
+                fx_mode: Number.isFinite(modelV2.fxUp) ? modelV2.fxMode : (old?.fx_mode ?? null),
+                updatedAt: new Date().toISOString(),
                 predicted: {
                     d1_up: Number.isFinite(modelV2.fxUp) ? modelV2.fxUp : (old?.predicted?.d1_up ?? upProb),
                     d5_up: timeframes?.d5?.upProb || upProb,
