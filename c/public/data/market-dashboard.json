@@ -67,9 +67,9 @@
       "realtimeSymbol": "DX-Y.NYB",
       "fredId": "DTWEXBGS",
       "isRealtime": true,
-      "value": "106.227",
-      "diff": 0.1,
-      "diffPercent": 0.09,
+      "value": "106.203",
+      "diff": 0.07,
+      "diffPercent": 0.07,
       "trend": "up",
       "realizedImpact": "up",
       "history": [
@@ -111,7 +111,7 @@
         },
         {
           "date": "2026-12-23",
-          "value": 106.23
+          "value": 106.2
         }
       ]
     },
@@ -184,9 +184,9 @@
       "description": "시장 불안정성 및 공포 심리 지표",
       "realtimeSymbol": "^VIX",
       "isRealtime": true,
-      "value": "17.22",
-      "diff": -0.13,
-      "diffPercent": -0.75,
+      "value": "17.21",
+      "diff": -0.14,
+      "diffPercent": -0.81,
       "trend": "down",
       "realizedImpact": "down",
       "history": [
@@ -228,7 +228,7 @@
         },
         {
           "date": "2026-12-23",
-          "value": 17.22
+          "value": 17.21
         }
       ]
     },
@@ -767,9 +767,9 @@
       "realtimeSymbol": "NQ=F",
       "fredId": null,
       "isRealtime": true,
-      "value": "27,828",
-      "diff": 13.5,
-      "diffPercent": 0.05,
+      "value": "27,821",
+      "diff": 6.5,
+      "diffPercent": 0.02,
       "trend": "up",
       "realizedImpact": "down",
       "history": [
@@ -811,7 +811,7 @@
         },
         {
           "date": "2026-12-23",
-          "value": 27828
+          "value": 27821
         }
       ]
     },
@@ -826,9 +826,9 @@
       "realtimeSymbol": "ES=F",
       "fredId": null,
       "isRealtime": true,
-      "value": "7,393.75",
-      "diff": 10.25,
-      "diffPercent": 0.14,
+      "value": "7,393.25",
+      "diff": 9.75,
+      "diffPercent": 0.13,
       "trend": "up",
       "realizedImpact": "down",
       "history": [
@@ -870,7 +870,7 @@
         },
         {
           "date": "2026-12-23",
-          "value": 7393.75
+          "value": 7393.25
         }
       ]
     },
@@ -884,9 +884,9 @@
       "description": "유가 상승 시 인플레 및 달러 수요",
       "realtimeSymbol": "CL=F",
       "isRealtime": true,
-      "value": "82.35",
-      "diff": -1.99,
-      "diffPercent": -2.36,
+      "value": "82.26",
+      "diff": -2.08,
+      "diffPercent": -2.47,
       "trend": "down",
       "realizedImpact": "down",
       "history": [
@@ -928,7 +928,7 @@
         },
         {
           "date": "2026-12-23",
-          "value": 82.35
+          "value": 82.26
         }
       ]
     },
@@ -2065,11 +2065,11 @@
       "source": "한국투자증권(KIS)",
       "status": "Confirmed",
       "description": "KOSPI 시장 전체 외국인 실시간 누적 순매수 대금 (단위: 억원)",
-      "value": "96",
-      "diff": 11339,
-      "diffPercent": 100.85,
+      "value": "124",
+      "diff": 11367,
+      "diffPercent": 101.1,
       "trend": "up",
-      "realizedImpact": "neutral",
+      "realizedImpact": "down",
       "history": [
         {
           "date": "2026-11-12",
@@ -2189,7 +2189,7 @@
         },
         {
           "date": "2026-12-23",
-          "value": 96
+          "value": 124
         }
       ]
     },
@@ -2338,9 +2338,9 @@
       "source": "한국투자증권(KIS)",
       "status": "Confirmed",
       "description": "KOSPI 시장 전체 개인 실시간 누적 순매수 대금 (단위: 억원)",
-      "value": "-9,918",
-      "diff": -19751,
-      "diffPercent": -200.86,
+      "value": "-9,945",
+      "diff": -19778,
+      "diffPercent": -201.14,
       "trend": "down",
       "history": [
         {
@@ -2461,7 +2461,7 @@
         },
         {
           "date": "2026-12-23",
-          "value": -9918
+          "value": -9945
         }
       ]
     },
@@ -2736,8 +2736,8 @@
       "market": "domestic",
       "name": "삼성전자",
       "enName": "Samsung Electronics",
-      "price": 181600,
-      "changePercent": "+1.51",
+      "price": 181900,
+      "changePercent": "+1.68",
       "trend": "up"
     },
     {
@@ -2746,8 +2746,8 @@
       "market": "domestic",
       "name": "SK하이닉스",
       "enName": "SK Hynix",
-      "price": 1184000,
-      "changePercent": "+0.17",
+      "price": 1185000,
+      "changePercent": "+0.25",
       "trend": "up"
     },
     {
@@ -2756,8 +2756,8 @@
       "market": "domestic",
       "name": "현대차",
       "enName": "Hyundai Motor",
-      "price": 316500,
-      "changePercent": "+0.16",
+      "price": 317000,
+      "changePercent": "+0.32",
       "trend": "up"
     },
     {
@@ -2786,8 +2786,8 @@
       "market": "domestic",
       "name": "카카오",
       "enName": "Kakao",
-      "price": 30700,
-      "changePercent": "+0.99",
+      "price": 30650,
+      "changePercent": "+0.82",
       "trend": "up"
     }
   ],
@@ -2819,9 +2819,9 @@
     "detailedAnalysis": "🤖 달러 인베스트 AI 분석\n\n**2026년 12월 23일 한국 외환 및 증시 분석 보고서**\n\n파트A: 원/달러 환율 분석\n현재 원/달러 환율은 1,339.68원을 기록하고 있으며, 정량예측모델이 산출한 향후 1~5거래일 내 환율 상승 확률은 54%로 중립적인 흐름 속에서 완만한 상방 압력을 시사하고 있습니다. 단기적으로",
     "lastAiUpdate": 1798014815756,
     "score": {
-      "upScore": 46.317878654730436,
-      "downScore": 55.15370524419955,
-      "kospiUpScore": 15.727784395563692,
+      "upScore": 46.32201540037533,
+      "downScore": 55.15118397960889,
+      "kospiUpScore": 15.730618976643669,
       "kospiDownScore": 22.279921458463644
     }
   },
@@ -2894,5 +2894,5 @@
     "kospiRecentHitRate": 40,
     "kospiTotal": 70
   },
-  "lastUpdate": "2026. 12. 23. AM 9:13:35"
+  "lastUpdate": "2026. 12. 23. AM 9:18:21"
 }
