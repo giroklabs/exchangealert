@@ -11,6 +11,7 @@ import { fileURLToPath } from 'url';
 import { calcZScore, rollingZScore } from './utils/zscore.js';
 import { calculateEMA } from './utils/ema.js';
 import { isTradingHoliday } from './utils/holidays.js';
+import { runForecastModel, migrateRecordsV2 } from './utils/forecast-model.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -383,6 +384,75 @@ function detectKeyLevels(historyData) {
     return { support, resistance };
 }
 
+// --- 예측 채점 (2026-12-23) ---
+// 예측한 날의 종가(그날 또는 그 전 마지막 거래일)와 그다음 거래일 종가를 일별 종가 파일에서 찾아 채점한다.
+// 예전 방식은 ① 환율 기준값(rateAtPrediction)이 늘 비어 '실제 상승'으로만, ② 코스피는 다음 날 종가가 갱신되기 전에
+// 같은 값을 '다음 날 종가'로 넣어 '실제 하락'으로만 채점돼 적중률이 부풀었다. 매 실행마다 전체를 다시 채점(멱등).
+function readDailyCloses(file) {
+    const candidates = [path.join(__dirname, '..', 'public', 'data', file), path.join(process.cwd(), 'public', 'data', file)];
+    const f = candidates.find(fs.existsSync);
+    if (!f) return [];
+    try {
+        const rows = JSON.parse(fs.readFileSync(f, 'utf8')).data || [];
+        return rows.filter(d => d && d.date && typeof d.close === 'number' && d.close > 0)
+            .map(d => ({ date: String(d.date).slice(0, 10), close: d.close }))
+            .sort((a, b) => a.date.localeCompare(b.date));
+    } catch (e) { return []; }
+}
+
+function scoreAgainst(series, date, pUp, isFinal) {
+    if (pUp === null || pUp === undefined || series.length < 2) return null;
+    let i = -1;
+    for (let k = 0; k < series.length && series[k].date <= date; k++) i = k;
+    if (i < 0 || i + 1 >= series.length) return null;
+    const base = series[i], next = series[i + 1];
+    if (!isFinal(next.date)) return null; // 다음 거래일 종가가 아직 확정 안 됨
+    if (next.close === base.close) return { base: base.close, next: next.close, hit: null };
+    return { base: base.close, next: next.close, hit: (pUp > 50) === (next.close > base.close) };
+}
+
+function scoreTarget(series, target, pUp, isFinal) {
+    if (pUp === null || pUp === undefined || series.length < 2) return null;
+    let i = -1; for (let k = 0; k < series.length && series[k].date < target; k++) i = k;
+    if (i < 0 || i + 1 >= series.length) return null;
+    const base = series[i], next = series[i + 1];
+    if (next.date > target && next.date > todayStr) return null;
+    if (!isFinal(next.date)) return null;
+    if (next.close === base.close) return { base: base.close, next: next.close, hit: null };
+    return { base: base.close, next: next.close, hit: (pUp > 50) === (next.close > base.close) };
+}
+
+function rescorePredictionHistory(records) {
+    if (!Array.isArray(records) || records.length === 0) return records;
+    const fx = readDailyCloses('fx-history-6m.json');
+    const kospi = readDailyCloses('kospi-history-6m.json');
+    const nowKst = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Seoul' }));
+    const afterKospiClose = nowKst.getHours() * 60 + nowKst.getMinutes() >= 15 * 60 + 45;
+    const fxFinal = d => d < todayStr;                                   // 환율 일별 종가는 하루가 지나야 확정
+    const kospiFinal = d => d < todayStr || (d === todayStr && afterKospiClose);
+    let fxN = 0, kN = 0;
+    const fxSeoul = readDailyCloses('fx-seoul-close.json');
+    for (const r of records) {
+        if (r.v === 2) { // 날짜 = 대상 거래일: 직전 마감 → 대상일 마감
+            const f2 = scoreTarget(fxSeoul, r.date, r.predicted?.d1_up, () => true); // 파일에는 확정된 서울 오후 시세만 있음
+            if (f2) { r.rateAtPrediction = f2.base; r.actual_next_close = f2.next; r.hit_d1 = f2.hit; fxN++; }
+            else { r.actual_next_close = null; r.hit_d1 = null; }
+            const k2 = scoreTarget(kospi, r.date, r.kospi_predicted_up, kospiFinal);
+            if (k2) { r.kospiAtPrediction = k2.base; r.kospi_actual_next_close = k2.next; r.kospi_hit_d1 = k2.hit; kN++; }
+            else { r.kospi_actual_next_close = null; r.kospi_hit_d1 = null; }
+            continue;
+        }
+        const f = scoreAgainst(fx, r.date, r.predicted?.d1_up, fxFinal);
+        if (f) { r.rateAtPrediction = f.base; r.actual_next_close = f.next; r.hit_d1 = f.hit; fxN++; }
+        else if (fx.length && r.date >= fx[0].date) { r.actual_next_close = null; r.hit_d1 = null; }
+        const k = scoreAgainst(kospi, r.date, r.kospi_predicted_up, kospiFinal);
+        if (k) { r.kospiAtPrediction = k.base; r.kospi_actual_next_close = k.next; r.kospi_hit_d1 = k.hit; kN++; }
+        else if (kospi.length && r.date >= kospi[0].date) { r.kospi_actual_next_close = null; r.kospi_hit_d1 = null; }
+    }
+    console.log(`📏 [PredHist] 종가 기준 재채점: 환율 ${fxN}건, 코스피 ${kN}건`);
+    return records;
+}
+
 // --- 4단계: 백테스팅 통계 ---
 function calcStreak(evaluated) {
     if (!evaluated || evaluated.length === 0) return '이력 없음';
@@ -675,6 +745,51 @@ async function kisRequest(method, path, headers, params = null) {
  * KIS 시장별 투자자 매매동향 (v15.2 최종 성공 버전)
  * [성공 전략] FID_COND_SCR_DIV_CODE: '20403' 필수
  */
+// --- 지난 실행 결과(마지막 진짜 값) 읽기 (2026-12-23) ---
+// 수집이 실패하면 박아 둔 가짜 값 대신 지난번에 올린 값을 그대로 둔다(날짜가 남아 앱이 '갱신 멈춤'으로 표시).
+let _prevDashboard;
+function prevIndicator(id) {
+    if (_prevDashboard === undefined) {
+        _prevDashboard = null;
+        const f = [path.join(__dirname, '..', 'public', 'data', 'market-dashboard.json'), path.join(process.cwd(), 'public', 'data', 'market-dashboard.json')].find(fs.existsSync);
+        try { if (f) _prevDashboard = JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { _prevDashboard = null; }
+    }
+    return (_prevDashboard?.indicators || []).find(i => i.id === id) || null;
+}
+function prevNewestFirst(id) {
+    const h = prevIndicator(id)?.history;
+    return Array.isArray(h) && h.length ? [...h].reverse().map(d => ({ date: d.date, value: d.value })) : null;
+}
+
+// --- KIS 시장별 투자자매매동향(일별) [국내주식-075] FHPTJ04040000 (2026-12-23) ---
+// 삼성증권 화면 API는 GitHub 실행기(해외 IP)에서 차단 페이지를 돌려줘 4/3부터 멈췄다 → 공식 KIS API로 대체.
+async function fetchInvestorTrendKIS(token) {
+    if (!token) return null;
+    try {
+        const d = todayStr.replace(/-/g, '');
+        const data = await kisRequest("GET", "/uapi/domestic-stock/v1/quotations/inquire-investor-daily-by-market", {
+            "Authorization": `Bearer ${token}`, "appkey": KIS_APP_KEY, "appsecret": KIS_APP_SECRET,
+            "tr_id": "FHPTJ04040000", "custtype": "P"
+        }, {
+            FID_COND_MRKT_DIV_CODE: "U", FID_INPUT_ISCD: "0001", FID_INPUT_DATE_1: d,
+            FID_INPUT_ISCD_1: "KSP", FID_INPUT_DATE_2: d, FID_INPUT_ISCD_2: "0001"
+        });
+        const rows = [data?.output, data?.output1, data?.output2].find(a => Array.isArray(a) && a.length) || [];
+        if (!rows.length) { console.warn(`ℹ️ [KIS] 투자자매매동향 응답 없음: ${data?.error || ''} ${data?.msg_cd || ''} ${data?.msg1 || ''}`); return null; }
+        const toEok = v => Math.round(parseFloat(String(v ?? '0').replace(/,/g, '')) / 100); // 거래대금 백만원 → 억원
+        const series = f => rows.filter(r => r.stck_bsop_date && r[f] !== undefined)
+            .map(r => ({ date: r.stck_bsop_date.replace(/(\d{4})(\d{2})(\d{2})/, '$1-$2-$3'), value: toEok(r[f]) }))
+            .sort((a, b) => b.date.localeCompare(a.date)).slice(0, 30);
+        const out = { foreigner: series('frgn_ntby_tr_pbmn'), institution: series('orgn_ntby_tr_pbmn'), individual: series('prsn_ntby_tr_pbmn') };
+        if (!out.foreigner.length) { console.warn('ℹ️ [KIS] 투자자매매동향: 날짜·금액 칸 없음', Object.keys(rows[0] || {}).slice(0, 12).join(',')); return null; }
+        console.log(`✅ [KIS] KOSPI 수급 ${out.foreigner.length}일 (${out.foreigner[0].date}): 외 ${out.foreigner[0].value} / 기 ${out.institution[0]?.value} / 개 ${out.individual[0]?.value} 억원 (원시 외 ${rows[0].frgn_ntby_tr_pbmn})`);
+        return { ...out, status: 'Confirmed', subState: null, realtimeMsg: '', source: '한국투자증권(KIS)' };
+    } catch (e) {
+        console.error('❌ [KIS] 투자자매매동향 실패:', e.message);
+        return null;
+    }
+}
+
 async function fetchMarketInvestorTrend() {
     // [v16.0 삼성증권 스크래핑 전략] KIS API 대신 삼성증권 내부 API 사용
     const url = 'https://www.samsungpop.com/wts/fidBuilder.do';
@@ -737,7 +852,9 @@ async function fetchMarketInvestorTrend() {
         console.log(`✅ [Samsung-Scrape] KOSPI 수급 데이터 획득: 개 ${result.personal}, 외 ${result.foreigner}, 기 ${result.institution}`);
         
         const mergeHistory = (type, currentVal) => {
-            const hist = [...KOSPI_INVESTOR_HISTORY[type]];
+            const prevId = { foreigner: 'foreigner-net-buy-market', institution: 'institution-net-buy-market', individual: 'individual-net-buy-market' }[type];
+            const cutoff = new Date(Date.now() - 45 * 86400000).toLocaleDateString('en-CA', { timeZone: 'Asia/Seoul' });
+            const hist = (prevNewestFirst(prevId) || []).filter(h => String(h.date) >= cutoff); // 오래 멈췄던 이력은 버림(4월→12월 건너뛰기 방지)
             //  [개선] 주말/공휴일에는 오늘(KST 토/일) 날짜의 새로운 노드를 생성하지 않음
             const day = new Date().getDay(); // 0:일, 6:토
             const isWeekend = (day === 0 || day === 6);
@@ -749,14 +866,14 @@ async function fetchMarketInvestorTrend() {
             } else if (!isWeekend) {
                 hist.unshift({ date: today, value: currentVal });
             }
-            return hist;
+            return hist.slice(0, 30);
         };
 
         return {
             foreigner:   mergeHistory('foreigner', result.foreigner),
             institution: mergeHistory('institution', result.institution),
             individual:  mergeHistory('individual', result.personal),
-            status: 'Confirmed', subState: null, realtimeMsg: ''
+            status: 'Confirmed', subState: null, realtimeMsg: '', source: '삼성증권 실시간'
         };
     } catch (e) {
         console.error('❌ [Samsung-Scrape] 삼성증권 수집 실패:', e.message);
@@ -830,9 +947,7 @@ async function fetchMarketStats(token) {
             "tr_id": "FHKST649100C0",
             "custtype": "P"
         }, {
-            FID_COND_MRKT_DIV_CODE: "J", 
-            FID_INPUT_ISCD: "0000",
-            FID_INPUT_DATE_1: endDate
+            FID_INPUT_DATE_1: endDate // [국내주식-193] 쿼리는 이것 하나
         });
 
         if (data?.output && Array.isArray(data.output) && data.output.length > 0) {
@@ -842,16 +957,18 @@ async function fetchMarketStats(token) {
             const deposits = sortedOutput.map(d => ({
                 date: (d.bsop_date || "").replace(/(\d{4})(\d{2})(\d{2})/, '$1-$2-$3'),
                 // pbmn: 백만원 -> 100으로 나눠서 억원(0.1억 정밀도) 치환
-                value: Math.round(parseFloat(d.cst_marg_amt || d.CST_MARG_AMT || 0) / 100)
+                value: Math.round(parseFloat(String(d.cust_dpmn_amt ?? '0').replace(/,/g, ''))) // 고객예탁금, 이미 억원
             })).filter(d => d.date);
 
             const creditMargin = sortedOutput.map(d => ({
                 date: (d.bsop_date || "").replace(/(\d{4})(\d{2})(\d{2})/, '$1-$2-$3'),
-                value: Math.round(parseFloat(d.marg_cncl_amt || d.MARG_CNCL_AMT || 0) / 100)
+                value: Math.round(parseFloat(String(d.crdt_loan_rmnd ?? '0').replace(/,/g, ''))) // 신용융자잔고, 억원
             })).filter(d => d.date);
 
+            console.log(`✅ [KIS] 증시자금 ${deposits.length}일: 예탁금 ${deposits[0]?.value}억원 (${deposits[0]?.date})`);
             return { deposits, creditMargin };
         }
+        console.warn(`ℹ️ [KIS] 증시자금 응답 없음: ${data?.error || ''} ${data?.msg_cd || ''} ${data?.msg1 || ''}`);
     } catch (e) {
         console.error('❌ KIS 증시자금 수집 에러:', e.message);
     }
@@ -1514,18 +1631,30 @@ async function main() {
 
     const indicators = [];
     const kisToken = await getKisAccessToken();
-    const investorTrend = await fetchMarketInvestorTrend();
+    let investorTrend = await fetchMarketInvestorTrend();
+    if (investorTrend?.status === 'Error') {
+        const kisTrend = await fetchInvestorTrendKIS(kisToken);
+        if (kisTrend) investorTrend = kisTrend;
+        else {
+            const pf = prevNewestFirst('foreigner-net-buy-market'), pi = prevNewestFirst('institution-net-buy-market'), pp = prevNewestFirst('individual-net-buy-market');
+            if (pf && pi && pp) {
+                investorTrend = { ...investorTrend, foreigner: pf, institution: pi, individual: pp, source: prevIndicator('foreigner-net-buy-market')?.source || '지난 수집값' };
+                console.warn(`⚠️ [수급] 모든 출처 실패 → 지난 값 유지 (${pf[0]?.date})`);
+            }
+        }
+    }
     
     // ⚠️ [Disabled] 현재 작동하지 않는 KIS API 들 (FID_DIV_CLS_CODE 등 에러) - 필요시 복구
     // const marketStats = kisToken ? await fetchMarketStats(kisToken) : null;
     // const samsungProvisional = kisToken ? await fetchStockProvisionalTrend(kisToken, "005930") : null;
     // const programTrading = kisToken ? await fetchProgramTrading(kisToken) : null;
     // const bondRates = kisToken ? await fetchBondRates(kisToken) : null;
-    const marketStats = null;
     const samsungProvisional = null;
     const programTrading = null;
     const bondRates = null;
     const freesisDeposits = await fetchFromFreeSIS("STATSCU0100000060BO");
+    // 금투협(FreeSIS)은 GitHub 실행기에서 연결이 막힘 → 실패하면 KIS 증시자금(같은 금투협 자료)으로
+    const marketStats = (!freesisDeposits || freesisDeposits.length === 0) && kisToken ? await fetchMarketStats(kisToken) : null;
     const freesisCreditMargin = await fetchFromFreeSIS("STATSCU0100000070BO");
     
     // 블록별 점수 합산용 (정규화용)
@@ -1877,7 +2006,7 @@ async function main() {
                     TIME: s.date.replace(/-/g, ''),
                     DATA_VALUE: (s.value * 100000000).toString() 
                 }));
-                item.source = 'Yahoo Finance 실시간';
+                item.source = '금융투자협회(KIS 경유)';
                 console.log(`⚡ [KIS] 투자자예탁금 실시간 적용 완료 (${marketStats.deposits[0].value}억원)`);
             }
         }
@@ -1925,10 +2054,15 @@ async function main() {
             // --- 강제 늘여 그리기 폐기 (수집된 데이터만 사용) ---
         } else {
             const fallback = fallbacks[item.id] || { value: '0', trend: 'neutral', history: [] };
-            val = parseFloat(String(fallback.value).replace(/,/g, ''));
-            trend = fallback.trend;
-            displayVal = fallback.value;
-            history = fallback.history;
+            const prev = prevIndicator(item.id);
+            const prevIsReal = prev && Array.isArray(prev.history) && prev.history.length > 0
+                && String(prev.value).replace(/,/g, '') !== String(fallback.value).replace(/,/g, '');
+            const use = prevIsReal ? { value: prev.value, trend: prev.trend || 'neutral', history: prev.history } : fallback;
+            if (prevIsReal) { item.source = prev.source || item.source; console.warn(`⚠️ [Keep] ${item.name}: 수집 실패 → 지난 값 유지 (${prev.history[prev.history.length - 1]?.date})`); }
+            val = parseFloat(String(use.value).replace(/,/g, ''));
+            trend = use.trend;
+            displayVal = use.value;
+            history = use.history;
         }
 
         // --- 고도화 로직 적용 ---
@@ -2118,7 +2252,7 @@ async function main() {
             unit: '억원',
             block: FACTOR_BLOCKS.ASSETS.id,
             impact: 'down',
-            source: '삼성증권 실시간',
+            source: investorTrend?.source || '삼성증권 실시간',
             status: invStatus,
             description: `KOSPI 시장 전체 외국인 실시간 누적 순매수 대금 (단위: 억원)`,
             value: (latest || 0).toLocaleString(),
@@ -2150,7 +2284,7 @@ async function main() {
             unit: '억원',
             block: FACTOR_BLOCKS.ASSETS.id,
             impact: 'down',
-            source: '삼성증권 실시간',
+            source: investorTrend?.source || '삼성증권 실시간',
             status: invStatus,
             description: `KOSPI 시장 전체 기관 실시간 누적 순매수 대금${detailTxt}`,
             value: (latest || 0).toLocaleString(),
@@ -2174,7 +2308,7 @@ async function main() {
             unit: '억원',
             block: FACTOR_BLOCKS.ASSETS.id,
             impact: 'down',
-            source: '삼성증권 실시간',
+            source: investorTrend?.source || '삼성증권 실시간',
             status: invStatus,
             description: `KOSPI 시장 전체 개인 실시간 누적 순매수 대금 (단위: 억원)`,
             value: (latest || 0).toLocaleString(),
@@ -2457,6 +2591,7 @@ async function main() {
         const predFile = fs.existsSync(predHistPath) ? predHistPath : (fs.existsSync(altPath) ? altPath : null);
         if (predFile) {
             predHist = JSON.parse(fs.readFileSync(predFile, 'utf8'));
+            rescorePredictionHistory(predHist.records || []);
             backtest = calcBacktestSummary(predHist.records || []);
             if (backtest) {
                 console.log(`📈 [Backtest Summary] 총 ${backtest.total}일 | 적중률 ${backtest.hitRate}% | 최근5일 ${backtest.recentHitRate}% | ${backtest.streak}`);
@@ -2482,8 +2617,8 @@ async function main() {
     let downScoreFinal = downScore + 0.5;
 
     const total = upScoreFinal + downScoreFinal;
-    const upProb = Math.round((upScoreFinal / total) * 100);
-    const downProb = 100 - upProb;
+    let upProb = Math.round((upScoreFinal / total) * 100);
+    let downProb = 100 - upProb;
 
     // --- KOSPI 점수 정규화 및 확률 산출 ---
     // --- [단기 예측 강화] Regime Switching (국면 전환) 스위치 ---
@@ -2549,8 +2684,8 @@ async function main() {
     let kospiUpProb = rawKospiUpProb;
     if (predHist && predHist.records) {
         const pastKospiProbs = predHist.records
-            .filter(r => r.predicted && r.predicted.kospi_predicted_up !== undefined)
-            .map(r => r.predicted.kospi_predicted_up);
+            .filter(r => r.date !== todayStr && typeof r.kospi_predicted_up === 'number') // 기록은 맨 위 칸에 있음(예전엔 predicted 안에서 찾아 EMA가 안 돌았음)
+            .map(r => r.kospi_predicted_up);
         if (pastKospiProbs.length > 0) {
             const probSeries = [...pastKospiProbs, rawKospiUpProb].slice(-5); // 최근 5일치로 3일 EMA 산출
             const emaProbs = calculateEMA(probSeries, 3);
@@ -2567,7 +2702,7 @@ async function main() {
             kospiUpProb = finalEmaProb;
             
             // --- [Phase 1] 오차 수정 모형 (ECM) 적용 ---
-            const lastRecord = predHist.records.filter(r => r.kospi_actual_next_close !== undefined && r.kospi_actual_next_close !== null).pop();
+            const lastRecord = predHist.records.filter(r => r.kospi_hit_d1 !== null && r.kospi_hit_d1 !== undefined && r.kospi_actual_next_close && r.kospiAtPrediction).pop();
             if (lastRecord && lastRecord.kospi_predicted_up !== undefined && lastRecord.kospiAtPrediction !== undefined) {
                 const predictedUp = lastRecord.kospi_predicted_up;
                 const actualDir = lastRecord.kospi_actual_next_close > lastRecord.kospiAtPrediction ? 100 : 0;
@@ -2584,7 +2719,7 @@ async function main() {
         }
     }
 
-    const kospiDownProb = 100 - kospiUpProb;
+    let kospiDownProb = 100 - kospiUpProb;
     console.log(`📊 [KOSPI Score] Up:${kUp.toFixed(1)}, Down:${kDown.toFixed(1)} → Smoothed Up Prob: ${kospiUpProb}%`);
 
     console.log('🤖 AI 시장 분석 생성 중...');
@@ -2794,6 +2929,22 @@ async function main() {
         console.warn('⚠️ 코스피 기술적 지표 계산 실패 (비치명적):', kospiTechErr.message);
     }
 
+
+    // --- 예측 모델 v2 (2026-12-23): 걸어가기 검증한 로지스틱 모델로 다음 거래일 확률을 바꿔 씀 ---
+    // 옛 점수 모델 값은 로그·5일/20일 칸에만 남김. 자세한 이유는 utils/forecast-model.js 머리말.
+    let modelV2 = null;
+    try { modelV2 = await runForecastModel(path.join(__dirname, '..', 'public', 'data'), { ignoreLock: process.env.FORECAST_IGNORE_LOCK === '1' }) /* FORECAST_IGNORE_LOCK=1: 시험용 */; }
+    catch (mErr) { console.warn('⚠️ [Model v2] 실패(옛 모델 유지):', mErr.message); }
+    if (modelV2 && !modelV2.locked) {
+        if (Number.isFinite(modelV2.fxUp)) {
+            console.log(`🔁 [Model v2] 환율 1일 확률 ${upProb}% → ${modelV2.fxUp}%`);
+            upProb = modelV2.fxUp; downProb = 100 - upProb;
+        }
+        if (Number.isFinite(modelV2.kospiUp)) {
+            console.log(`🔁 [Model v2] 코스피 확률 ${kospiUpProb}% → ${modelV2.kospiUp}%`);
+            kospiUpProb = modelV2.kospiUp; kospiDownProb = 100 - kospiUpProb;
+        }
+    }
 
     let aiAnalysis = "";
     let lastAiUpdate = null;
@@ -3171,8 +3322,8 @@ async function main() {
             const predHistPath = path.join(__dirname, '..', 'public', 'data', 'prediction-history.json');
             if (fs.existsSync(predHistPath)) {
                 const histData = JSON.parse(fs.readFileSync(predHistPath, 'utf8'));
-                const lastFxRecord = (histData.records || []).filter(r => r.actual_next_close !== undefined && r.actual_next_close !== null).pop();
-                if (lastFxRecord && lastFxRecord.predicted && lastFxRecord.predicted.d1_up !== undefined && lastFxRecord.rateAtPrediction !== undefined) {
+                const lastFxRecord = (histData.records || []).filter(r => r.hit_d1 !== null && r.hit_d1 !== undefined && r.actual_next_close && r.rateAtPrediction).pop();
+                if (lastFxRecord && lastFxRecord.predicted && lastFxRecord.predicted.d1_up !== undefined && lastFxRecord.rateAtPrediction) {
                     const predictedUp = lastFxRecord.predicted.d1_up;
                     const actualDir = lastFxRecord.actual_next_close > lastFxRecord.rateAtPrediction ? 100 : 0;
                     const error = actualDir - predictedUp;
@@ -3206,6 +3357,7 @@ async function main() {
             d20: { ...calcProb(techUp, techDown, macroUp, macroDown, ecosUp, ecosDown, { tech: 0.1, macro: 0.45, ecos: 0.45, isD1: false }), basis: 'ECOS+경상·외환중심' }
         };
         console.log(`📊 [Timeframe] 1일: 상승${timeframes.d1.upProb}% | 5일: 상승${timeframes.d5.upProb}% | 20일: 상승${timeframes.d20.upProb}%`);
+        if (modelV2 && !modelV2.locked && Number.isFinite(modelV2.fxUp) && timeframes?.d1) timeframes.d1 = { ...timeframes.d1, upProb: modelV2.fxUp, downProb: 100 - modelV2.fxUp, basis: `model-v2-${modelV2.fxMode}` };
     } catch (tfErr) {
         console.warn('⚠️ 타임프레임 예측 계산 실패 (비치명적):', tfErr.message);
     }
@@ -3316,40 +3468,7 @@ async function main() {
         const todayStrHist = todayStr;
         const currentRate = closes => closes && closes.length > 0 ? closes[0] : null;
 
-        // 전일 레코드에 실제 종가 채우기 (환율 + 코스피)
-        const prevRecord = predHist.records.find(r => r.date !== todayStr && r.actual_next_close === null);
-        if (prevRecord) {
-            const fxHistFile2 = fs.existsSync(path.join(__dirname, '..', 'public', 'data', 'fx-history-6m.json'))
-                ? path.join(__dirname, '..', 'public', 'data', 'fx-history-6m.json')
-                : path.join(process.cwd(), 'public', 'data', 'fx-history-6m.json');
-            if (fs.existsSync(fxHistFile2)) {
-                const fxH = JSON.parse(fs.readFileSync(fxHistFile2, 'utf8'));
-                const todayClose = fxH.data[0]?.close || null;
-                if (todayClose) {
-                    prevRecord.actual_next_close = todayClose;
-                    const predicted_up = prevRecord.predicted?.d1_up > 50;
-                    const actual_up = todayClose > prevRecord.rateAtPrediction;
-                    prevRecord.hit_d1 = predicted_up === actual_up;
-                    console.log(`📈 [PredHist] 전일 적중률 업데이트: ${prevRecord.date} → hit_d1=${prevRecord.hit_d1}`);
-                }
-            }
-
-            // 코스피 적중률 업데이트
-            const kospiHistFile2 = fs.existsSync(path.join(__dirname, '..', 'public', 'data', 'kospi-history-6m.json'))
-                ? path.join(__dirname, '..', 'public', 'data', 'kospi-history-6m.json')
-                : path.join(process.cwd(), 'public', 'data', 'kospi-history-6m.json');
-            if (prevRecord.kospi_predicted_up !== null && prevRecord.kospi_predicted_up !== undefined && fs.existsSync(kospiHistFile2)) {
-                const kospiH = JSON.parse(fs.readFileSync(kospiHistFile2, 'utf8'));
-                const todayKospiClose = kospiH.data[0]?.close || null;
-                if (todayKospiClose && prevRecord.kospiAtPrediction) {
-                    prevRecord.kospi_actual_next_close = todayKospiClose;
-                    const kospi_pred_up = prevRecord.kospi_predicted_up > 50;
-                    const kospi_actual_up = todayKospiClose > prevRecord.kospiAtPrediction;
-                    prevRecord.kospi_hit_d1 = kospi_pred_up === kospi_actual_up;
-                    console.log(`📊 [PredHist] 코스피 적중률 업데이트: ${prevRecord.date} → kospi_hit_d1=${prevRecord.kospi_hit_d1}`);
-                }
-            }
-        }
+        // 지난 레코드 채점: 일별 종가 파일 기준으로 전체 다시 채점(아래에서 오늘 레코드 추가 후 한 번 더)
 
         // 코스피 현재 지수 저장
         const kospiHistFile3 = fs.existsSync(path.join(__dirname, '..', 'public', 'data', 'kospi-history-6m.json'))
@@ -3363,41 +3482,45 @@ async function main() {
         const isWeekendPred = (dayPred === 0 || dayPred === 6);
 
         const usdkrwInd = indicators.find(i => i.id.toLowerCase() === 'usdkrw' || i.id === '미국 달러');
-        const todayRate = usdkrwInd && usdkrwInd.value !== null ? parseFloat(usdkrwInd.value) : null;
+        const fxDailyLatest = readDailyCloses('fx-history-6m.json').slice(-1)[0]?.close ?? null;
+        const todayRate = usdkrwInd && usdkrwInd.value !== null ? parseFloat(usdkrwInd.value) : fxDailyLatest; // 'usdkrw' 지표는 없음 → 일별 종가
 
-        // 오늘 레코드 조회 및 추가/업데이트 로직
-        const existingRecordIndex = predHist.records.findIndex(r => r.date === todayStr);
-        if (!isWeekendPred) {
-            const newRecord = {
-                date: todayStr,
+        // v2(2026-12-23): 기록 날짜 = 예측 대상 거래일. 대상일 09:00(KST)까지만 덮어쓰고 그 뒤엔 고정.
+        try {
+            const kd = readDailyCloses('kospi-history-6m.json').map(d => d.date);
+            predHist.records = migrateRecordsV2(predHist.records, kd);
+        } catch (mgErr) { console.warn('⚠️ [PredHist] v2 옮기기 실패:', mgErr.message); }
+        if (modelV2 && !modelV2.locked && modelV2.target && (Number.isFinite(modelV2.fxUp) || Number.isFinite(modelV2.kospiUp))) {
+            const target = modelV2.target;
+            const idx = predHist.records.findIndex(r => r.date === target);
+            const old = idx !== -1 ? predHist.records[idx] : null;
+            const rec = {
+                ...(old || {}),
+                date: target, v: 2, madeOn: todayStr, model: `v2 환율:${modelV2.fxMode} 코스피:${modelV2.kospiMode}`,
+                // 앱 상태 표시용: morning = 미국 장 반영 완료, evening = 미국 장 마감 전
+                kospi_mode: Number.isFinite(modelV2.kospiUp) ? modelV2.kospiMode : (old?.kospi_mode ?? null),
+                fx_mode: Number.isFinite(modelV2.fxUp) ? modelV2.fxMode : (old?.fx_mode ?? null),
+                updatedAt: new Date().toISOString(),
                 predicted: {
-                    d1_up: timeframes?.d1?.upProb || upProb,
+                    d1_up: Number.isFinite(modelV2.fxUp) ? modelV2.fxUp : (old?.predicted?.d1_up ?? upProb),
                     d5_up: timeframes?.d5?.upProb || upProb,
                     d20_up: timeframes?.d20?.upProb || upProb,
                     overall_up: upProb
                 },
-                actual_next_close: null,
-                hit_d1: null,
-                rateAtPrediction: todayRate,
-                kospi_predicted_up: kospiUpProb,
-                kospi_actual_next_close: null,
-                kospi_hit_d1: null,
-                kospiAtPrediction: todayKospi,
-                aiAnalysis: aiAnalysis || null
+                kospi_predicted_up: Number.isFinite(modelV2.kospiUp) ? modelV2.kospiUp : (old?.kospi_predicted_up ?? kospiUpProb),
+                actual_next_close: old?.actual_next_close ?? null, hit_d1: old?.hit_d1 ?? null,
+                rateAtPrediction: old?.rateAtPrediction ?? todayRate,
+                kospi_actual_next_close: old?.kospi_actual_next_close ?? null, kospi_hit_d1: old?.kospi_hit_d1 ?? null,
+                kospiAtPrediction: old?.kospiAtPrediction ?? todayKospi,
+                aiAnalysis: aiAnalysis || old?.aiAnalysis || null
             };
-
-            if (existingRecordIndex !== -1) {
-                // 이미 당일 기록이 있다면 최신 데이터로 실시간 덮어쓰기 (업데이트)
-                predHist.records[existingRecordIndex].predicted = newRecord.predicted;
-                predHist.records[existingRecordIndex].kospi_predicted_up = newRecord.kospi_predicted_up;
-                predHist.records[existingRecordIndex].rateAtPrediction = newRecord.rateAtPrediction;
-                predHist.records[existingRecordIndex].kospiAtPrediction = newRecord.kospiAtPrediction;
-                predHist.records[existingRecordIndex].aiAnalysis = newRecord.aiAnalysis;
-            } else {
-                // 기록이 없으면 신규 추가
-                predHist.records.push(newRecord);
-            }
+            if (idx !== -1) predHist.records[idx] = rec; else predHist.records.push(rec);
+            predHist.records.sort((x, y) => x.date.localeCompare(y.date));
+            console.log(`📝 [PredHist] ${target} 예측 갱신: 환율 ${rec.predicted.d1_up}% · 코스피 ${rec.kospi_predicted_up}%`);
+        } else if (modelV2?.locked) {
+            console.log(`🔒 [PredHist] ${modelV2.target} 장중 — 예측 고정(갱신 안 함)`);
         }
+        rescorePredictionHistory(predHist.records);
         // 최대 90일치만 보관
         predHist.records = predHist.records.slice(-90);
         fs.writeFileSync(predHistPath, JSON.stringify(predHist, null, 2), 'utf8');
