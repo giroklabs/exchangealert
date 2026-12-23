@@ -258,8 +258,8 @@ private fun AlertSettingsCard(c: CurrencyType, state: ExchangeViewModel.UiState,
                 checked = settings.isEnabled,
                 onCheckedChange = { on ->
                     var s = settings.copy(isEnabled = on)
-                    // 처음 켤 때는 지금 환율을 기준값으로
-                    if (on && c !in alerts) state.rates[c]?.value?.let { s = s.copy(threshold = Math.round(it).toDouble()) }
+                    // 처음 켤 때는 지금 환율에서 조금 떨어진 값을 기준값으로
+                    if (on && c !in alerts) state.rates[c]?.value?.let { s = s.copy(threshold = AlertLogic.suggestedThreshold(it, s.thresholdType)) }
                     update(c, s)
                     if (on) askPermission()
                 },
@@ -270,13 +270,17 @@ private fun AlertSettingsCard(c: CurrencyType, state: ExchangeViewModel.UiState,
             Column(Modifier.padding(top = 12.dp)) {
                 Text("알림 타입", fontSize = 15.sp)
                 Spacer(Modifier.height(8.dp))
-                Segmented(ThresholdType.entries, settings.thresholdType, { it.raw }, { update(c, settings.copy(thresholdType = it)) })
+                Segmented(ThresholdType.entries, settings.thresholdType, { it.raw }, { update(c, AlertLogic.withType(settings, it, state.rates[c]?.value)) })
                 Spacer(Modifier.height(8.dp))
                 Text(settings.thresholdType.description, fontSize = 12.sp, color = AppColors.secondary())
                 Spacer(Modifier.height(12.dp))
                 Text(c.quoteUnitLabel?.let { "기준값 (원, $it)" } ?: "기준값 (원)", fontSize = 15.sp)
                 Spacer(Modifier.height(8.dp))
                 ThresholdField(settings.threshold) { v -> if (v != settings.threshold) update(c, settings.copy(threshold = v)) }
+                if (state.rates[c]?.value?.let { AlertLogic.evaluate(settings, it).first } == true) {
+                    Spacer(Modifier.height(8.dp))
+                    Text("지금 환율이 이미 기준값에 닿아 있어요. 벗어났다가 다시 닿으면 알려 드려요.", fontSize = 12.sp, color = AppColors.secondary())
+                }
             }
         }
     }

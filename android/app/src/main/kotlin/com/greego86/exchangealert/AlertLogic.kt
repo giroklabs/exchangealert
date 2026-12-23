@@ -33,6 +33,29 @@ object AlertLogic {
         return (rate >= upper || rate <= lower) to (rate < upper * (1 - REARM_MARGIN) && rate > lower * (1 + REARM_MARGIN))
     }
 
+    /** 처음 켤 때 넣는 기준값과 지금 환율의 거리. 달러면 10원쯤 */
+    const val SUGGEST_MARGIN = 0.0075
+
+    /**
+     * 처음 켜거나 타입만 바꿀 때 넣어 줄 기준값. 지금 환율을 그대로 넣으면 이미 조건을 넘은 상태라 알림이 오지 않는다(2026-12-23).
+     * 상한선은 조금 위, 하한선은 조금 아래, 변동은 지금 환율.
+     */
+    fun suggestedThreshold(rate: Double, type: ThresholdType): Double {
+        val raw = when (type) {
+            ThresholdType.UPPER -> rate * (1 + SUGGEST_MARGIN)
+            ThresholdType.LOWER -> rate * (1 - SUGGEST_MARGIN)
+            ThresholdType.BOTH3, ThresholdType.BOTH5 -> rate
+        }
+        val unit = if (rate >= 100) 1.0 else if (rate >= 10) 10.0 else 100.0
+        return Math.round(raw * unit) / unit
+    }
+
+    /** 타입을 바꾼 설정. 기준값을 손대지 않았을 때만 새 타입에 맞는 값으로 바꾸고, 직접 넣은 값은 지킨다 */
+    fun withType(s: AlertSettings, type: ThresholdType, rate: Double?): AlertSettings {
+        val untouched = rate != null && s.threshold == suggestedThreshold(rate, s.thresholdType)
+        return s.copy(thresholdType = type, threshold = if (untouched) suggestedThreshold(rate!!, type) else s.threshold)
+    }
+
     /**
      * 조건을 처음 넘는 순간에만 true. 돌려준 새 상태를 저장한다.
      * 처음 확인(저장된 상태 없음)은 현재 상태만 기록하고 알리지 않는다 — 이미 넘은 사용자에게 몰리지 않게.

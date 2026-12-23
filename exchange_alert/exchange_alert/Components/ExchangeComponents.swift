@@ -191,6 +191,10 @@ struct AlertSettingsCard: View {
         exchangeManager.currencyAlertSettings.settings[currency] ?? AlertSettings.default
     }
     
+    private var currentRate: Double? {
+        exchangeManager.exchangeRates[currency]?.dealBasR.flatMap(parsePositive)
+    }
+    
     /// 글자마다 저장하면 입력 중간값(예: 1)이 서버에 기준값으로 올라간다. 입력을 마친 값만 저장한다.
     private func commitThreshold() {
         guard let value = parsePositive(thresholdText) else {
@@ -236,9 +240,8 @@ struct AlertSettingsCard: View {
                             updatedSettings.isEnabled = newValue
                             let isFirstSetup = exchangeManager.currencyAlertSettings.settings[currency] == nil
                             if newValue && isFirstSetup,
-                               let rateText = exchangeManager.exchangeRates[currency]?.dealBasR,
-                               let currentRate = parsePositive(rateText) {
-                                updatedSettings.threshold = currentRate.rounded()
+                               let currentRate {
+                                updatedSettings.threshold = AlertSettings.suggestedThreshold(rate: currentRate, type: updatedSettings.thresholdType)
                             }
                             exchangeManager.updateAlertSettings(updatedSettings, for: currency)
                         }
@@ -256,9 +259,7 @@ struct AlertSettingsCard: View {
                             Picker("알림 타입", selection: Binding(
                                 get: { settings.thresholdType },
                                 set: { newValue in
-                                    var updatedSettings = settings
-                                    updatedSettings.thresholdType = newValue
-                                    exchangeManager.updateAlertSettings(updatedSettings, for: currency)
+                                    exchangeManager.updateAlertSettings(settings.changingType(to: newValue, rate: currentRate), for: currency)
                                 }
                             )) {
                                 ForEach(ThresholdType.allCases, id: \.self) { type in
@@ -316,9 +317,14 @@ struct AlertSettingsCard: View {
                                 }
                             }
                             .animation(AnimationHelper.quick, value: isThresholdFocused)
+                            
+                            if let currentRate, AlertTriggerGate.evaluate(settings: settings, rate: currentRate).met {
+                                Text("지금 환율이 이미 기준값에 닿아 있어요. 벗어났다가 다시 닿으면 알려 드려요.")
+                                    .font(AppTheme.captionFont)
+                                    .foregroundColor(.secondary)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
                         }
-                        
-                        
                     }
                     .transition(.opacity.combined(with: .move(edge: .top)))
                 }

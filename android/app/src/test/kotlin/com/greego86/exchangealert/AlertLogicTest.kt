@@ -58,6 +58,26 @@ class AlertLogicTest {
         assertEquals("2026-12-01", ExchangeRate.noticeDate(text))
     }
 
+    @Test fun suggestedThresholdIsNotAlreadyMet() {
+        for (rate in listOf(1338.20, 1562.7, 824.49, 191.5, 100.49, 100.99, 39.02, 10.01, 9.99, 8.14, 7.99)) {
+            for (type in ThresholdType.entries) {
+                val s = AlertSettings(true, AlertLogic.suggestedThreshold(rate, type), type)
+                assertFalse("$rate $type ${s.threshold}", AlertLogic.evaluate(s, rate).first)
+            }
+        }
+        assertEquals(1348.0, AlertLogic.suggestedThreshold(1338.20, ThresholdType.UPPER), 1e-9)
+        assertEquals(1328.0, AlertLogic.suggestedThreshold(1338.20, ThresholdType.LOWER), 1e-9)
+    }
+
+    @Test fun changingTypeKeepsTypedThreshold() {
+        val auto = AlertSettings(true, 1348.0, ThresholdType.UPPER)
+        assertEquals(1328.0, AlertLogic.withType(auto, ThresholdType.LOWER, 1338.20).threshold, 1e-9)
+        assertEquals(1338.0, AlertLogic.withType(auto, ThresholdType.BOTH3, 1338.20).threshold, 1e-9)
+        val typed = auto.copy(threshold = 1400.0)
+        assertEquals(1400.0, AlertLogic.withType(typed, ThresholdType.LOWER, 1338.20).threshold, 1e-9)
+        assertEquals(1348.0, AlertLogic.withType(auto, ThresholdType.LOWER, null).threshold, 1e-9)
+    }
+
     @Test fun statsAndPartialSell() {
         val a = FXInvestment(id = "a", date = "2026.11.1.", usdAmount = 100.0, buyRate = 1300.0)
         var list = listOf(a)

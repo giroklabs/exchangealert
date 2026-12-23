@@ -51,7 +51,7 @@ enum AlertTriggerGate {
         return Date().timeIntervalSince(lastPush) < serverPushWindow
     }
 
-    private static func evaluate(settings: AlertSettings, rate: Double) -> (met: Bool, cleared: Bool) {
+    static func evaluate(settings: AlertSettings, rate: Double) -> (met: Bool, cleared: Bool) {
         let threshold = settings.threshold
         switch settings.thresholdType {
         case .upper:
@@ -72,5 +72,34 @@ enum AlertTriggerGate {
             rate >= upper || rate <= lower,
             rate < upper * (1 - rearmMargin) && rate > lower * (1 + rearmMargin)
         )
+    }
+}
+
+// MARK: - 기준값 제안 (안드로이드 AlertLogic.suggestedThreshold·withType과 같은 규칙)
+extension AlertSettings {
+    /// 처음 켤 때 넣는 기준값과 지금 환율의 거리. 달러면 10원쯤
+    private static let suggestMargin = 0.0075
+
+    /// 지금 환율을 그대로 넣으면 이미 조건을 넘은 상태라 알림이 오지 않는다(2026-12-23).
+    /// 상한선은 조금 위, 하한선은 조금 아래, 변동은 지금 환율.
+    static func suggestedThreshold(rate: Double, type: ThresholdType) -> Double {
+        let raw: Double
+        switch type {
+        case .upper: raw = rate * (1 + suggestMargin)
+        case .lower: raw = rate * (1 - suggestMargin)
+        case .both3, .both: raw = rate
+        }
+        let unit: Double = rate >= 100 ? 1 : (rate >= 10 ? 10 : 100)
+        return (raw * unit).rounded() / unit
+    }
+
+    /// 기준값을 손대지 않았을 때만 새 타입에 맞는 값으로 바꾸고, 직접 넣은 값은 지킨다
+    func changingType(to type: ThresholdType, rate: Double?) -> AlertSettings {
+        var changed = self
+        changed.thresholdType = type
+        if let rate, threshold == Self.suggestedThreshold(rate: rate, type: thresholdType) {
+            changed.threshold = Self.suggestedThreshold(rate: rate, type: type)
+        }
+        return changed
     }
 }
