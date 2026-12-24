@@ -126,11 +126,11 @@
       "realtimeSymbol": "^TNX",
       "fredId": "GS10",
       "isRealtime": true,
-      "value": "5.03",
+      "value": "5.028",
       "diff": 0,
       "diffPercent": 0,
-      "trend": "neutral",
-      "realizedImpact": "neutral",
+      "trend": "down",
+      "realizedImpact": "down",
       "history": [
         {
           "date": "2026-12-11",
@@ -2794,14 +2794,14 @@
   "forecast": {
     "sentiment": "환율 하락 우세",
     "kospiSentiment": "코스피 상승 우세",
-    "upProb": 35,
-    "downProb": 65,
+    "upProb": 37,
+    "downProb": 63,
     "kospiUpProb": 56,
     "kospiDownProb": 44,
     "timeframes": {
       "d1": {
-        "upProb": 35,
-        "downProb": 65,
+        "upProb": 37,
+        "downProb": 63,
         "basis": "model-v2-evening"
       },
       "d5": {
@@ -2820,8 +2820,8 @@
     "lastAiUpdate": 1798130889290,
     "score": {
       "upScore": 50.6209608141031,
-      "downScore": 57.640844720627385,
-      "kospiUpScore": 18.83501769149844,
+      "downScore": 58.554516115470605,
+      "kospiUpScore": 20.507660463665204,
       "kospiDownScore": 19.228843748584083
     }
   },
@@ -2902,5 +2902,5 @@
     "kospiRecentHitRate": 40,
     "kospiTotal": 71
   },
-  "lastUpdate": "2026. 12. 24. PM 7:38:32"
+  "lastUpdate": "2026. 12. 24. PM 8:03:55"
 }
