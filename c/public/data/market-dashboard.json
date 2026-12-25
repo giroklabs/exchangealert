@@ -2792,16 +2792,16 @@
     }
   ],
   "forecast": {
-    "sentiment": "환율 상승 우세",
+    "sentiment": "환율 하락 우세",
     "kospiSentiment": "코스피 상승 우세",
-    "upProb": 61,
-    "downProb": 39,
+    "upProb": 29,
+    "downProb": 71,
     "kospiUpProb": 56,
     "kospiDownProb": 44,
     "timeframes": {
       "d1": {
-        "upProb": 61,
-        "downProb": 39,
+        "upProb": 29,
+        "downProb": 71,
         "basis": "model-v2-evening"
       },
       "d5": {
@@ -2902,5 +2902,5 @@
     "kospiRecentHitRate": 40,
     "kospiTotal": 71
   },
-  "lastUpdate": "2026. 12. 25. PM 7:53:39"
+  "lastUpdate": "2026. 12. 25. PM 8:08:17"
 }
