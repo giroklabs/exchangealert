@@ -2063,7 +2063,7 @@
       "block": "assets",
       "impact": "down",
       "source": "한국투자증권(KIS)",
-      "status": "Error",
+      "status": "Confirmed",
       "description": "KOSPI 시장 전체 외국인 실시간 누적 순매수 대금 (단위: 억원)",
       "value": "-3,987",
       "diff": -4193,
@@ -2200,7 +2200,7 @@
       "block": "assets",
       "impact": "down",
       "source": "한국투자증권(KIS)",
-      "status": "Error",
+      "status": "Confirmed",
       "description": "KOSPI 시장 전체 기관 실시간 누적 순매수 대금",
       "value": "15,564",
       "diff": 6003,
@@ -2336,7 +2336,7 @@
       "block": "assets",
       "impact": "down",
       "source": "한국투자증권(KIS)",
-      "status": "Error",
+      "status": "Confirmed",
       "description": "KOSPI 시장 전체 개인 실시간 누적 순매수 대금 (단위: 억원)",
       "value": "-12,012",
       "diff": -1968,
@@ -2794,14 +2794,14 @@
   "forecast": {
     "sentiment": "환율 하락 우세",
     "kospiSentiment": "코스피 상승 우세",
-    "upProb": 37,
-    "downProb": 63,
-    "kospiUpProb": 56,
-    "kospiDownProb": 44,
+    "upProb": 36,
+    "downProb": 64,
+    "kospiUpProb": 61,
+    "kospiDownProb": 39,
     "timeframes": {
       "d1": {
-        "upProb": 37,
-        "downProb": 63,
+        "upProb": 36,
+        "downProb": 64,
         "basis": "model-v2-morning"
       },
       "d5": {
@@ -2902,5 +2902,5 @@
     "kospiRecentHitRate": 40,
     "kospiTotal": 71
   },
-  "lastUpdate": "2026. 12. 25. AM 12:57:55"
+  "lastUpdate": "2026. 12. 25. AM 1:03:43"
 }
