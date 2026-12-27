@@ -1237,6 +1237,8 @@
       "description": "증시 대기 자금, 투자 심리 지표",
       "transform": "wonToEok",
       "value": "880,554",
+      "diff": -5175,
+      "diffPercent": -0.58,
       "trend": "down",
       "realizedImpact": "up",
       "history": [
@@ -1640,13 +1642,428 @@
       ]
     },
     {
+      "id": "credit-margin",
+      "name": "신용융자잔고",
+      "unit": "억원",
+      "block": "risk",
+      "impact": "up",
+      "source": "FreeSIS",
+      "description": "개인 부채 매수 규모, 급증 시 반대매매 리스크",
+      "value": "260,372",
+      "diff": 1014,
+      "diffPercent": 0.39,
+      "trend": "up",
+      "history": [
+        {
+          "date": "2026-07-30",
+          "value": 321531
+        },
+        {
+          "date": "2026-07-31",
+          "value": 289350
+        },
+        {
+          "date": "2026-08-03",
+          "value": 274439
+        },
+        {
+          "date": "2026-08-04",
+          "value": 274038
+        },
+        {
+          "date": "2026-08-05",
+          "value": 284180
+        },
+        {
+          "date": "2026-08-06",
+          "value": 287940
+        },
+        {
+          "date": "2026-08-07",
+          "value": 292304
+        },
+        {
+          "date": "2026-08-10",
+          "value": 300238
+        },
+        {
+          "date": "2026-08-11",
+          "value": 300387
+        },
+        {
+          "date": "2026-08-12",
+          "value": 304188
+        },
+        {
+          "date": "2026-08-13",
+          "value": 309263
+        },
+        {
+          "date": "2026-08-14",
+          "value": 308675
+        },
+        {
+          "date": "2026-08-18",
+          "value": 311045
+        },
+        {
+          "date": "2026-08-19",
+          "value": 313120
+        },
+        {
+          "date": "2026-08-20",
+          "value": 318939
+        },
+        {
+          "date": "2026-08-21",
+          "value": 324163
+        },
+        {
+          "date": "2026-08-24",
+          "value": 326282
+        },
+        {
+          "date": "2026-08-25",
+          "value": 328483
+        },
+        {
+          "date": "2026-08-26",
+          "value": 331024
+        },
+        {
+          "date": "2026-08-27",
+          "value": 333290
+        },
+        {
+          "date": "2026-08-28",
+          "value": 333380
+        },
+        {
+          "date": "2026-08-31",
+          "value": 332527
+        },
+        {
+          "date": "2026-09-01",
+          "value": 334302
+        },
+        {
+          "date": "2026-09-02",
+          "value": 334404
+        },
+        {
+          "date": "2026-09-03",
+          "value": 335420
+        },
+        {
+          "date": "2026-09-04",
+          "value": 335958
+        },
+        {
+          "date": "2026-09-07",
+          "value": 331903
+        },
+        {
+          "date": "2026-09-08",
+          "value": 327387
+        },
+        {
+          "date": "2026-09-09",
+          "value": 324092
+        },
+        {
+          "date": "2026-09-10",
+          "value": 323599
+        },
+        {
+          "date": "2026-09-11",
+          "value": 322649
+        },
+        {
+          "date": "2026-09-14",
+          "value": 326231
+        },
+        {
+          "date": "2026-09-15",
+          "value": 328320
+        },
+        {
+          "date": "2026-09-16",
+          "value": 330735
+        },
+        {
+          "date": "2026-09-17",
+          "value": 330730
+        },
+        {
+          "date": "2026-09-18",
+          "value": 329146
+        },
+        {
+          "date": "2026-09-21",
+          "value": 330555
+        },
+        {
+          "date": "2026-09-22",
+          "value": 328192
+        },
+        {
+          "date": "2026-09-23",
+          "value": 327764
+        },
+        {
+          "date": "2026-09-28",
+          "value": 328582
+        },
+        {
+          "date": "2026-09-29",
+          "value": 329200
+        },
+        {
+          "date": "2026-09-30",
+          "value": 333901
+        },
+        {
+          "date": "2026-10-01",
+          "value": 334808
+        },
+        {
+          "date": "2026-10-02",
+          "value": 336282
+        },
+        {
+          "date": "2026-10-06",
+          "value": 335591
+        },
+        {
+          "date": "2026-10-07",
+          "value": 335167
+        },
+        {
+          "date": "2026-10-08",
+          "value": 338113
+        },
+        {
+          "date": "2026-10-12",
+          "value": 342887
+        },
+        {
+          "date": "2026-10-13",
+          "value": 342529
+        },
+        {
+          "date": "2026-10-14",
+          "value": 337057
+        },
+        {
+          "date": "2026-10-15",
+          "value": 327499
+        },
+        {
+          "date": "2026-10-16",
+          "value": 322528
+        },
+        {
+          "date": "2026-10-19",
+          "value": 311083
+        },
+        {
+          "date": "2026-10-20",
+          "value": 305139
+        },
+        {
+          "date": "2026-10-21",
+          "value": 302710
+        },
+        {
+          "date": "2026-10-22",
+          "value": 303633
+        },
+        {
+          "date": "2026-10-23",
+          "value": 301522
+        },
+        {
+          "date": "2026-10-26",
+          "value": 300677
+        },
+        {
+          "date": "2026-10-27",
+          "value": 296372
+        },
+        {
+          "date": "2026-10-28",
+          "value": 293290
+        },
+        {
+          "date": "2026-10-29",
+          "value": 290886
+        },
+        {
+          "date": "2026-10-30",
+          "value": 290664
+        },
+        {
+          "date": "2026-11-02",
+          "value": 292160
+        },
+        {
+          "date": "2026-11-03",
+          "value": 289502
+        },
+        {
+          "date": "2026-11-04",
+          "value": 286446
+        },
+        {
+          "date": "2026-11-05",
+          "value": 287715
+        },
+        {
+          "date": "2026-11-06",
+          "value": 283856
+        },
+        {
+          "date": "2026-11-09",
+          "value": 280705
+        },
+        {
+          "date": "2026-11-10",
+          "value": 265494
+        },
+        {
+          "date": "2026-11-11",
+          "value": 259285
+        },
+        {
+          "date": "2026-11-12",
+          "value": 257729
+        },
+        {
+          "date": "2026-11-13",
+          "value": 260005
+        },
+        {
+          "date": "2026-11-16",
+          "value": 262588
+        },
+        {
+          "date": "2026-11-17",
+          "value": 263339
+        },
+        {
+          "date": "2026-11-18",
+          "value": 262664
+        },
+        {
+          "date": "2026-11-19",
+          "value": 260833
+        },
+        {
+          "date": "2026-11-20",
+          "value": 259579
+        },
+        {
+          "date": "2026-11-23",
+          "value": 259427
+        },
+        {
+          "date": "2026-11-24",
+          "value": 258777
+        },
+        {
+          "date": "2026-11-25",
+          "value": 254123
+        },
+        {
+          "date": "2026-11-26",
+          "value": 250435
+        },
+        {
+          "date": "2026-11-27",
+          "value": 249891
+        },
+        {
+          "date": "2026-11-30",
+          "value": 247624
+        },
+        {
+          "date": "2026-12-01",
+          "value": 245376
+        },
+        {
+          "date": "2026-12-02",
+          "value": 245107
+        },
+        {
+          "date": "2026-12-03",
+          "value": 245676
+        },
+        {
+          "date": "2026-12-04",
+          "value": 246078
+        },
+        {
+          "date": "2026-12-07",
+          "value": 246115
+        },
+        {
+          "date": "2026-12-08",
+          "value": 248461
+        },
+        {
+          "date": "2026-12-09",
+          "value": 249072
+        },
+        {
+          "date": "2026-12-10",
+          "value": 249821
+        },
+        {
+          "date": "2026-12-11",
+          "value": 251732
+        },
+        {
+          "date": "2026-12-14",
+          "value": 252651
+        },
+        {
+          "date": "2026-12-15",
+          "value": 253944
+        },
+        {
+          "date": "2026-12-16",
+          "value": 254274
+        },
+        {
+          "date": "2026-12-17",
+          "value": 257255
+        },
+        {
+          "date": "2026-12-18",
+          "value": 258357
+        },
+        {
+          "date": "2026-12-21",
+          "value": 258497
+        },
+        {
+          "date": "2026-12-22",
+          "value": 259358
+        },
+        {
+          "date": "2026-12-23",
+          "value": 260372
+        }
+      ]
+    },
+    {
       "id": "foreigner-net-buy-market",
       "name": "KOSPI 외국인 (실시간)",
       "unit": "억원",
       "block": "assets",
       "impact": "down",
       "source": "한국투자증권(KIS)",
-      "status": "Error",
+      "status": "Confirmed",
       "description": "KOSPI 시장 전체 외국인 실시간 누적 순매수 대금 (단위: 억원)",
       "value": "-3,987",
       "diff": -4193,
@@ -1783,7 +2200,7 @@
       "block": "assets",
       "impact": "down",
       "source": "한국투자증권(KIS)",
-      "status": "Error",
+      "status": "Confirmed",
       "description": "KOSPI 시장 전체 기관 실시간 누적 순매수 대금",
       "value": "15,564",
       "diff": 6003,
@@ -1919,7 +2336,7 @@
       "block": "assets",
       "impact": "down",
       "source": "한국투자증권(KIS)",
-      "status": "Error",
+      "status": "Confirmed",
       "description": "KOSPI 시장 전체 개인 실시간 누적 순매수 대금 (단위: 억원)",
       "value": "-12,012",
       "diff": -1968,
@@ -2315,161 +2732,62 @@
   "stockPrices": [
     {
       "id": "samsung",
-      "symbol": "005930.KS",
+      "symbol": "005930",
       "market": "domestic",
       "name": "삼성전자",
       "enName": "Samsung Electronics",
-      "price": 183700,
-      "changePercent": "+1.60",
+      "price": 183900,
+      "changePercent": "+1.71",
       "trend": "up"
     },
     {
       "id": "hynix",
-      "symbol": "000660.KS",
+      "symbol": "000660",
       "market": "domestic",
       "name": "SK하이닉스",
       "enName": "SK Hynix",
-      "price": 1178000,
-      "changePercent": "+0.08",
-      "trend": "up"
+      "price": 1175000,
+      "changePercent": "-0.17",
+      "trend": "down"
     },
     {
       "id": "hyundai",
-      "symbol": "005380.KS",
+      "symbol": "005380",
       "market": "domestic",
       "name": "현대차",
       "enName": "Hyundai Motor",
-      "price": 326500,
-      "changePercent": "+3.16",
+      "price": 326000,
+      "changePercent": "+3.00",
       "trend": "up"
     },
     {
       "id": "kia",
-      "symbol": "000270.KS",
+      "symbol": "000270",
       "market": "domestic",
       "name": "기아",
       "enName": "Kia",
-      "price": 111500,
-      "changePercent": "+1.46",
+      "price": 111900,
+      "changePercent": "+1.82",
       "trend": "up"
     },
     {
       "id": "naver",
-      "symbol": "035420.KS",
+      "symbol": "035420",
       "market": "domestic",
       "name": "네이버",
       "enName": "NAVER",
-      "price": 158500,
-      "changePercent": "+1.08",
+      "price": 158800,
+      "changePercent": "+1.28",
       "trend": "up"
     },
     {
       "id": "kakao",
-      "symbol": "035720.KS",
+      "symbol": "035720",
       "market": "domestic",
       "name": "카카오",
       "enName": "Kakao",
-      "price": 30900,
-      "changePercent": "+0.65",
-      "trend": "up"
-    },
-    {
-      "id": "apple",
-      "symbol": "AAPL",
-      "market": "overseas",
-      "excd": "NAS",
-      "name": "애플",
-      "enName": "Apple",
-      "price": 345.67,
-      "changePercent": "+0.95",
-      "trend": "up"
-    },
-    {
-      "id": "tesla",
-      "symbol": "TSLA",
-      "market": "overseas",
-      "excd": "NAS",
-      "name": "테슬라",
-      "enName": "Tesla",
-      "price": 393.52,
-      "changePercent": "-0.13",
-      "trend": "down"
-    },
-    {
-      "id": "nvidia",
-      "symbol": "NVDA",
-      "market": "overseas",
-      "excd": "NAS",
-      "name": "엔비디아",
-      "enName": "NVIDIA",
-      "price": 141.83,
-      "changePercent": "+0.72",
-      "trend": "up"
-    },
-    {
-      "id": "microsoft",
-      "symbol": "MSFT",
-      "market": "overseas",
-      "excd": "NAS",
-      "name": "마이크로소프트",
-      "enName": "Microsoft",
-      "price": 466.63,
-      "changePercent": "+1.40",
-      "trend": "up"
-    },
-    {
-      "id": "google",
-      "symbol": "GOOGL",
-      "market": "overseas",
-      "excd": "NAS",
-      "name": "구글",
-      "enName": "Google",
-      "price": 292.91,
-      "changePercent": "+1.21",
-      "trend": "up"
-    },
-    {
-      "id": "amazon",
-      "symbol": "AMZN",
-      "market": "overseas",
-      "excd": "NAS",
-      "name": "아마존",
-      "enName": "Amazon",
-      "price": 274.21,
-      "changePercent": "+0.35",
-      "trend": "up"
-    },
-    {
-      "id": "qqq",
-      "symbol": "QQQ",
-      "market": "overseas",
-      "excd": "NAS",
-      "name": "QQQ",
-      "enName": "Invesco QQQ Trust",
-      "price": 680.84,
-      "changePercent": "+0.53",
-      "trend": "up"
-    },
-    {
-      "id": "spy",
-      "symbol": "SPY",
-      "market": "overseas",
-      "excd": "NYS",
-      "name": "SPY",
-      "enName": "SPDR S&P 500 ETF",
-      "price": 740.23,
-      "changePercent": "+0.79",
-      "trend": "up"
-    },
-    {
-      "id": "schd",
-      "symbol": "SCHD",
-      "market": "overseas",
-      "excd": "NYS",
-      "name": "SCHD",
-      "enName": "Schwab US Dividend Equity ETF",
-      "price": 34.82,
-      "changePercent": "+0.90",
+      "price": 30850,
+      "changePercent": "+0.49",
       "trend": "up"
     }
   ],
@@ -2487,13 +2805,13 @@
         "basis": "model-v2-evening"
       },
       "d5": {
-        "upProb": 49,
-        "downProb": 51,
+        "upProb": 50,
+        "downProb": 50,
         "basis": "모멘텀+수급·달러사이클중심"
       },
       "d20": {
-        "upProb": 46,
-        "downProb": 54,
+        "upProb": 47,
+        "downProb": 53,
         "basis": "ECOS+경상·외환중심"
       }
     },
@@ -2501,10 +2819,10 @@
     "detailedAnalysis": "🤖 달러 인베스트 AI 분석\n\n**2026년년 12월 28일 한국 외환 및 증시 분석 보고서**\n\n파트A: 원/달러 환율 분석\n현재 원/달러 환율은 1332.78원으로 마감된 가운데, 정량예측모델이 산출한 향후 1~5거래일 내 환율 상승 확률은 28%로 하방 압력이 우세하며 예상 도달 범위는 1325원~1340원 사이로 전망",
     "lastAiUpdate": 1798387999081,
     "score": {
-      "upScore": 48.944054688208126,
-      "downScore": 58.335185566936964,
+      "upScore": 50.61707507122816,
+      "downScore": 58.5209994584156,
       "kospiUpScore": 20.507660463665204,
-      "kospiDownScore": 17.63359431701564
+      "kospiDownScore": 19.228843748584083
     }
   },
   "technicals": {
@@ -2584,5 +2902,5 @@
     "kospiRecentHitRate": 40,
     "kospiTotal": 71
   },
-  "lastUpdate": "2026. 12. 27. PM 5:04:21"
+  "lastUpdate": "2026. 12. 27. PM 5:08:06"
 }
