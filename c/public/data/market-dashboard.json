@@ -67,9 +67,9 @@
       "realtimeSymbol": "DX-Y.NYB",
       "fredId": "DTWEXBGS",
       "isRealtime": true,
-      "value": "106.466",
-      "diff": 0.07,
-      "diffPercent": 0.07,
+      "value": "106.465",
+      "diff": 0.06,
+      "diffPercent": 0.06,
       "trend": "up",
       "realizedImpact": "up",
       "history": [
@@ -767,8 +767,8 @@
       "realtimeSymbol": "NQ=F",
       "fredId": null,
       "isRealtime": true,
-      "value": "28,221.25",
-      "diff": 36.5,
+      "value": "28,221.5",
+      "diff": 36.75,
       "diffPercent": 0.13,
       "trend": "up",
       "realizedImpact": "down",
@@ -811,7 +811,7 @@
         },
         {
           "date": "2026-12-29",
-          "value": 28221.25
+          "value": 28221.5
         }
       ]
     },
@@ -826,8 +826,8 @@
       "realtimeSymbol": "ES=F",
       "fredId": null,
       "isRealtime": true,
-      "value": "7,483.5",
-      "diff": 3.25,
+      "value": "7,483.25",
+      "diff": 3,
       "diffPercent": 0.04,
       "trend": "up",
       "realizedImpact": "down",
@@ -870,7 +870,7 @@
         },
         {
           "date": "2026-12-29",
-          "value": 7483.5
+          "value": 7483.25
         }
       ]
     },
@@ -884,9 +884,9 @@
       "description": "유가 상승 시 인플레 및 달러 수요",
       "realtimeSymbol": "CL=F",
       "isRealtime": true,
-      "value": "80.57",
-      "diff": 0.68,
-      "diffPercent": 0.85,
+      "value": "80.52",
+      "diff": 0.63,
+      "diffPercent": 0.79,
       "trend": "up",
       "realizedImpact": "up",
       "history": [
@@ -928,7 +928,7 @@
         },
         {
           "date": "2026-12-29",
-          "value": 80.57
+          "value": 80.52
         }
       ]
     },
@@ -2065,9 +2065,9 @@
       "source": "한국투자증권(KIS)",
       "status": "Confirmed",
       "description": "KOSPI 시장 전체 외국인 실시간 누적 순매수 대금 (단위: 억원)",
-      "value": "-4,152",
-      "diff": -9452,
-      "diffPercent": -178.34,
+      "value": "-4,111",
+      "diff": -9411,
+      "diffPercent": -177.57,
       "trend": "down",
       "realizedImpact": "up",
       "history": [
@@ -2189,7 +2189,7 @@
         },
         {
           "date": "2026-12-29",
-          "value": -4152
+          "value": -4111
         }
       ]
     },
@@ -2202,9 +2202,9 @@
       "source": "한국투자증권(KIS)",
       "status": "Confirmed",
       "description": "KOSPI 시장 전체 기관 실시간 누적 순매수 대금",
-      "value": "-909",
-      "diff": -18947,
-      "diffPercent": -105.04,
+      "value": "-903",
+      "diff": -18941,
+      "diffPercent": -105.01,
       "trend": "down",
       "history": [
         {
@@ -2325,7 +2325,7 @@
         },
         {
           "date": "2026-12-29",
-          "value": -909
+          "value": -903
         }
       ]
     },
@@ -2338,9 +2338,9 @@
       "source": "한국투자증권(KIS)",
       "status": "Confirmed",
       "description": "KOSPI 시장 전체 개인 실시간 누적 순매수 대금 (단위: 억원)",
-      "value": "5,240",
-      "diff": 28089,
-      "diffPercent": 122.93,
+      "value": "5,195",
+      "diff": 28044,
+      "diffPercent": 122.74,
       "trend": "up",
       "history": [
         {
@@ -2461,7 +2461,7 @@
         },
         {
           "date": "2026-12-29",
-          "value": 5240
+          "value": 5195
         }
       ]
     },
@@ -2736,8 +2736,8 @@
       "market": "domestic",
       "name": "삼성전자",
       "enName": "Samsung Electronics",
-      "price": 180700,
-      "changePercent": "+1.12",
+      "price": 180900,
+      "changePercent": "+1.23",
       "trend": "up"
     },
     {
@@ -2746,8 +2746,8 @@
       "market": "domestic",
       "name": "SK하이닉스",
       "enName": "SK Hynix",
-      "price": 1161000,
-      "changePercent": "+2.38",
+      "price": 1162000,
+      "changePercent": "+2.47",
       "trend": "up"
     },
     {
@@ -2756,8 +2756,8 @@
       "market": "domestic",
       "name": "현대차",
       "enName": "Hyundai Motor",
-      "price": 317500,
-      "changePercent": "+2.09",
+      "price": 318000,
+      "changePercent": "+2.25",
       "trend": "up"
     },
     {
@@ -2776,8 +2776,8 @@
       "market": "domestic",
       "name": "네이버",
       "enName": "NAVER",
-      "price": 157600,
-      "changePercent": "+1.94",
+      "price": 157700,
+      "changePercent": "+2.01",
       "trend": "up"
     },
     {
@@ -2786,23 +2786,23 @@
       "market": "domestic",
       "name": "카카오",
       "enName": "Kakao",
-      "price": 31400,
-      "changePercent": "+2.11",
+      "price": 31300,
+      "changePercent": "+1.79",
       "trend": "up"
     }
   ],
   "forecast": {
     "sentiment": "보합",
     "kospiSentiment": "보합",
-    "upProb": 55,
-    "downProb": 45,
-    "kospiUpProb": 50,
-    "kospiDownProb": 50,
+    "upProb": 54,
+    "downProb": 46,
+    "kospiUpProb": 52,
+    "kospiDownProb": 48,
     "timeframes": {
       "d1": {
-        "upProb": 56,
-        "downProb": 44,
-        "basis": "초단기 기술적지표(MACD/Stoch)+실시간거시강조"
+        "upProb": 54,
+        "downProb": 46,
+        "basis": "model-v2-evening"
       },
       "d5": {
         "upProb": 54,
@@ -2819,8 +2819,8 @@
     "detailedAnalysis": "🤖 달러 인베스트 AI 분석\n\n**2026년년 12월 29일 한국 외환 및 증시 분석 보고서**\n\n파트A: 원/달러 환율 분석\n현재 원/달러 환율은 1330.48원을 기록하고 있으며, 향후 1~5거래일 내 환율 상승 확률은 정량예측모델 기준 55%로 다소 우세한 흐름을 보이고 있습니다. 단기적으로 1328.49원의 20일 이동평균선 부근에서 지지를 받으며 완만한 등락을 거듭할 것으로 예상되는 가운데, 향후 1~5거래일 동안 1320원대 중반에서 1340원대 초반 사이의 등락을 거치며 1335원 수준에 도달할 것으로 전망됩니다. 기술적 지표 상 핵심 지지선은 60일 이동평균선에 해당하는 1308.56원, 저항선은 1364.72원으로 설정됩니다. 현 시점에서의 매매 대응 전략으로는 환율 상승 확률이 55%로 소폭 우세하고 한미 2년물 금리차 확대 및 복합 위험 신호가 잠재해 있는 만큼 변동성 확대에 대비한 보수적인 관망세를 유지하되, 단기 박스권 상단 접근 시 분할 매도 관점을 취하는 것이 유효합니다. 이러한 전망의 핵심 근거로는 ① 정량예측모델의 환율 상승 확률이 55%로 집계된 점, ② 20일 이동평균선(1328.49원) 부근의 단기 지지력과 1364.72원 저항선 사이의 박스권 흐름, ③ 한미 단기 스프레드와 달러 관련 복합 위험 신호의 영향 등을 들 수 있습니다.\n\n파트B: 코스피 지수 분석\n현재 코스피 지수는 5,224.66포인트를 기록하고 있으며, 향후 1~5거래일 내 지수 상승 확률은 정량예측모델 기준 40%로 다소 신중한 접근이 요구됩니다. 기술적 지표인 RSI(14일)가 46.1로 중립 영역에 위치하고 5일 이동평균선(5201.6pt)과 20일 이동평균선(5220.27pt) 부근에서 공방을 벌이는 가운데, 향후 1~5거래일 동안 5,180~5,250포인트 범위 내에서 등락하며 5,210포인트 선에 도달할 것으로 전망됩니다. 기술적 지표 상 핵심 지지선은 4,986.53포인트(볼린저밴드 하단), 저항선은 5,454.01포인트(볼린저밴드 상단)로 설정됩니다. 현 시점에서의 매매 대응 전략으로는 정량예측모델의 코스피 상승 확률이 40%로 하방 압력이 우세하고 반도체(SOX) 단기 모멘텀이 부진한 흐름을 보이고 있으므로 신규 매수를 자제하고 리스크 관리를 철저히 하는 보수적 관망세를 유지해야 합니다. 이러한 전망의 핵심 근거로는 ① 정량예측모델의 지수 상승 확률이 40%로 낮게 나타난 점, ② 20일 이동평균선(5220.27pt) 부근에서의 혼조세와 반도체 단기 모멘텀(-3.62%)의 하방 압력, ③ 볼린저밴드 하단(4986.53pt)과 상단(5454.01pt) 사이의 기술적 변동성 등을 들 수 있습니다.\n\n실전 투자 대응\n환율: 1330.48원, 상승 확률 55%로 박스권 등락 예상. 1308.56원 지지 활용 보수적 관망 및 분할 접근.\n코스피: 5224.66pt, 상승 확률 40%로 하방 압력 우세. 4986.53pt 지지선 주시하며 리스크 관리 및 관망 유지.",
     "lastAiUpdate": 1798525420818,
     "score": {
-      "upScore": 62.69241740292167,
-      "downScore": 51.9088516457232,
+      "upScore": 62.69407277119945,
+      "downScore": 51.908323872458574,
       "kospiUpScore": 16.14600117819503,
       "kospiDownScore": 24.670327635493045
     }
@@ -2909,5 +2909,5 @@
     "kospiRecentHitRate": 40,
     "kospiTotal": 73
   },
-  "lastUpdate": "2026. 12. 29. AM 7:03:17"
+  "lastUpdate": "2026. 12. 29. AM 7:08:29"
 }
