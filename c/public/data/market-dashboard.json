@@ -67,9 +67,9 @@
       "realtimeSymbol": "DX-Y.NYB",
       "fredId": "DTWEXBGS",
       "isRealtime": true,
-      "value": "106.904",
-      "diff": 0.09,
-      "diffPercent": 0.08,
+      "value": "106.907",
+      "diff": 0.1,
+      "diffPercent": 0.09,
       "trend": "up",
       "realizedImpact": "up",
       "history": [
@@ -111,7 +111,7 @@
         },
         {
           "date": "2026-12-30",
-          "value": 106.9
+          "value": 106.91
         }
       ]
     },
@@ -184,9 +184,9 @@
       "description": "시장 불안정성 및 공포 심리 지표",
       "realtimeSymbol": "^VIX",
       "isRealtime": true,
-      "value": "15.71",
-      "diff": 0.16,
-      "diffPercent": 1.03,
+      "value": "15.7",
+      "diff": 0.15,
+      "diffPercent": 0.96,
       "trend": "up",
       "realizedImpact": "up",
       "history": [
@@ -228,7 +228,7 @@
         },
         {
           "date": "2026-12-30",
-          "value": 15.71
+          "value": 15.7
         }
       ]
     },
@@ -767,9 +767,9 @@
       "realtimeSymbol": "NQ=F",
       "fredId": null,
       "isRealtime": true,
-      "value": "28,115.25",
-      "diff": 94.5,
-      "diffPercent": 0.34,
+      "value": "28,103",
+      "diff": 82.25,
+      "diffPercent": 0.29,
       "trend": "up",
       "realizedImpact": "down",
       "history": [
@@ -811,7 +811,7 @@
         },
         {
           "date": "2026-12-30",
-          "value": 28115.25
+          "value": 28103
         }
       ]
     },
@@ -826,9 +826,9 @@
       "realtimeSymbol": "ES=F",
       "fredId": null,
       "isRealtime": true,
-      "value": "7,457.5",
-      "diff": 2.5,
-      "diffPercent": 0.03,
+      "value": "7,456",
+      "diff": 1,
+      "diffPercent": 0.01,
       "trend": "up",
       "realizedImpact": "down",
       "history": [
@@ -870,7 +870,7 @@
         },
         {
           "date": "2026-12-30",
-          "value": 7457.5
+          "value": 7456
         }
       ]
     },
@@ -884,9 +884,9 @@
       "description": "유가 상승 시 인플레 및 달러 수요",
       "realtimeSymbol": "CL=F",
       "isRealtime": true,
-      "value": "77.12",
-      "diff": -1.81,
-      "diffPercent": -2.29,
+      "value": "77.13",
+      "diff": -1.8,
+      "diffPercent": -2.28,
       "trend": "down",
       "realizedImpact": "down",
       "history": [
@@ -928,7 +928,7 @@
         },
         {
           "date": "2026-12-30",
-          "value": 77.12
+          "value": 77.13
         }
       ]
     },
@@ -2065,9 +2065,9 @@
       "source": "한국투자증권(KIS)",
       "status": "Confirmed",
       "description": "KOSPI 시장 전체 외국인 실시간 누적 순매수 대금 (단위: 억원)",
-      "value": "-2,408",
-      "diff": 1772,
-      "diffPercent": 42.39,
+      "value": "-2,431",
+      "diff": 1749,
+      "diffPercent": 41.84,
       "trend": "up",
       "realizedImpact": "up",
       "history": [
@@ -2189,7 +2189,7 @@
         },
         {
           "date": "2026-12-30",
-          "value": -2408
+          "value": -2431
         }
       ]
     },
@@ -2202,9 +2202,9 @@
       "source": "한국투자증권(KIS)",
       "status": "Confirmed",
       "description": "KOSPI 시장 전체 기관 실시간 누적 순매수 대금",
-      "value": "-9,307",
-      "diff": -8428,
-      "diffPercent": -958.82,
+      "value": "-9,284",
+      "diff": -8405,
+      "diffPercent": -956.2,
       "trend": "down",
       "history": [
         {
@@ -2325,7 +2325,7 @@
         },
         {
           "date": "2026-12-30",
-          "value": -9307
+          "value": -9284
         }
       ]
     },
@@ -2819,10 +2819,10 @@
     "detailedAnalysis": "🤖 달러 인베스트 AI 분석\n\n**2026년 12월 30일 한국 외환 및 증시 분석 보고서**\n\n파트A: 원/달러 환율 분석",
     "lastAiUpdate": 1798627713856,
     "score": {
-      "upScore": 59.73698495617824,
-      "downScore": 51.389434414227736,
+      "upScore": 59.73966825064063,
+      "downScore": 51.37754717448409,
       "kospiUpScore": 10.154124868818116,
-      "kospiDownScore": 25.37666230130383
+      "kospiDownScore": 25.37793334387915
     }
   },
   "technicals": {
@@ -2902,5 +2902,5 @@
     "kospiRecentHitRate": 40,
     "kospiTotal": 74
   },
-  "lastUpdate": "2026. 12. 30. AM 11:03:29"
+  "lastUpdate": "2026. 12. 30. AM 11:08:01"
 }
