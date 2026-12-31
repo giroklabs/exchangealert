@@ -67,9 +67,9 @@
       "realtimeSymbol": "DX-Y.NYB",
       "fredId": "DTWEXBGS",
       "isRealtime": true,
-      "value": "106.953",
-      "diff": -0.03,
-      "diffPercent": -0.03,
+      "value": "106.961",
+      "diff": -0.02,
+      "diffPercent": -0.02,
       "trend": "down",
       "realizedImpact": "down",
       "history": [
@@ -111,7 +111,7 @@
         },
         {
           "date": "2026-12-31",
-          "value": 106.95
+          "value": 106.96
         }
       ]
     },
@@ -2692,10 +2692,10 @@
       "name": "미국 달러",
       "unit": "원",
       "flag": "🇺🇸",
-      "value": "1,332.80",
-      "change": "-3.90",
-      "changePercent": "-0.29",
-      "trend": "down"
+      "value": "1,334.80",
+      "change": "+2.00",
+      "changePercent": "+0.15",
+      "trend": "up"
     },
     {
       "id": "jpy-krw",
@@ -2703,19 +2703,19 @@
       "unit": "원",
       "flag": "🇯🇵",
       "is100Yen": true,
-      "value": "819.08",
-      "change": "-2.62",
-      "changePercent": "-0.32",
-      "trend": "down"
+      "value": "821.87",
+      "change": "+2.79",
+      "changePercent": "+0.34",
+      "trend": "up"
     },
     {
       "id": "eur-krw",
       "name": "유럽 유로",
       "unit": "원",
       "flag": "🇪🇺",
-      "value": "1,416.43",
-      "change": "-9.83",
-      "changePercent": "-0.69",
+      "value": "1,414.55",
+      "change": "-1.88",
+      "changePercent": "-0.13",
       "trend": "down"
     },
     {
@@ -2723,13 +2723,23 @@
       "name": "중국 위안",
       "unit": "원",
       "flag": "🇨🇳",
-      "value": "199.87",
-      "change": "-0.04",
-      "changePercent": "-0.02",
-      "trend": "down"
+      "value": "200.51",
+      "change": "+0.64",
+      "changePercent": "+0.32",
+      "trend": "up"
     }
   ],
   "stockPrices": [
+    {
+      "id": "samsung",
+      "symbol": "005930",
+      "market": "domestic",
+      "name": "삼성전자",
+      "enName": "Samsung Electronics",
+      "price": 176500,
+      "changePercent": "-2.54",
+      "trend": "down"
+    },
     {
       "id": "hynix",
       "symbol": "000660",
@@ -2884,5 +2894,5 @@
     "kospiRecentHitRate": 40,
     "kospiTotal": 74
   },
-  "lastUpdate": "2026. 12. 31. AM 1:04:40"
+  "lastUpdate": "2026. 12. 31. AM 1:07:23"
 }
