@@ -1426,15 +1426,15 @@
       "date": "2027-01-01",
       "v": 2,
       "madeOn": "2026-12-31",
-      "model": "v2 환율:morning 코스피:morning",
+      "model": "v2 환율:evening 코스피:morning",
       "kospi_mode": "morning",
-      "fx_mode": "morning",
-      "updatedAt": "2026-12-31T07:03:38.056Z",
+      "fx_mode": "evening",
+      "updatedAt": "2026-12-31T07:08:06.578Z",
       "predicted": {
-        "d1_up": 40,
+        "d1_up": 56,
         "d5_up": 54,
         "d20_up": 51,
-        "overall_up": 40
+        "overall_up": 56
       },
       "kospi_predicted_up": 44,
       "actual_next_close": null,

@@ -67,9 +67,9 @@
       "realtimeSymbol": "DX-Y.NYB",
       "fredId": "DTWEXBGS",
       "isRealtime": true,
-      "value": "107.059",
-      "diff": 0.06,
-      "diffPercent": 0.06,
+      "value": "107.047",
+      "diff": 0.05,
+      "diffPercent": 0.05,
       "trend": "up",
       "realizedImpact": "up",
       "history": [
@@ -111,7 +111,7 @@
         },
         {
           "date": "2026-12-31",
-          "value": 107.06
+          "value": 107.05
         }
       ]
     },
@@ -2792,17 +2792,17 @@
     }
   ],
   "forecast": {
-    "sentiment": "환율 하락 우세",
+    "sentiment": "환율 상승 우세",
     "kospiSentiment": "코스피 하락 우세",
-    "upProb": 40,
-    "downProb": 60,
+    "upProb": 56,
+    "downProb": 44,
     "kospiUpProb": 44,
     "kospiDownProb": 56,
     "timeframes": {
       "d1": {
-        "upProb": 40,
-        "downProb": 60,
-        "basis": "model-v2-morning"
+        "upProb": 56,
+        "downProb": 44,
+        "basis": "model-v2-evening"
       },
       "d5": {
         "upProb": 54,
@@ -2902,5 +2902,5 @@
     "kospiRecentHitRate": 40,
     "kospiTotal": 74
   },
-  "lastUpdate": "2026. 12. 31. AM 7:03:38"
+  "lastUpdate": "2026. 12. 31. AM 7:08:06"
 }
