@@ -67,7 +67,7 @@
       "realtimeSymbol": "DX-Y.NYB",
       "fredId": "DTWEXBGS",
       "isRealtime": true,
-      "value": "107.003",
+      "value": "107.005",
       "diff": 0,
       "diffPercent": 0,
       "trend": "up",
@@ -2805,8 +2805,8 @@
         "basis": "model-v2-morning"
       },
       "d5": {
-        "upProb": 56,
-        "downProb": 44,
+        "upProb": 54,
+        "downProb": 46,
         "basis": "모멘텀+수급·달러사이클중심"
       },
       "d20": {
@@ -2826,32 +2826,32 @@
     }
   },
   "technicals": {
-    "rsi14": 60.1,
-    "ma5": 1335.47,
-    "ma20": 1329.4,
-    "ma60": 1334.35,
+    "rsi14": 57,
+    "ma5": 1333.36,
+    "ma20": 1329.32,
+    "ma60": 1334.12,
     "bb": {
-      "upper": 1350.49,
-      "mid": 1329.4,
-      "lower": 1308.31,
-      "bandwidth": 3.17
+      "upper": 1350.28,
+      "mid": 1329.32,
+      "lower": 1308.36,
+      "bandwidth": 3.15
     },
     "momentum": {
-      "d1": -0.21,
-      "d5": 0.22,
-      "d20": 0.79
+      "d1": -0.07,
+      "d5": -0.5,
+      "d20": 0.16
     },
     "keyLevels": {
       "support": 1308.56,
       "resistance": 1364.72
     },
     "macd": {
-      "macd": 0.84,
+      "macd": 0.16,
       "signal": -0.06,
-      "hist": 0.9
+      "hist": 0.22
     },
     "stochastic": {
-      "k": 44
+      "k": 28.3
     },
     "compoundSignals": [
       {
@@ -2902,5 +2902,5 @@
     "kospiRecentHitRate": 40,
     "kospiTotal": 74
   },
-  "lastUpdate": "2026. 12. 31. AM 4:43:22"
+  "lastUpdate": "2026. 12. 31. AM 4:57:32"
 }
