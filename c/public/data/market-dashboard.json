@@ -67,11 +67,11 @@
       "realtimeSymbol": "DX-Y.NYB",
       "fredId": "DTWEXBGS",
       "isRealtime": true,
-      "value": "106.997",
-      "diff": 0,
-      "diffPercent": 0,
-      "trend": "down",
-      "realizedImpact": "down",
+      "value": "107.036",
+      "diff": 0.04,
+      "diffPercent": 0.04,
+      "trend": "up",
+      "realizedImpact": "up",
       "history": [
         {
           "date": "2026-12-17",
@@ -111,7 +111,7 @@
         },
         {
           "date": "2026-12-31",
-          "value": 107
+          "value": 107.04
         }
       ]
     },
@@ -184,9 +184,9 @@
       "description": "시장 불안정성 및 공포 심리 지표",
       "realtimeSymbol": "^VIX",
       "isRealtime": true,
-      "value": "17.68",
-      "diff": 0.86,
-      "diffPercent": 5.11,
+      "value": "17.66",
+      "diff": 0.84,
+      "diffPercent": 4.99,
       "trend": "up",
       "realizedImpact": "up",
       "history": [
@@ -228,7 +228,7 @@
         },
         {
           "date": "2026-12-31",
-          "value": 17.68
+          "value": 17.66
         }
       ]
     },
@@ -767,9 +767,9 @@
       "realtimeSymbol": "NQ=F",
       "fredId": null,
       "isRealtime": true,
-      "value": "27,741",
-      "diff": -78.25,
-      "diffPercent": -0.28,
+      "value": "27,711",
+      "diff": -108.25,
+      "diffPercent": -0.39,
       "trend": "down",
       "realizedImpact": "up",
       "history": [
@@ -811,7 +811,7 @@
         },
         {
           "date": "2026-12-31",
-          "value": 27741
+          "value": 27711
         }
       ]
     },
@@ -826,9 +826,9 @@
       "realtimeSymbol": "ES=F",
       "fredId": null,
       "isRealtime": true,
-      "value": "7,367.25",
-      "diff": -24.25,
-      "diffPercent": -0.33,
+      "value": "7,364.25",
+      "diff": -27.25,
+      "diffPercent": -0.37,
       "trend": "down",
       "realizedImpact": "up",
       "history": [
@@ -870,7 +870,7 @@
         },
         {
           "date": "2026-12-31",
-          "value": 7367.25
+          "value": 7364.25
         }
       ]
     },
@@ -884,9 +884,9 @@
       "description": "유가 상승 시 인플레 및 달러 수요",
       "realtimeSymbol": "CL=F",
       "isRealtime": true,
-      "value": "80.55",
-      "diff": 4.19,
-      "diffPercent": 5.49,
+      "value": "81.06",
+      "diff": 4.7,
+      "diffPercent": 6.16,
       "trend": "up",
       "realizedImpact": "up",
       "history": [
@@ -928,7 +928,7 @@
         },
         {
           "date": "2026-12-31",
-          "value": 80.55
+          "value": 81.06
         }
       ]
     },
@@ -2805,13 +2805,13 @@
         "basis": "model-v2-evening"
       },
       "d5": {
-        "upProb": 52,
-        "downProb": 48,
+        "upProb": 54,
+        "downProb": 46,
         "basis": "모멘텀+수급·달러사이클중심"
       },
       "d20": {
-        "upProb": 49,
-        "downProb": 51,
+        "upProb": 50,
+        "downProb": 50,
         "basis": "ECOS+경상·외환중심"
       }
     },
@@ -2819,10 +2819,10 @@
     "detailedAnalysis": "🤖 달러 인베스트 AI 분석\n\n**2026년 12월 31일 한국 외환 및 증시 분석 보고서**\n\n파트A: 원/달러 환율 분석\n현재 원/달러 환율은 1,329.52원을 기록하고 있으며, 정량예측모델에 따른 향후 1~5거래일 내 환율 상승 확률은 64%로 제시되었습니다. 단기 이동평균선(MA5 1,333.36원, MA20 1,329.32원)의 수렴 구간 속에서 60일 이동평균선인 1,308.56원이 주요 지지선으로 작용하고 상단 저항선은 1,364.72원 수준으로 형성되어 있습니다. 향후 1~5거래일 동안 환율은 제한적인 박스권 흐름 속에서 완만한 상방 압력을 받을 것으로 예상되며, 이에 따라 단기 고점 매도 및 지지선 부근 분할 매수 중심의 관망 후 대응 전략이 유효합니다. 이러한 전망의 핵심 근거로는 첫째, 정량예측모델의 환율 상승 확률이 64%로 우위를 보이고 있는 점, 둘째, 한미 2년물 단기 금리 스프레드가 1.19%를 기록하며 상방 압력을 지지하고 있는 점, 셋째, 기술적으로 20일 이동평균선(1,329.32원) 부근에서 지지력을 테스트하며 중립적인 RSI(57) 흐름을 나타내고 있는 점을 들 수 있습니다 ① ② ③.\n\n파트B: 코스피 지수 분석\n현재 코스피 지수는 5,177.8pt를 기록하고 있으며, 정량예측모델에 따른 향후 1~5거래일 내 지수 상승 확률은 44%로 중립 이하의 보합세(Neutral)를 나타내고 있습니다. 단기 이동평균선인 MA5(5,205.04pt)와 MA20(5,215.57pt) 하단에 위치하며, 하방 주요 지지선은 4,586.8pt, 상방 저항선은 7,044.67pt(단기 볼린저밴드 상단 5,448.25pt)로 설정되어 있습니다. 향후 1~5거래일 동안 지수는 단기 이평선 회복을 위한 숨 고르기 장세가 지속될 것으로 예상되며, 리스크 관리를 최우선으로 하는 보수적 관망 및 분할 매수 대응 전략이 적절합니다. 이러한 전망의 핵심 근거로는 첫째, 필라델피아 반도체 지수(SOX) 5일 모멘텀이 -1.77%로 부진하여 국내 대형 반도체 주가에 부담을 주는 점, 둘째, 나스닥 선물 단기 흐름이 -1.43%로 조정을 받고 있는 점, 셋째, RSI(14일)가 46.8로 약한 국면에 머물며 정량예측모델의 상승 확률이 44%로 제한적인 모습을 보이는 점을 들 수 있습니다 ① ② ③.\n\n실전 투자 대응\n환율: 1,308.56원 지지선을 바탕으로 1,364.72원 저항선 예비하며 분할 매수 및 관망 대응\n코스피: 4,586.8pt 지지선과 5,448.25pt(볼린저 상단) 저항선 사이에서 보수적 관망 대응",
     "lastAiUpdate": 1798715593878,
     "score": {
-      "upScore": 55.78940687473068,
-      "downScore": 48.9844649873835,
-      "kospiUpScore": 17.420019827795016,
-      "kospiDownScore": 21.401603839372886
+      "upScore": 61.16829116909652,
+      "downScore": 47.0927666349398,
+      "kospiUpScore": 14.259381447936544,
+      "kospiDownScore": 23.489079979300527
     }
   },
   "technicals": {
@@ -2853,7 +2853,15 @@
     "stochastic": {
       "k": 28.3
     },
-    "compoundSignals": []
+    "compoundSignals": [
+      {
+        "type": "DOLLAR_PANIC",
+        "up": 2.5,
+        "down": 0,
+        "block": "risk",
+        "desc": "달러패닉 (DXY↑+VIX↑): 신흥국 자본 이탈 극가속"
+      }
+    ]
   },
   "kospiTechnicals": {
     "rsi14": 46.8,
@@ -2894,5 +2902,5 @@
     "kospiRecentHitRate": 40,
     "kospiTotal": 74
   },
-  "lastUpdate": "2026. 12. 31. AM 11:13:13"
+  "lastUpdate": "2026. 12. 31. AM 11:17:47"
 }
