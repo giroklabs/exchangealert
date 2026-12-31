@@ -67,9 +67,9 @@
       "realtimeSymbol": "DX-Y.NYB",
       "fredId": "DTWEXBGS",
       "isRealtime": true,
-      "value": "107.009",
-      "diff": 0.01,
-      "diffPercent": 0.01,
+      "value": "107.02",
+      "diff": 0.02,
+      "diffPercent": 0.02,
       "trend": "up",
       "realizedImpact": "up",
       "history": [
@@ -111,7 +111,7 @@
         },
         {
           "date": "2026-12-31",
-          "value": 107.01
+          "value": 107.02
         }
       ]
     },
@@ -1186,10 +1186,6 @@
       "realizedImpact": "neutral",
       "history": [
         {
-          "date": "2026-12-19",
-          "value": 3.25
-        },
-        {
           "date": "2026-12-20",
           "value": 3.25
         },
@@ -1223,6 +1219,10 @@
         },
         {
           "date": "2026-12-28",
+          "value": 3.25
+        },
+        {
+          "date": "2026-12-29",
           "value": 3.25
         }
       ]
@@ -2820,7 +2820,7 @@
     "lastAiUpdate": 1798696712979,
     "score": {
       "upScore": 62.807438989749976,
-      "downScore": 47.11226119637465,
+      "downScore": 47.10633530018243,
       "kospiUpScore": 14.259381447936544,
       "kospiDownScore": 23.624518891098027
     }
@@ -2902,5 +2902,5 @@
     "kospiRecentHitRate": 40,
     "kospiTotal": 74
   },
-  "lastUpdate": "2026. 12. 31. AM 6:28:34"
+  "lastUpdate": "2026. 12. 31. AM 6:33:18"
 }
