@@ -2781,16 +2781,16 @@
   ],
   "forecast": {
     "sentiment": "환율 상승 우세",
-    "kospiSentiment": "코스피 하락 우세",
-    "upProb": 58,
-    "downProb": 42,
-    "kospiUpProb": 5,
-    "kospiDownProb": 95,
+    "kospiSentiment": "보합",
+    "upProb": 57,
+    "downProb": 43,
+    "kospiUpProb": 45,
+    "kospiDownProb": 55,
     "timeframes": {
       "d1": {
-        "upProb": 61,
-        "downProb": 39,
-        "basis": "초단기 기술적지표(MACD/Stoch)+실시간거시강조"
+        "upProb": 57,
+        "downProb": 43,
+        "basis": "model-v2-evening"
       },
       "d5": {
         "upProb": 56,
@@ -2880,7 +2880,7 @@
       "k": 54.1
     }
   },
-  "kospiSentiment": "코스피 하락 우세",
+  "kospiSentiment": "보합",
   "backtest": {
     "total": 74,
     "hitRate": 46,
@@ -2890,5 +2890,5 @@
     "kospiRecentHitRate": 40,
     "kospiTotal": 74
   },
-  "lastUpdate": "2027. 1. 1. AM 6:54:02"
+  "lastUpdate": "2027. 1. 1. AM 7:07:35"
 }
