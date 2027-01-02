@@ -2793,8 +2793,8 @@
         "basis": "model-v2-evening"
       },
       "d5": {
-        "upProb": 56,
-        "downProb": 44,
+        "upProb": 55,
+        "downProb": 45,
         "basis": "모멘텀+수급·달러사이클중심"
       },
       "d20": {
@@ -2814,32 +2814,32 @@
     }
   },
   "technicals": {
-    "rsi14": 57,
-    "ma5": 1333.36,
-    "ma20": 1329.32,
-    "ma60": 1334.12,
+    "rsi14": 50.5,
+    "ma5": 1332.27,
+    "ma20": 1329.58,
+    "ma60": 1333.98,
     "bb": {
-      "upper": 1350.28,
-      "mid": 1329.32,
-      "lower": 1308.36,
-      "bandwidth": 3.15
+      "upper": 1350.58,
+      "mid": 1329.58,
+      "lower": 1308.58,
+      "bandwidth": 3.16
     },
     "momentum": {
-      "d1": -0.07,
-      "d5": -0.5,
-      "d20": 0.16
+      "d1": -0.51,
+      "d5": -0.71,
+      "d20": 0.09
     },
     "keyLevels": {
       "support": 1308.56,
       "resistance": 1364.72
     },
     "macd": {
-      "macd": 0.16,
-      "signal": -0.06,
-      "hist": 0.22
+      "macd": -0.11,
+      "signal": -0.02,
+      "hist": -0.09
     },
     "stochastic": {
-      "k": 28.3
+      "k": 21.5
     },
     "compoundSignals": [
       {
@@ -2890,5 +2890,5 @@
     "kospiRecentHitRate": 40,
     "kospiTotal": 74
   },
-  "lastUpdate": "2027. 1. 2. AM 4:37:51"
+  "lastUpdate": "2027. 1. 2. AM 4:42:55"
 }
